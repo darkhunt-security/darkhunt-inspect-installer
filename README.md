@@ -65,6 +65,18 @@ You get two files with the same content: `inventory.html` to read, and
 Open `inventory.html` first. “Not collected” says what could not be read, and why.
 The report holds facts only: no comparison, score or advice. For a full report, start PowerShell as administrator.
 
+## Update it
+
+```powershell
+.\darkhunt-inspect.exe update
+```
+
+This asks github.com for the newest release, checks its checksum and replaces the program.
+On any error the old program stays. `update -check` only tells whether there is a newer one.
+
+It never updates by itself: a report makes no connection at all, and a server without
+internet needs none. There, copy a new release by hand as shown above.
+
 ## What is never in a report
 
 File contents, configuration values, connection strings, passwords, program arguments,
@@ -73,7 +85,8 @@ the page before you share it.
 
 ## Remove it
 
-Delete `darkhunt-inspect.exe`. There is nothing else to clean up.
+Delete `darkhunt-inspect.exe`, and `darkhunt-inspect.exe.old` if an update left it. There is nothing
+else to clean up.
 
 ## Needs
 
