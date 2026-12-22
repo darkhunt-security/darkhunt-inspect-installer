@@ -1,0 +1,72 @@
+# Darkhunt Inspect
+
+Shows which applications, components and versions are installed and running on a
+Windows server.
+
+- One program file. No service, no runtime and no settings are installed.
+- It only reads. It sends nothing: the reports stay on your server until you share them.
+- It never asks for administrator rights. Without them, it lists what Windows did not let it see.
+
+> **Early version.** The `.exe` is not signed yet, so Windows may warn about an
+> unknown publisher. Check it against `SHA256SUMS`, as shown below.
+
+## Get it
+
+In PowerShell:
+
+```powershell
+irm https://raw.githubusercontent.com/darkhunt-security/darkhunt-inspect-installer/main/install.ps1 | iex
+```
+
+This downloads the program, checks its checksum and puts it into
+`%LOCALAPPDATA%\Programs\darkhunt-inspect`.
+
+**The server has no internet?** On another computer, download
+`darkhunt-inspect-windows-amd64.exe` and `SHA256SUMS` from
+[Releases](https://github.com/darkhunt-security/darkhunt-inspect-installer/releases),
+copy both to the server and compare the two values:
+
+```powershell
+(Get-FileHash .\darkhunt-inspect-windows-amd64.exe).Hash
+Get-Content .\SHA256SUMS
+```
+
+Linux and macOS (application folders only):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/darkhunt-security/darkhunt-inspect-installer/main/install.sh | bash
+```
+
+Options, as environment variables: `DARKHUNT_INSPECT_VERSION` for a fixed release,
+`INSTALL_DIR` for another folder.
+
+## Use it
+
+See which application folders the server has. This writes nothing:
+
+```powershell
+.\darkhunt-inspect.exe server
+```
+
+Name the folders you approve, and write the report outside them:
+
+```powershell
+.\darkhunt-inspect.exe server -out C:\Reports\app-1.json -root cms=D:\Apps\CMS
+```
+
+Open the `.html` file first. “Missing information” says what could not be read, and
+what to do. For a full report, start PowerShell as administrator.
+
+## What is never in a report
+
+File contents, configuration values, connection strings, passwords, program arguments,
+computer and account names, web addresses and full folder paths. Please still read
+the page before you share it.
+
+## Remove it
+
+Delete `darkhunt-inspect.exe`. There is nothing else to clean up.
+
+## Needs
+
+Windows Server 2016 or newer, 64 bit.
