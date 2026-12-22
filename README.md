@@ -1,93 +1,87 @@
 # Darkhunt Inspect
 
-Lists what is on a Windows server: IIS sites, services, scheduled tasks, installed
-programs, and the DLL versions in each application folder. Run it before an upgrade, or
-when support asks which version a server has.
+Lists what is on a Windows or Linux server: services, scheduled tasks, installed
+programs, running programs, and the library versions in each application folder. On
+Windows also the IIS sites. Run it before an upgrade, or when support asks which version
+a server has.
 
-It is a single `.exe` that writes an HTML page and a JSON file into a folder you choose.
-Nothing is uploaded and nothing on the server is changed.
+It is one program file for each system. It writes an HTML page and a JSON file into a
+folder you choose. Nothing is uploaded and nothing on the server is changed.
 
-The `.exe` is not signed yet, so Windows may warn about an unknown publisher.
+## Windows
 
-## Install
-
-In PowerShell:
+In PowerShell, started as administrator:
 
 ```powershell
 irm https://raw.githubusercontent.com/darkhunt-security/darkhunt-inspect-installer/main/install.ps1 | iex
+cd $env:LOCALAPPDATA\Programs\darkhunt-inspect
+mkdir C:\Reports\app-1
+.\darkhunt-inspect.exe -out C:\Reports\app-1
 ```
 
-The script checks the download against `SHA256SUMS` and puts the program into
-`%LOCALAPPDATA%\Programs\darkhunt-inspect`.
+The `.exe` is not signed yet, so Windows may warn about an unknown publisher.
 
-If the server has no internet, download `darkhunt-inspect-windows-amd64.exe` and
-`SHA256SUMS` from [Releases](https://github.com/darkhunt-security/darkhunt-inspect-installer/releases)
-on another computer and copy them over. These two values must match:
-
-```powershell
-(Get-FileHash .\darkhunt-inspect-windows-amd64.exe).Hash
-Get-Content .\SHA256SUMS
-```
-
-On Linux and macOS it can only inspect application folders:
+## Linux
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/darkhunt-security/darkhunt-inspect-installer/main/install.sh | bash
+mkdir -p ~/reports/app-1
+sudo ~/.local/bin/darkhunt-inspect -out ~/reports/app-1
 ```
 
-Set `DARKHUNT_INSPECT_VERSION` to install a certain release, or `INSTALL_DIR` to use
-another folder.
-
-## Run
-
-Start PowerShell as administrator. Without administrator rights you still get a report,
-but Windows hides some of the details.
-
-To see which application folders it finds, without writing a report:
-
-```powershell
-cd $env:LOCALAPPDATA\Programs\darkhunt-inspect
-.\darkhunt-inspect.exe server
-```
-
-To write the report:
-
-```powershell
-mkdir C:\Reports\app-1
-.\darkhunt-inspect.exe server -out C:\Reports\app-1
-```
-
-The report folder can't be inside one of the application folders.
-
-If it misses an application, name the folder yourself: `-root cms=D:\Apps\CMS`. Add
-`-only` to inspect just the folders you name.
+## The report
 
 Open `inventory.html` in a browser. `inventory.cdx.json` has the same data in
 [CycloneDX 1.7](https://cyclonedx.org) format for other tools. Anything that could not be
 read is listed under "Not collected" with the reason.
 
+Without administrator rights or `sudo` you still get a report, but the system hides some
+of the details.
+
+## Options
+
+| | |
+|---|---|
+| no option | shows which application folders it finds, writes nothing |
+| `-out <folder>` | writes the report there. It can't be inside an application folder |
+| `-root cms=<folder>` | adds an application folder it missed, under the name `cms` |
+| `-only` | inspects just the folders you name with `-root` |
+
 ## Before you share a report
 
 Reports leave out file contents, configuration values, connection strings, passwords,
-program arguments, computer and account names, web addresses and full folder paths. Read
-the page yourself before you send it to anyone.
+program arguments, computer and account names, web addresses and full folder paths. They
+hold two codes that tell this server apart from others; the server's own IDs can't be read
+from them. Read the page yourself before you send it to anyone.
 
-## Update
+## A server without internet
+
+Download the program for your system and `SHA256SUMS` from
+[Releases](https://github.com/darkhunt-security/darkhunt-inspect-installer/releases) on
+another computer and copy them over. The checksum must match the line in `SHA256SUMS`:
 
 ```powershell
-.\darkhunt-inspect.exe update
+(Get-FileHash .\darkhunt-inspect-windows-amd64.exe).Hash
 ```
 
-This downloads the newest release from GitHub and replaces the program. If something goes
-wrong, the old version stays. `update -check` only tells you whether there is a newer one.
+```bash
+sha256sum darkhunt-inspect-linux-amd64
+```
 
-`update` is the only command that uses the internet.
+## Update and uninstall
 
-## Uninstall
+`darkhunt-inspect update` downloads the newest release from GitHub and replaces the
+program. If something goes wrong, the old version stays. It is the only command that uses
+the internet.
 
-Delete `darkhunt-inspect.exe`. After an update there may also be a
-`darkhunt-inspect.exe.old`.
+To uninstall, delete the program file. After an update there may also be a file ending in
+`.old`.
+
+Set `DARKHUNT_INSPECT_VERSION` before installing to get a certain release, or `INSTALL_DIR`
+to use another folder.
 
 ## Requirements
 
-Windows Server 2016 or later, 64-bit.
+- Windows Server 2016 or later, 64-bit
+- Linux, 64-bit, x64 or ARM
+- On a Mac it can only inspect one folder: `darkhunt-inspect snapshot -root <folder> -out <folder>`
