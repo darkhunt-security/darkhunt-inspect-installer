@@ -5,23 +5,24 @@ programs, running programs, and the library versions in each application folder.
 Windows also the IIS sites. Run it before an upgrade, or when support asks which version
 a server has.
 
-It is one program file for each system. It writes an HTML page and a JSON file into a
-folder you choose. Nothing is uploaded and nothing on the server is changed.
+It is one program file. It writes an HTML page and a JSON file into a folder you choose.
+Nothing is uploaded and nothing on the server is changed.
 
-## Windows
+![The first page of a report: Windows version, memory, disks, and DLLs found in more than one version](docs/report.png)
 
-In PowerShell, started as administrator:
+## Install and run
+
+**Windows** (PowerShell, started as administrator)
 
 ```powershell
 irm https://raw.githubusercontent.com/darkhunt-security/darkhunt-inspect-installer/main/install.ps1 | iex
-cd $env:LOCALAPPDATA\Programs\darkhunt-inspect
 mkdir C:\Reports\app-1
-.\darkhunt-inspect.exe -out C:\Reports\app-1
+& "$env:LOCALAPPDATA\Programs\darkhunt-inspect\darkhunt-inspect.exe" -out C:\Reports\app-1
 ```
 
 The `.exe` is not signed yet, so Windows may warn about an unknown publisher.
 
-## Linux
+**Linux**
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/darkhunt-security/darkhunt-inspect-installer/main/install.sh | bash
@@ -29,59 +30,166 @@ mkdir -p ~/reports/app-1
 sudo ~/.local/bin/darkhunt-inspect -out ~/reports/app-1
 ```
 
-## The report
-
-Open `inventory.html` in a browser. `inventory.cdx.json` has the same data in
-[CycloneDX 1.7](https://cyclonedx.org) format for other tools. Anything that could not be
-read is listed under "Not collected" with the reason.
-
 Without administrator rights or `sudo` you still get a report, but the system hides some
 of the details.
 
+## The report
+
+| File | What it is for |
+|---|---|
+| `inventory.html` | Open it in a browser. It works without internet. |
+| `inventory.cdx.json` | The same data for other tools, in [CycloneDX 1.7](https://cyclonedx.org) format. |
+
+Anything that could not be read is listed under "Not collected" with the reason.
+
+### Example
+
+This is a test server with made-up applications. The package list of `gateway`
+(`.deps.json`) says that `MadeUp.Shared.dll` is version 9.5.0. The file in the folder is
+9.5.3: somebody replaced it.
+
+![The gateway application: each DLL with its file version, the version in .deps.json, its signature and the program that uses it](docs/application.png)
+
+The same file in `inventory.cdx.json`, shortened:
+
+```json
+{
+  "type": "file",
+  "name": "gateway/MadeUp.Shared.dll",
+  "version": "9.5.3.0",
+  "hashes": [
+    { "alg": "SHA-256", "content": "f68dbf80230b18fe436a4e897f2295bb3fdac7ca86f02cbcc239696ee81a653d" }
+  ],
+  "properties": [
+    { "name": "darkhunt:inspect:assembly:version", "value": "9.5.0.0" },
+    { "name": "darkhunt:inspect:signature:state", "value": "not-signed" }
+  ]
+}
+```
+
+## What is in a report
+
+| In the report | Not in the report |
+|---|---|
+| Names and versions of programs, services, tasks and IIS sites | Passwords, keys and connection strings |
+| Names, sizes and checksums of application files | What is written in those files |
+| System version, processor, memory and disk space | Names of the server and its users |
+| Which products the applications use, such as SQL Server | Web addresses, full folder paths, program arguments |
+
+There are also two codes that stay the same in every report of a server, so that you can
+tell servers apart. They don't show the server's real ID.
+
+Look through the page before you send it to somebody. If a service or folder name says
+too much, make the report again with `-redact <word>`, and that word is removed.
+
 ## Options
 
-| | |
+| Option | What it does |
 |---|---|
-| no option | shows which application folders it finds, writes nothing |
-| `-out <folder>` | writes the report there. It can't be inside an application folder |
-| `-root cms=<folder>` | adds an application folder it missed, under the name `cms` |
-| `-only` | inspects just the folders you name with `-root` |
-
-## Before you share a report
-
-Reports leave out file contents, configuration values, connection strings, passwords,
-program arguments, computer and account names, web addresses and full folder paths. They
-hold two codes that tell this server apart from others; the server's own IDs can't be read
-from them. Read the page yourself before you send it to anyone.
+| none | Shows which application folders it finds. Writes nothing. |
+| `-out <folder>` | Writes the report there. The folder must exist, outside the application folders. |
+| `-root cms=<folder>` | Adds an application folder it missed, under the name `cms`. |
+| `-only` | Inspects just the folders you name with `-root`. |
+| `-node <name>` | Your own name for this server, shown at the top of the page. |
+| `-redact <word>` | Removes this word from the report. |
 
 ## A server without internet
 
-Download the program for your system and `SHA256SUMS` from
-[Releases](https://github.com/darkhunt-security/darkhunt-inspect-installer/releases) on
-another computer and copy them over. The checksum must match the line in `SHA256SUMS`:
+On another computer, download two files from
+[Releases](https://github.com/darkhunt-security/darkhunt-inspect-installer/releases) and
+copy them to the server: `SHA256SUMS`, and the program.
+
+| Server | Program |
+|---|---|
+| Windows | `darkhunt-inspect-windows-amd64.exe` |
+| Linux, Intel or AMD | `darkhunt-inspect-linux-amd64` |
+| Linux, ARM | `darkhunt-inspect-linux-arm64` |
+
+Then open the folder with both files, check the download and run it.
+
+**Windows**
 
 ```powershell
 (Get-FileHash .\darkhunt-inspect-windows-amd64.exe).Hash
+Select-String windows-amd64 .\SHA256SUMS
 ```
+
+Both lines must show the same code. Capital letters make no difference.
+
+```powershell
+mkdir C:\Reports\app-1
+.\darkhunt-inspect-windows-amd64.exe -out C:\Reports\app-1
+```
+
+**Linux**
 
 ```bash
-sha256sum darkhunt-inspect-linux-amd64
+sha256sum --check --ignore-missing SHA256SUMS
 ```
 
-## Update and uninstall
+It must say `OK`. On ARM, use the name ending in `arm64` below.
 
-`darkhunt-inspect update` downloads the newest release from GitHub and replaces the
-program. If something goes wrong, the old version stays. It is the only command that uses
-the internet.
+```bash
+chmod +x darkhunt-inspect-linux-amd64
+mkdir -p ~/reports/app-1
+sudo ./darkhunt-inspect-linux-amd64 -out ~/reports/app-1
+```
 
-To uninstall, delete the program file. After an update there may also be a file ending in
-`.old`.
+## Update
 
-Set `DARKHUNT_INSPECT_VERSION` before installing to get a certain release, or `INSTALL_DIR`
-to use another folder.
+Gets the newest release from GitHub and replaces the program. If something goes wrong,
+the old version stays. No other command uses the internet.
+
+**Windows**
+
+```powershell
+& "$env:LOCALAPPDATA\Programs\darkhunt-inspect\darkhunt-inspect.exe" update
+```
+
+**Linux**
+
+```bash
+~/.local/bin/darkhunt-inspect update
+```
+
+## Uninstall
+
+This deletes the program. Your reports stay.
+
+**Windows**
+
+```powershell
+Remove-Item "$env:LOCALAPPDATA\Programs\darkhunt-inspect\darkhunt-inspect.exe*"
+```
+
+**Linux**
+
+```bash
+rm ~/.local/bin/darkhunt-inspect*
+```
+
+## Install a certain release, or into another folder
+
+**Windows**
+
+```powershell
+$env:DARKHUNT_INSPECT_VERSION = "<release>"
+$env:INSTALL_DIR = "D:\Tools"
+irm https://raw.githubusercontent.com/darkhunt-security/darkhunt-inspect-installer/main/install.ps1 | iex
+```
+
+**Linux**
+
+```bash
+export DARKHUNT_INSPECT_VERSION="<release>"
+export INSTALL_DIR="$HOME/tools"
+curl -fsSL https://raw.githubusercontent.com/darkhunt-security/darkhunt-inspect-installer/main/install.sh | bash
+```
+
+You need only the line for what you want to change.
 
 ## Requirements
 
-- Windows Server 2016 or later, 64-bit
-- Linux, 64-bit, x64 or ARM
-- On a Mac it can only inspect one folder: `darkhunt-inspect snapshot -root <folder> -out <folder>`
+- **Windows:** Windows Server 2016 or later, 64-bit
+- **Linux:** 64-bit, Intel, AMD or ARM
+- **Mac:** only one folder at a time, with `darkhunt-inspect snapshot -root <folder> -out <folder>`
