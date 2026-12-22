@@ -31,4 +31,4 @@ try {
 } finally {
   Remove-Item -Recurse -Force $tmp
 }
-Write-Host "`nReady: $dest`n`nNext, see which applications this server has:`n  & `"$dest`" server"
+Write-Host "`nReady: $dest`n`nNext, see which applications this server has:`n  & `"$dest`""
