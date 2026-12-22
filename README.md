@@ -51,10 +51,14 @@ See which application folders the server has. This writes nothing:
 Name the folders you approve, and write the report outside them:
 
 ```powershell
-.\darkhunt-inspect.exe server -out C:\Reports\app-1.json -root cms=D:\Apps\CMS
+mkdir C:\Reports\app-1
+.\darkhunt-inspect.exe server -out C:\Reports\app-1 -root cms=D:\Apps\CMS
 ```
 
-Open the `.html` file first. “Missing information” says what could not be read, and
+You get two files with the same content: `inventory.html` to read, and
+`inventory.cdx.json` for other tools, an OBOM in the open standard CycloneDX 1.7.
+
+Open `inventory.html` first. “Missing information” says what could not be read, and
 what to do. For a full report, start PowerShell as administrator.
 
 ## What is never in a report
