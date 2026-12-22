@@ -1,16 +1,15 @@
 # Darkhunt Inspect
 
-Shows which applications, components and versions are installed and running on a
-Windows server.
+Lists what is on a Windows server: IIS sites, services, scheduled tasks, installed
+programs, and the DLL versions in each application folder. Run it before an upgrade, or
+when support asks which version a server has.
 
-- One program file. No service, no runtime and no settings are installed.
-- It only reads. It sends nothing: the reports stay on your server until you share them.
-- It never asks for administrator rights. Without them, it lists what Windows did not let it see.
+It is a single `.exe` that writes an HTML page and a JSON file into a folder you choose.
+Nothing is uploaded and nothing on the server is changed.
 
-> **Early version.** The `.exe` is not signed yet, so Windows may warn about an
-> unknown publisher. Check it against `SHA256SUMS`, as shown below.
+The `.exe` is not signed yet, so Windows may warn about an unknown publisher.
 
-## Get it
+## Install
 
 In PowerShell:
 
@@ -18,76 +17,77 @@ In PowerShell:
 irm https://raw.githubusercontent.com/darkhunt-security/darkhunt-inspect-installer/main/install.ps1 | iex
 ```
 
-This downloads the program, checks its checksum and puts it into
+The script checks the download against `SHA256SUMS` and puts the program into
 `%LOCALAPPDATA%\Programs\darkhunt-inspect`.
 
-**The server has no internet?** On another computer, download
-`darkhunt-inspect-windows-amd64.exe` and `SHA256SUMS` from
-[Releases](https://github.com/darkhunt-security/darkhunt-inspect-installer/releases),
-copy both to the server and compare the two values:
+If the server has no internet, download `darkhunt-inspect-windows-amd64.exe` and
+`SHA256SUMS` from [Releases](https://github.com/darkhunt-security/darkhunt-inspect-installer/releases)
+on another computer and copy them over. These two values must match:
 
 ```powershell
 (Get-FileHash .\darkhunt-inspect-windows-amd64.exe).Hash
 Get-Content .\SHA256SUMS
 ```
 
-Linux and macOS (application folders only):
+On Linux and macOS it can only inspect application folders:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/darkhunt-security/darkhunt-inspect-installer/main/install.sh | bash
 ```
 
-Options, as environment variables: `DARKHUNT_INSPECT_VERSION` for a fixed release,
-`INSTALL_DIR` for another folder.
+Set `DARKHUNT_INSPECT_VERSION` to install a certain release, or `INSTALL_DIR` to use
+another folder.
 
-## Use it
+## Run
 
-See which application folders the server has. This writes nothing:
+Start PowerShell as administrator. Without administrator rights you still get a report,
+but Windows hides some of the details.
+
+To see which application folders it finds, without writing a report:
 
 ```powershell
+cd $env:LOCALAPPDATA\Programs\darkhunt-inspect
 .\darkhunt-inspect.exe server
 ```
 
-Write the report. It covers the server and every folder from the first command, and must
-be written outside those folders:
+To write the report:
 
 ```powershell
 mkdir C:\Reports\app-1
 .\darkhunt-inspect.exe server -out C:\Reports\app-1
 ```
 
-Add a folder with `-root cms=D:\Apps\CMS`. With `-only` just the folders you name are
-inspected.
+The report folder can't be inside one of the application folders.
 
-You get two files with the same content: `inventory.html` to read, and
-`inventory.cdx.json` for other tools, an OBOM in the open standard CycloneDX 1.7.
+If it misses an application, name the folder yourself: `-root cms=D:\Apps\CMS`. Add
+`-only` to inspect just the folders you name.
 
-Open `inventory.html` first. “Not collected” says what could not be read, and why.
-The report holds facts only: no comparison, score or advice. For a full report, start PowerShell as administrator.
+Open `inventory.html` in a browser. `inventory.cdx.json` has the same data in
+[CycloneDX 1.7](https://cyclonedx.org) format for other tools. Anything that could not be
+read is listed under "Not collected" with the reason.
 
-## Update it
+## Before you share a report
+
+Reports leave out file contents, configuration values, connection strings, passwords,
+program arguments, computer and account names, web addresses and full folder paths. Read
+the page yourself before you send it to anyone.
+
+## Update
 
 ```powershell
 .\darkhunt-inspect.exe update
 ```
 
-This asks github.com for the newest release, checks its checksum and replaces the program.
-On any error the old program stays. `update -check` only tells whether there is a newer one.
+This downloads the newest release from GitHub and replaces the program. If something goes
+wrong, the old version stays. `update -check` only tells you whether there is a newer one.
 
-It never updates by itself: a report makes no connection at all, and a server without
-internet needs none. There, copy a new release by hand as shown above.
+`update` is the only command that uses the internet.
 
-## What is never in a report
+## Uninstall
 
-File contents, configuration values, connection strings, passwords, program arguments,
-computer and account names, web addresses and full folder paths. Please still read
-the page before you share it.
+Delete `darkhunt-inspect.exe`. After an update there may also be a
+`darkhunt-inspect.exe.old`.
 
-## Remove it
+## Requirements
 
-Delete `darkhunt-inspect.exe`, and `darkhunt-inspect.exe.old` if an update left it. There is nothing
-else to clean up.
-
-## Needs
-
-Windows Server 2016 or newer, 64 bit.
+Windows Server 2016 or later, 64-bit.
