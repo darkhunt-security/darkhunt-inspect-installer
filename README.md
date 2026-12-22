@@ -48,18 +48,22 @@ See which application folders the server has. This writes nothing:
 .\darkhunt-inspect.exe server
 ```
 
-Name the folders you approve, and write the report outside them:
+Write the report. It covers the server and every folder from the first command, and must
+be written outside those folders:
 
 ```powershell
 mkdir C:\Reports\app-1
-.\darkhunt-inspect.exe server -out C:\Reports\app-1 -root cms=D:\Apps\CMS
+.\darkhunt-inspect.exe server -out C:\Reports\app-1
 ```
+
+Add a folder with `-root cms=D:\Apps\CMS`. With `-only` just the folders you name are
+inspected.
 
 You get two files with the same content: `inventory.html` to read, and
 `inventory.cdx.json` for other tools, an OBOM in the open standard CycloneDX 1.7.
 
-Open `inventory.html` first. “Missing information” says what could not be read, and
-what to do. For a full report, start PowerShell as administrator.
+Open `inventory.html` first. “Not collected” says what could not be read, and why.
+The report holds facts only: no comparison, score or advice. For a full report, start PowerShell as administrator.
 
 ## What is never in a report
 
