@@ -1,5 +1,7 @@
 # Darkhunt Inspect
 
+[![Latest release](https://img.shields.io/github/v/release/darkhunt-security/darkhunt-inspect-installer?label=latest%20release)](https://github.com/darkhunt-security/darkhunt-inspect-installer/releases/latest)
+
 Lists what is on a Windows or Linux server: services, scheduled tasks, installed
 programs, running programs, and the library versions in each application folder. On
 Windows also the IIS sites. Run it before an upgrade, or when support asks which version
