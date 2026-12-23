@@ -2,8 +2,15 @@
 
 [![Latest release](https://img.shields.io/github/v/release/darkhunt-security/darkhunt-inspect-installer?label=latest%20release)](https://github.com/darkhunt-security/darkhunt-inspect-installer/releases/latest)
 
-**An SBOM of what is really installed and running**, on a Windows or Linux server or in a
-Kubernetes cluster.
+**SBOM, OBOM and CBOM of what is really installed and running**, on a Windows or Linux server
+or in a Kubernetes cluster.
+
+| One report lists | |
+|---|---|
+| **SBOM** | the software: programs, packages and libraries with their versions |
+| **OBOM** | what is set up and running: services, scheduled tasks, IIS sites, programs |
+| **CBOM** | the certificates of web servers and their TLS settings |
+| **KBOM**, for a cluster | nodes, applications, pods and images |
 
 An SBOM (software bill of materials) usually lists what an application was built from. On
 the server it often looks different: somebody replaced a file, an old version is still
@@ -26,8 +33,9 @@ Use it before an upgrade, when support asks for versions, or to keep a record of
 
 It is one program file, with nothing to set up. It only reads: nothing on the server or in
 the cluster is changed, and nothing is uploaded. You get an HTML page to read, and the same
-data as a JSON file in the SBOM format [CycloneDX](https://cyclonedx.org), which tools such
-as Dependency-Track can import. With `-spdx` you also get it in the format SPDX.
+data as a JSON file in the open format [CycloneDX](https://cyclonedx.org), which tools such
+as Dependency-Track can import. With `-spdx` you also get the
+software in the format SPDX.
 
 In application folders it finds the packages of .NET, Node.js, Python, Java, Go, PHP, Ruby and Rust.
 
@@ -209,8 +217,8 @@ Used after the word `cluster`. On Windows the command is the same, with the path
 
 ## The JSON file
 
-`inventory.cdx.json` is in CycloneDX 1.7 format. CycloneDX calls an SBOM of a running system
-an OBOM, an operations bill of materials. The replaced file from the example above, shortened:
+`inventory.cdx.json` is in CycloneDX 1.7 format. The software, what runs and the certificates
+are all in this one file. The replaced file from the example above, shortened:
 
 ```json
 {
