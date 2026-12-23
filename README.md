@@ -19,6 +19,7 @@ looks at the server itself and writes down what is there.
 | Which version is installed on this server? | Applications, services, installed programs and scheduled tasks, on Windows also IIS sites |
 | Which version of a library does each application use? | Every library file with its version and checksum, and the running program that has loaded it |
 | Did somebody replace a file by hand? | The version in the package list of a .NET application next to the version of the file |
+| When do our certificates end? | Every certificate that IIS, nginx or Apache uses, and those of cert-manager in Kubernetes, with the last day |
 | What runs in our Kubernetes cluster? | The image of every pod, and what changed from one revision to the next |
 
 Use it before an upgrade, when support asks for versions, or to keep a record of a server.
@@ -83,6 +84,7 @@ cluster.
 | Names and versions of programs, services, tasks and IIS sites | Passwords, keys and connection strings |
 | Names, sizes and checksums of application files | What is written in those files |
 | System version, processor, memory and disk space | Names of the server and its users |
+| Last day and type of key of a certificate | Names in a certificate, its serial number and private key |
 | Which products the applications use, such as SQL Server | Web addresses, full folder paths, program arguments |
 
 There are also two codes that stay the same in every report of a server, so that you can
@@ -94,6 +96,42 @@ too much, make the report again with `-redact <word>`, and that word is removed.
 Of a cluster the report has the names of applications, pods, images, variables and secrets.
 It never has the values of variables or secrets, and the tool does not ask the cluster for
 secrets. Names and addresses of the cluster's machines are not in it either.
+
+## Compared with other tools
+
+| | Darkhunt Inspect | [Syft](https://github.com/anchore/syft) | [Trivy](https://github.com/aquasecurity/trivy) | [cdxgen](https://github.com/cdxgen/cdxgen) | [osquery](https://github.com/osquery/osquery) |
+|---|---|---|---|---|---|
+| **Made for** | what runs on a server or in a cluster | SBOM of an image or a folder | finding security problems | SBOM of source code, images and computers | asking a computer questions in SQL |
+| **On a server** | | | | | |
+| Linux packages | yes | yes | yes | yes | yes |
+| Services, scheduled tasks, installed Windows programs | yes | no | no | yes | yes |
+| IIS sites | yes | no | no | no | no |
+| Which libraries a running program has loaded | yes | no | no | no | yes |
+| Real version of a DLL that somebody replaced | yes, next to the version in the package list | no, shows the old version | no, shows the old version | no | yes, if you ask for that file |
+| Which site uses which certificate, and its last day | yes | no | no | partly: lists certificates | partly: lists certificates |
+| **In a Kubernetes cluster** | | | | | |
+| Which image each pod runs | yes | no | yes | no | no |
+| What changed from one revision to the next | yes | no | no | no | no |
+| Works without the right to read secrets | yes | – | no, the role in its documentation includes it | – | – |
+| **Elsewhere** | | | | | |
+| Source code, or an image without a cluster | no | yes | yes | yes | no |
+| Known vulnerabilities | no | with Grype | yes | with OWASP dep-scan | no |
+| **The result** | | | | | |
+| A page to read (HTML) | yes | with your own template | with a template | no | no |
+| CycloneDX | yes | yes | yes | yes | no |
+| SPDX | no | yes | yes | yes | no |
+| Leaves out user names and program arguments | yes | – | – | no | no |
+
+“–” means that the question doesn't fit the tool.
+
+**Which one to take:** for vulnerabilities take Trivy, for an SBOM in your build Syft or
+cdxgen, and to watch many computers all the time osquery. Take Darkhunt Inspect to see what
+one server or cluster really runs, and to hand that to somebody else. It uses Syft to read
+packages, and Dependency-Track can look for vulnerabilities in its JSON file.
+
+Compared on 23 December 2026 with Syft 1.58.0, Trivy 0.77.0, cdxgen 13.11.0 and osquery
+5.24.1. We ran the first three on an application with a replaced DLL; the other rows come from
+the documentation and the source code. Is something wrong or out of date? Open an issue.
 
 ## Supported systems
 
