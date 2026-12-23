@@ -115,7 +115,7 @@ secrets. Names and addresses of the cluster's machines are not in it either.
 | Works without the right to read secrets | yes | – | no, the role in its documentation includes it |
 | **Elsewhere** | | | |
 | Source code, or an image without a cluster | no | yes | yes |
-| Known vulnerabilities | no | with Grype | yes |
+| Known vulnerabilities | with Grype or Dependency-Track | with Grype | yes |
 | **The result** | | | |
 | A page to read (HTML) | yes | with your own template | with a template |
 | CycloneDX | yes | yes | yes |
@@ -125,8 +125,8 @@ secrets. Names and addresses of the cluster's machines are not in it either.
 
 **Which one to take:** for vulnerabilities take Trivy, and for an SBOM in your build Syft.
 Take Darkhunt Inspect to see what one server or cluster really runs, and to hand that to
-somebody else. It uses Syft to read packages, and Dependency-Track can look for
-vulnerabilities in its JSON file.
+somebody else. It uses Syft to read packages. Grype and Dependency-Track can look
+for vulnerabilities in its JSON file.
 
 Compared on 23 December 2026 with Syft 1.58.0 and Trivy 0.77.0. We ran both on an application
 with a replaced DLL; the other rows come from the documentation and the source code.
