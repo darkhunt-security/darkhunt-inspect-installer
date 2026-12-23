@@ -99,6 +99,10 @@ secrets. Names and addresses of the cluster's machines are not in it either.
 
 ## Compared with other tools
 
+![Darkhunt Inspect next to Syft and Trivy: what each one shows on a server, in a cluster and in a build. The same as text is below](docs/comparison.png)
+
+<details><summary>The same as text</summary>
+
 | | Darkhunt Inspect | [Syft](https://github.com/anchore/syft) | [Trivy](https://github.com/aquasecurity/trivy) |
 |---|---|---|---|
 | **Made for** | what runs on a server or in a cluster | SBOM of an image or a folder | finding security problems |
@@ -122,6 +126,8 @@ secrets. Names and addresses of the cluster's machines are not in it either.
 | SPDX | no | yes | yes |
 
 “–” means that the question doesn't fit: Syft doesn't connect to a cluster.
+
+</details>
 
 **Which one to take:** for vulnerabilities take Trivy, and for an SBOM in your build Syft.
 Take Darkhunt Inspect to see what one server or cluster really runs, and to hand that to
