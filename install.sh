@@ -32,3 +32,18 @@ mkdir -p "$INSTALL_DIR"
 chmod +x "$TMP/$ASSET"
 mv "$TMP/$ASSET" "$INSTALL_DIR/darkhunt-inspect"
 echo "Ready: $INSTALL_DIR/darkhunt-inspect"
+
+# Only says how to get the short command. It changes no settings file.
+DIR=$(cd "$INSTALL_DIR" && pwd)
+case ":$PATH:" in
+  *":$DIR:"*) echo; echo "Run it with:  darkhunt-inspect"; exit 0 ;;
+esac
+case "$DIR" in "$HOME"/*) DIR="\$HOME${DIR#"$HOME"}" ;; esac
+LINE="echo 'export PATH=\"$DIR:\$PATH\"' >>"
+case "$(basename "${SHELL:-sh}")" in
+  zsh)  ADD="$LINE ~/.zshrc" ;;
+  bash) if [ "$(uname -s)" = Darwin ]; then ADD="$LINE ~/.bash_profile"; else ADD="$LINE ~/.bashrc"; fi ;;
+  fish) ADD="fish_add_path \"$DIR\"" ;;
+  *)    ADD="$LINE ~/.profile" ;;
+esac
+printf '\nTo run it as just "darkhunt-inspect", enter this line once and open a new terminal:\n  %s\n' "$ADD"

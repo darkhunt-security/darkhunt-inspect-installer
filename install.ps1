@@ -32,3 +32,7 @@ try {
   Remove-Item -Recurse -Force $tmp
 }
 Write-Host "`nReady: $dest`n`nNext, see which applications this server has:`n  & `"$dest`""
+if (($env:Path -split ';') -notcontains $dir) {
+  Write-Host "`nTo run it as just `"darkhunt-inspect`", enter this line once and open a new PowerShell:"
+  Write-Host "  [Environment]::SetEnvironmentVariable('Path', [Environment]::GetEnvironmentVariable('Path', 'User') + ';$dir', 'User')"
+}
