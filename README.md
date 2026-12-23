@@ -2,28 +2,33 @@
 
 [![Latest release](https://img.shields.io/github/v/release/darkhunt-security/darkhunt-inspect-installer?label=latest%20release)](https://github.com/darkhunt-security/darkhunt-inspect-installer/releases/latest)
 
-Lists what is on a Windows or Linux server: services, scheduled tasks, installed
-programs, running programs, and the library versions in each application folder. On
-Windows also the IIS sites. Run it before an upgrade, or when support asks which version
-a server has.
+**An SBOM of what is really installed and running**, on a Windows or Linux server or in a
+Kubernetes cluster.
 
-It can also list what runs in a [Kubernetes cluster](#kubernetes-and-rancher), with or
-without Rancher.
-
-It is one program file. It writes an HTML page and a JSON file into a folder you choose.
-Nothing is uploaded, and nothing on the server or in the cluster is changed.
+An SBOM (software bill of materials) usually lists what an application was built from. On
+the server it often looks different: somebody replaced a file, an old version is still
+running, two applications use different versions of the same library. Darkhunt Inspect
+looks at the server itself and writes down what is there.
 
 ![The first page of a report: Windows version, memory, disks, and DLLs found in more than one version](docs/report.png)
 
-## Windows, Linux and Mac
+## What it answers
 
-| | A whole server | One application folder | Kubernetes cluster |
-|---|---|---|---|
-| **Windows** Server 2016 or later, 64-bit | yes | yes | yes |
-| **Linux** 64-bit, Intel, AMD or ARM | yes | yes | yes |
-| **Mac** with Apple silicon, macOS 12 or later | no | yes | yes |
+| Question | In the report |
+|---|---|
+| Which version is installed on this server? | Applications, services, installed programs and scheduled tasks, on Windows also IIS sites |
+| Which version of a library does each application use? | Every library file with its version and checksum, and the running program that has loaded it |
+| Did somebody replace a file by hand? | The version in the package list of a .NET application next to the version of the file |
+| What runs in our Kubernetes cluster? | The image of every pod, and what changed from one revision to the next |
 
-## Install and run
+Use it before an upgrade, when support asks for versions, or to keep a record of a server.
+
+It is one program file, with nothing to set up. It only reads: nothing on the server or in
+the cluster is changed, and nothing is uploaded. You get an HTML page to read, and the same
+data as a JSON file in the SBOM format [CycloneDX](https://cyclonedx.org), which tools such
+as Dependency-Track can import.
+
+## Quick start
 
 **Windows** (PowerShell, started as administrator)
 
@@ -41,61 +46,16 @@ curl -fsSL https://raw.githubusercontent.com/darkhunt-security/darkhunt-inspect-
 sudo ~/.local/bin/darkhunt-inspect -out ~/reports/app-1
 ```
 
-**Mac**
+**Kubernetes**, from a Mac or Linux computer
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/darkhunt-security/darkhunt-inspect-installer/main/install.sh | bash
-~/.local/bin/darkhunt-inspect snapshot -root ~/my-app -out ~/reports/my-app
+~/.local/bin/darkhunt-inspect cluster -kubeconfig ~/access.yaml -out ~/reports/staging
 ```
 
-This reports on the folder `~/my-app`. For a cluster see [Kubernetes and Rancher](#kubernetes-and-rancher).
+Then open `inventory.html` in a browser. It works without internet.
 
-On a server without administrator rights or `sudo` you still get a report, but the system
-hides some of the details.
-
-## A shorter command
-
-To type `darkhunt-inspect` instead of the whole path, enter the line for your shell once.
-Then open a new terminal.
-
-| Shell | Line |
-|---|---|
-| zsh, the usual one on a Mac | `echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc` |
-| bash on Linux | `echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc` |
-| bash on a Mac | `echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bash_profile` |
-| sh | `echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.profile` |
-| fish | `fish_add_path ~/.local/bin` |
-
-To see which shell you have: `echo $SHELL`
-
-**Windows** (PowerShell)
-
-```powershell
-[Environment]::SetEnvironmentVariable('Path', [Environment]::GetEnvironmentVariable('Path', 'User') + ";$env:LOCALAPPDATA\Programs\darkhunt-inspect", 'User')
-```
-
-Now this is enough:
-
-```bash
-darkhunt-inspect version
-```
-
-`sudo` often doesn't know the short command. On Linux, use this for a whole server:
-
-```bash
-sudo "$(command -v darkhunt-inspect)" -out ~/reports/app-1
-```
-
-## The report
-
-| File | What it is for |
-|---|---|
-| `inventory.html` | Open it in a browser. It works without internet. |
-| `inventory.cdx.json` | The same data for other tools, in [CycloneDX 1.7](https://cyclonedx.org) format. |
-
-Anything that could not be read is listed under "Collection gaps" with the reason.
-
-### Example
+## Example: a replaced file
 
 This is a test server with made-up applications. The package list of `gateway`
 (`.deps.json`) says that `MadeUp.Shared.dll` is version 9.5.0. The file in the folder is
@@ -103,22 +63,18 @@ This is a test server with made-up applications. The package list of `gateway`
 
 ![The gateway application: each DLL with its file version, the version in .deps.json, its signature and the program that uses it](docs/application.png)
 
-The same file in `inventory.cdx.json`, shortened:
+## Example: a Kubernetes application
 
-```json
-{
-  "type": "file",
-  "name": "gateway/MadeUp.Shared.dll",
-  "version": "9.5.3.0",
-  "hashes": [
-    { "alg": "SHA-256", "content": "f68dbf80230b18fe436a4e897f2295bb3fdac7ca86f02cbcc239696ee81a653d" }
-  ],
-  "properties": [
-    { "name": "darkhunt:inspect:assembly:version", "value": "9.5.0.0" },
-    { "name": "darkhunt:inspect:signature:state", "value": "not-signed" }
-  ]
-}
-```
+This is a test cluster with a made-up shop. The report says what each revision changed:
+first another image, then only a restart.
+
+![The stock application: its image, its pod, and what changed in each revision that the cluster keeps](docs/cluster.png)
+
+For every application the page also shows its Helm release, restarts, health checks, CPU and
+memory settings, its storage, and the services and addresses that lead to it. It works with
+and without Rancher. You need the access file of the cluster (kubeconfig); in Rancher you
+can download it on the page of the cluster. Run the tool on your own computer, not in the
+cluster.
 
 ## What is in a report
 
@@ -135,7 +91,29 @@ tell servers apart. They don't show the server's real ID.
 Look through the page before you send it to somebody. If a service or folder name says
 too much, make the report again with `-redact <word>`, and that word is removed.
 
-## Options
+Of a cluster the report has the names of applications, pods, images, variables and secrets.
+It never has the values of variables or secrets, and the tool does not ask the cluster for
+secrets. Names and addresses of the cluster's machines are not in it either.
+
+## Supported systems
+
+| | A whole server | One application folder | Kubernetes cluster |
+|---|---|---|---|
+| **Windows** Server 2016 or later, 64-bit | yes | yes | yes |
+| **Linux** 64-bit, Intel, AMD or ARM | yes | yes | yes |
+| **Mac** with Apple silicon, macOS 12 or later | no | yes | yes |
+
+For one application folder: `darkhunt-inspect snapshot -root <folder> -out <folder>`
+
+On a server without administrator rights or `sudo` you still get a report, but the system
+hides some of the details. Anything that could not be read is listed in the report with the
+reason.
+
+---
+
+# Reference
+
+## Options for a server
 
 | Option | What it does |
 |---|---|
@@ -146,40 +124,10 @@ too much, make the report again with `-redact <word>`, and that word is removed.
 | `-node <name>` | Your own name for this server, shown at the top of the page. |
 | `-redact <word>` | Removes this word from the report. |
 
-## Kubernetes and Rancher
+## Options for a cluster
 
-Run this on your own computer, not in the cluster. You need the access file of the cluster
-(kubeconfig). In Rancher you can download it on the page of the cluster.
-
-**Windows**
-
-```powershell
-& "$env:LOCALAPPDATA\Programs\darkhunt-inspect\darkhunt-inspect.exe" cluster -kubeconfig C:\access.yaml -name staging -out C:\Reports\staging
-```
-
-**Linux and Mac**
-
-```bash
-~/.local/bin/darkhunt-inspect cluster -kubeconfig ~/access.yaml -name staging -out ~/reports/staging
-```
-
-You get the same two files. For every application in the cluster the page shows:
-
-- the image it should run, and the one that each pod really runs
-- its earlier revisions that the cluster still keeps, with their images and what changed
-  from one to the next
-- its Helm release, and when Helm last changed it
-- restarts, health checks, and CPU and memory settings
-- its storage, and the services and addresses that lead to it
-
-This one is from a test cluster with a made-up shop. The image was changed once, from
-3.7 to 3.6:
-
-![The stock application: its image, its pod, and the two revisions that the cluster keeps](docs/cluster.png)
-
-The report has the names of applications, pods, images, variables and secrets. It never
-has the values of variables or secrets, and the tool does not ask the cluster for secrets.
-Names and addresses of the cluster's machines are not in it either.
+Used after the word `cluster`. On Windows the command is the same, with the path of the
+`.exe` from above.
 
 | Option | What it does |
 |---|---|
@@ -192,6 +140,26 @@ Names and addresses of the cluster's machines are not in it either.
 | `-packages` | Also lists the packages inside the images. It downloads the images for that, so it takes minutes. Not together with `-anonymous`. |
 | `-config-codes` | Gives each config map a code. The same content has the same code, so you can compare two clusters. |
 | `-no-update-check` | Does not ask github.com for a newer version of the tool. |
+
+## The JSON file
+
+`inventory.cdx.json` is in CycloneDX 1.7 format. CycloneDX calls an SBOM of a running system
+an OBOM, an operations bill of materials. The replaced file from the example above, shortened:
+
+```json
+{
+  "type": "file",
+  "name": "gateway/MadeUp.Shared.dll",
+  "version": "9.5.3.0",
+  "hashes": [
+    { "alg": "SHA-256", "content": "f68dbf80230b18fe436a4e897f2295bb3fdac7ca86f02cbcc239696ee81a653d" }
+  ],
+  "properties": [
+    { "name": "darkhunt:inspect:assembly:version", "value": "9.5.0.0" },
+    { "name": "darkhunt:inspect:signature:state", "value": "not-signed" }
+  ]
+}
+```
 
 ## A server without internet
 
@@ -231,6 +199,39 @@ It must say `OK`. On ARM, use the name ending in `arm64` below.
 ```bash
 chmod +x darkhunt-inspect-linux-amd64
 sudo ./darkhunt-inspect-linux-amd64 -out ~/reports/app-1
+```
+
+## A shorter command
+
+To type `darkhunt-inspect` instead of the whole path, enter the line for your shell once.
+Then open a new terminal.
+
+| Shell | Line |
+|---|---|
+| zsh, the usual one on a Mac | `echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc` |
+| bash on Linux | `echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc` |
+| bash on a Mac | `echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bash_profile` |
+| sh | `echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.profile` |
+| fish | `fish_add_path ~/.local/bin` |
+
+To see which shell you have: `echo $SHELL`
+
+**Windows** (PowerShell)
+
+```powershell
+[Environment]::SetEnvironmentVariable('Path', [Environment]::GetEnvironmentVariable('Path', 'User') + ";$env:LOCALAPPDATA\Programs\darkhunt-inspect", 'User')
+```
+
+Now this is enough:
+
+```bash
+darkhunt-inspect version
+```
+
+`sudo` often doesn't know the short command. On Linux, use this for a whole server:
+
+```bash
+sudo "$(command -v darkhunt-inspect)" -out ~/reports/app-1
 ```
 
 ## Update
