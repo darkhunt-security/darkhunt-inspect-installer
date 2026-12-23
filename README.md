@@ -99,39 +99,38 @@ secrets. Names and addresses of the cluster's machines are not in it either.
 
 ## Compared with other tools
 
-| | Darkhunt Inspect | [Syft](https://github.com/anchore/syft) | [Trivy](https://github.com/aquasecurity/trivy) | [cdxgen](https://github.com/cdxgen/cdxgen) | [osquery](https://github.com/osquery/osquery) |
-|---|---|---|---|---|---|
-| **Made for** | what runs on a server or in a cluster | SBOM of an image or a folder | finding security problems | SBOM of source code, images and computers | asking a computer questions in SQL |
-| **On a server** | | | | | |
-| Linux packages | yes | yes | yes | yes | yes |
-| Services, scheduled tasks, installed Windows programs | yes | no | no | yes | yes |
-| IIS sites | yes | no | no | no | no |
-| Which libraries a running program has loaded | yes | no | no | no | yes |
-| Real version of a DLL that somebody replaced | yes, next to the version in the package list | no, shows the old version | no, shows the old version | no | yes, if you ask for that file |
-| Which site uses which certificate, and its last day | yes | no | no | partly: lists certificates | partly: lists certificates |
-| **In a Kubernetes cluster** | | | | | |
-| Which image each pod runs | yes | no | yes | no | no |
-| What changed from one revision to the next | yes | no | no | no | no |
-| Works without the right to read secrets | yes | – | no, the role in its documentation includes it | – | – |
-| **Elsewhere** | | | | | |
-| Source code, or an image without a cluster | no | yes | yes | yes | no |
-| Known vulnerabilities | no | with Grype | yes | with OWASP dep-scan | no |
-| **The result** | | | | | |
-| A page to read (HTML) | yes | with your own template | with a template | no | no |
-| CycloneDX | yes | yes | yes | yes | no |
-| SPDX | no | yes | yes | yes | no |
-| Leaves out user names and program arguments | yes | – | – | no | no |
+| | Darkhunt Inspect | [Syft](https://github.com/anchore/syft) | [Trivy](https://github.com/aquasecurity/trivy) |
+|---|---|---|---|
+| **Made for** | what runs on a server or in a cluster | SBOM of an image or a folder | finding security problems |
+| **On a server** | | | |
+| Linux packages | yes | yes | yes |
+| Services, scheduled tasks, installed Windows programs | yes | no | no |
+| IIS sites | yes | no | no |
+| Which libraries a running program has loaded | yes | no | no |
+| Real version of a DLL that somebody replaced | yes, next to the version in the package list | no, shows the old version | no, shows the old version |
+| Which site uses which certificate, and its last day | yes | no | no |
+| **In a Kubernetes cluster** | | | |
+| Which image each pod runs | yes | no | yes |
+| What changed from one revision to the next | yes | no | no |
+| Works without the right to read secrets | yes | – | no, the role in its documentation includes it |
+| **Elsewhere** | | | |
+| Source code, or an image without a cluster | no | yes | yes |
+| Known vulnerabilities | no | with Grype | yes |
+| **The result** | | | |
+| A page to read (HTML) | yes | with your own template | with a template |
+| CycloneDX | yes | yes | yes |
+| SPDX | no | yes | yes |
 
-“–” means that the question doesn't fit the tool.
+“–” means that the question doesn't fit: Syft doesn't connect to a cluster.
 
-**Which one to take:** for vulnerabilities take Trivy, for an SBOM in your build Syft or
-cdxgen, and to watch many computers all the time osquery. Take Darkhunt Inspect to see what
-one server or cluster really runs, and to hand that to somebody else. It uses Syft to read
-packages, and Dependency-Track can look for vulnerabilities in its JSON file.
+**Which one to take:** for vulnerabilities take Trivy, and for an SBOM in your build Syft.
+Take Darkhunt Inspect to see what one server or cluster really runs, and to hand that to
+somebody else. It uses Syft to read packages, and Dependency-Track can look for
+vulnerabilities in its JSON file.
 
-Compared on 23 December 2026 with Syft 1.58.0, Trivy 0.77.0, cdxgen 13.11.0 and osquery
-5.24.1. We ran the first three on an application with a replaced DLL; the other rows come from
-the documentation and the source code. Is something wrong or out of date? Open an issue.
+Compared on 23 December 2026 with Syft 1.58.0 and Trivy 0.77.0. We ran both on an application
+with a replaced DLL; the other rows come from the documentation and the source code.
+Is something wrong or out of date? Open an issue.
 
 ## Supported systems
 
