@@ -74,9 +74,8 @@ first another image, then only a restart.
 ![The stock application: its image, its pod, and what changed in each revision that the cluster keeps](docs/cluster.png)
 
 For every application the page also shows its Helm release, restarts, health checks, CPU and
-memory settings, its storage, and the services and addresses that lead to it. It works with
-and without Rancher. You need the access file of the cluster (kubeconfig); in Rancher you
-can download it on the page of the cluster. Run the tool on your own computer, not in the
+memory settings, its storage, and the services and addresses that lead to it. You need the
+access file of the cluster (kubeconfig). Run the tool on your own computer, not in the
 cluster.
 
 ## What is in a report
