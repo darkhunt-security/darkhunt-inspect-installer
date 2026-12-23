@@ -100,7 +100,7 @@ secrets. Names and addresses of the cluster's machines are not in it either.
 
 ## Compared with other tools
 
-![Darkhunt Inspect next to Syft and Trivy: what each one shows on a server and in a build. The same as text is below](docs/comparison.png)
+![Darkhunt Inspect next to Syft and Trivy: what each one shows on a server, in a cluster and in a build. The same as text is below](docs/comparison.png)
 
 A BOM is a bill of materials: a list of what something consists of. There are several kinds.
 
@@ -109,18 +109,21 @@ A BOM is a bill of materials: a list of what something consists of. There are se
 | **SBOM**, software | packages and libraries with their versions | installed software, packages of 8 languages, every DLL with its version and checksum |
 | **OBOM**, operations | what is set up and running | services, scheduled tasks, running programs, IIS sites, and which program uses which file |
 | **CBOM**, cryptography | where encryption is used, and which | certificates of web servers with their last day and type of key, and the TLS version and cipher suite that each port answers with. Encryption inside the program code is not in it |
+| **KBOM**, Kubernetes | what a cluster consists of | nodes, applications, pods, images and what changed |
 
-You don't have to choose: a report on a server is all three in one.
+You don't have to choose. A report on a server is the first three in one, and a report on a cluster has
+the images, the certificates and the KBOM.
 
 <details><summary>The comparison as text</summary>
 
 | | Darkhunt Inspect | [Syft](https://github.com/anchore/syft) | [Trivy](https://github.com/aquasecurity/trivy) |
 |---|---|---|---|
-| **Made for** | what is on a server and what runs there | SBOM of an image or a folder | finding security problems |
+| **Made for** | what runs on a server or in a cluster | SBOM of an image or a folder | finding security problems |
 | **Which inventory you get** | | | |
 | SBOM, software | yes | yes | yes |
 | OBOM, operations | yes | no | no |
 | CBOM, cryptography | yes, certificates and TLS of web servers | no | no |
+| KBOM, Kubernetes | yes | no | yes |
 | **On a server** | | | |
 | Linux packages | yes | yes | yes |
 | Services, scheduled tasks, installed Windows programs | yes | no | no |
@@ -128,6 +131,10 @@ You don't have to choose: a report on a server is all three in one.
 | Which libraries a running program has loaded | yes | no | no |
 | Real version of a DLL that somebody replaced | yes, next to the version in the package list | no, shows the old version | no, shows the old version |
 | Which site uses which certificate, and its last day | yes | no | no |
+| **In a Kubernetes cluster** | | | |
+| Which image each pod runs | yes | no | yes |
+| What changed from one revision to the next | yes | no | no |
+| Works without the right to read secrets | yes | – | no, the role in its documentation includes it |
 | **Elsewhere** | | | |
 | Source code | yes | yes | yes |
 | A container image on its own | no | yes | yes |
@@ -137,10 +144,12 @@ You don't have to choose: a report on a server is all three in one.
 | CycloneDX | yes | yes | yes |
 | SPDX | yes, with `-spdx` | yes | yes |
 
+“–” means that the question doesn't fit: Syft doesn't connect to a cluster.
+
 </details>
 
 **Which one to take:** for vulnerabilities take Trivy, and for an SBOM in your build Syft.
-Take Darkhunt Inspect to see what one server really runs, and to hand that to
+Take Darkhunt Inspect to see what one server or cluster really runs, and to hand that to
 somebody else. It uses Syft to read packages. Grype and Dependency-Track can look
 for vulnerabilities in its JSON file.
 
