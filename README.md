@@ -7,8 +7,11 @@ programs, running programs, and the library versions in each application folder.
 Windows also the IIS sites. Run it before an upgrade, or when support asks which version
 a server has.
 
+It can also list what runs in a [Kubernetes cluster](#kubernetes-and-rancher), with or
+without Rancher.
+
 It is one program file. It writes an HTML page and a JSON file into a folder you choose.
-Nothing is uploaded and nothing on the server is changed.
+Nothing is uploaded, and nothing on the server or in the cluster is changed.
 
 ![The first page of a report: Windows version, memory, disks, and DLLs found in more than one version](docs/report.png)
 
@@ -42,7 +45,7 @@ of the details.
 | `inventory.html` | Open it in a browser. It works without internet. |
 | `inventory.cdx.json` | The same data for other tools, in [CycloneDX 1.7](https://cyclonedx.org) format. |
 
-Anything that could not be read is listed under "Not collected" with the reason.
+Anything that could not be read is listed under "Collection gaps" with the reason.
 
 ### Example
 
@@ -95,6 +98,53 @@ too much, make the report again with `-redact <word>`, and that word is removed.
 | `-node <name>` | Your own name for this server, shown at the top of the page. |
 | `-redact <word>` | Removes this word from the report. |
 
+## Kubernetes and Rancher
+
+Run this on your own computer, not in the cluster. You need the access file of the cluster
+(kubeconfig). In Rancher you can download it on the page of the cluster.
+
+**Windows**
+
+```powershell
+mkdir C:\Reports\staging
+& "$env:LOCALAPPDATA\Programs\darkhunt-inspect\darkhunt-inspect.exe" cluster -kubeconfig C:\access.yaml -name staging -out C:\Reports\staging
+```
+
+**Linux and Mac**
+
+```bash
+mkdir -p ~/reports/staging
+~/.local/bin/darkhunt-inspect cluster -kubeconfig ~/access.yaml -name staging -out ~/reports/staging
+```
+
+You get the same two files. For every application in the cluster the page shows:
+
+- the image it should run, and the one that each pod really runs
+- its earlier revisions that the cluster still keeps, with their images
+- its Helm release, and when Helm last changed it
+- restarts, health checks, and CPU and memory settings
+- its storage, and the services and addresses that lead to it
+
+This one is from a test cluster with a made-up shop. The image was changed once, from
+3.7 to 3.6:
+
+![The stock application: its image, its pod, and the two revisions that the cluster keeps](docs/cluster.png)
+
+The report has the names of applications, pods, images, variables and secrets. It never
+has the values of variables or secrets, and the tool does not ask the cluster for secrets.
+Names and addresses of the cluster's machines are not in it either.
+
+| Option | What it does |
+|---|---|
+| `-out <folder>` | Writes the report there. Without it you see only a summary. |
+| `-kubeconfig <file>` | The access file. Without it the tool uses the same one as `kubectl`. |
+| `-context <name>` | Which cluster, if the access file has more than one. |
+| `-name <name>` | Your own name for the cluster, shown at the top of the page. |
+| `-redact <word>` | Removes this word from the report. |
+| `-anonymous` | Replaces the names in the report with aliases such as `workload-…`. The screen shows which alias is which application; keep that list. Names of official Docker images and of Kubernetes itself stay. |
+| `-packages` | Also lists the packages inside the images. It downloads the images for that, so it takes minutes. Not together with `-anonymous`. |
+| `-config-codes` | Gives each config map a code. The same content has the same code, so you can compare two clusters. |
+
 ## A server without internet
 
 On another computer, download two files from
@@ -140,7 +190,8 @@ sudo ./darkhunt-inspect-linux-amd64 -out ~/reports/app-1
 ## Update
 
 Gets the newest release from GitHub and replaces the program. If something goes wrong,
-the old version stays. No other command uses the internet.
+the old version stays. A report on a server uses no network. `cluster` connects to your
+cluster, and with `-packages` also to the registries of its images.
 
 **Windows**
 
@@ -194,4 +245,5 @@ You need only the line for what you want to change.
 
 - **Windows:** Windows Server 2016 or later, 64-bit
 - **Linux:** 64-bit, Intel, AMD or ARM
-- **Mac:** only one folder at a time, with `darkhunt-inspect snapshot -root <folder> -out <folder>`
+- **Mac:** Apple silicon. Reports on a Kubernetes cluster, or on one folder at a time with
+  `darkhunt-inspect snapshot -root <folder> -out <folder>`
