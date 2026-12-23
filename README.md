@@ -19,6 +19,7 @@ looks at the server itself and writes down what is there.
 | Which version is installed on this server? | Applications, services, installed programs and scheduled tasks, on Windows also IIS sites |
 | Which version of a library does each application use? | Every library file with its version and checksum, and the running program that has loaded it |
 | Did somebody replace a file by hand? | The version in the package list of a .NET application next to the version of the file |
+| When do our certificates end? | Every certificate that IIS, nginx or Apache uses, and those of cert-manager in Kubernetes, with the last day |
 | What runs in our Kubernetes cluster? | The image of every pod, and what changed from one revision to the next |
 
 Use it before an upgrade, when support asks for versions, or to keep a record of a server.
@@ -26,7 +27,9 @@ Use it before an upgrade, when support asks for versions, or to keep a record of
 It is one program file, with nothing to set up. It only reads: nothing on the server or in
 the cluster is changed, and nothing is uploaded. You get an HTML page to read, and the same
 data as a JSON file in the SBOM format [CycloneDX](https://cyclonedx.org), which tools such
-as Dependency-Track can import.
+as Dependency-Track can import. With `-spdx` you also get it in the format SPDX.
+
+In application folders it finds the packages of .NET, Node.js, Python, Java, Go, PHP, Ruby and Rust.
 
 ## Quick start
 
@@ -83,6 +86,7 @@ cluster.
 | Names and versions of programs, services, tasks and IIS sites | Passwords, keys and connection strings |
 | Names, sizes and checksums of application files | What is written in those files |
 | System version, processor, memory and disk space | Names of the server and its users |
+| Last day and type of key of a certificate | Names in a certificate, its serial number and private key |
 | Which products the applications use, such as SQL Server | Web addresses, full folder paths, program arguments |
 
 There are also two codes that stay the same in every report of a server, so that you can
@@ -94,6 +98,65 @@ too much, make the report again with `-redact <word>`, and that word is removed.
 Of a cluster the report has the names of applications, pods, images, variables and secrets.
 It never has the values of variables or secrets, and the tool does not ask the cluster for
 secrets. Names and addresses of the cluster's machines are not in it either.
+
+## Compared with other tools
+
+![Darkhunt Inspect next to Syft and Trivy: what each one shows on a server, in a cluster and in a build. The same as text is below](docs/comparison.png)
+
+A BOM is a bill of materials: a list of what something consists of. There are several kinds.
+
+| | What it lists | What you find in the report |
+|---|---|---|
+| **SBOM**, software | packages and libraries with their versions | installed software, packages of 8 languages, every DLL with its version and checksum |
+| **OBOM**, operations | what is set up and running | services, scheduled tasks, running programs, IIS sites, and which program uses which file |
+| **CBOM**, cryptography | where encryption is used, and which | certificates of web servers with their last day and type of key, and the TLS version and cipher suite that each port answers with. Encryption inside the program code is not in it |
+| **KBOM**, Kubernetes | what a cluster consists of | nodes, applications, pods, images and what changed |
+
+You don't have to choose. A report on a server is the first three in one, and a report on a cluster has
+the images, the certificates and the KBOM.
+
+<details><summary>The comparison as text</summary>
+
+| | Darkhunt Inspect | [Syft](https://github.com/anchore/syft) | [Trivy](https://github.com/aquasecurity/trivy) |
+|---|---|---|---|
+| **Made for** | what runs on a server or in a cluster | SBOM of an image or a folder | finding security problems |
+| **Which inventory you get** | | | |
+| SBOM, software | yes | yes | yes |
+| OBOM, operations | yes | no | no |
+| CBOM, cryptography | yes, certificates and TLS of web servers | no | no |
+| KBOM, Kubernetes | yes | no | yes |
+| **On a server** | | | |
+| Linux packages | yes | yes | yes |
+| Services, scheduled tasks, installed Windows programs | yes | no | no |
+| IIS sites | yes | no | no |
+| Which libraries a running program has loaded | yes | no | no |
+| Real version of a DLL that somebody replaced | yes, next to the version in the package list | no, shows the old version | no, shows the old version |
+| Which site uses which certificate, and its last day | yes | no | no |
+| **In a Kubernetes cluster** | | | |
+| Which image each pod runs | yes | no | yes |
+| What changed from one revision to the next | yes | no | no |
+| Works without the right to read secrets | yes | – | no, the role in its documentation includes it |
+| **Elsewhere** | | | |
+| Source code | yes | yes | yes |
+| A container image on its own | no | yes | yes |
+| Known vulnerabilities | with Grype or Dependency-Track | with Grype | yes |
+| **The result** | | | |
+| A page to read (HTML) | yes | with your own template | with a template |
+| CycloneDX | yes | yes | yes |
+| SPDX | yes, with `-spdx` | yes | yes |
+
+“–” means that the question doesn't fit: Syft doesn't connect to a cluster.
+
+</details>
+
+**Which one to take:** for vulnerabilities take Trivy, and for an SBOM in your build Syft.
+Take Darkhunt Inspect to see what one server or cluster really runs, and to hand that to
+somebody else. It uses Syft to read packages. Grype and Dependency-Track can look
+for vulnerabilities in its JSON file.
+
+Compared on 23 December 2026 with Syft 1.58.0 and Trivy 0.77.0. We ran both on an application
+with a replaced DLL, and on a folder with a certificate; the other rows come from the documentation and the source code.
+Is something wrong or out of date? Open an issue.
 
 ## Supported systems
 
@@ -121,6 +184,8 @@ reason.
 | `-out <folder>` | Writes the report there, outside the application folders. The tool creates the folder. If it already has a report, the new one goes into a folder beside it, with the time in its name. |
 | `-root cms=<folder>` | Adds an application folder it missed, under the name `cms`. |
 | `-only` | Inspects just the folders you name with `-root`. |
+| `-spdx` | Also writes `inventory.spdx.json`: the software in the format SPDX 2.3. |
+| `-no-port-check` | Does not connect to the ports of this server. Without this option it starts TLS with them, as a browser does, to see the certificate and the encryption. It asks for no page and signs in nowhere. |
 | `-node <name>` | Your own name for this server, shown at the top of the page. |
 | `-redact <word>` | Removes this word from the report. |
 
@@ -138,6 +203,8 @@ Used after the word `cluster`. On Windows the command is the same, with the path
 | `-redact <word>` | Removes this word from the report. |
 | `-anonymous` | Replaces the names in the report with aliases such as `workload-…`. The screen shows which alias is which application; keep that list. Names of official Docker images and of Kubernetes itself stay. |
 | `-packages` | Also lists the packages inside the images. It downloads the images for that, so it takes minutes. Not together with `-anonymous`. |
+| `-spdx` | Also writes `inventory.spdx.json`: the software in the format SPDX 2.3. |
+| `-no-port-check` | Does not connect to the addresses of the applications to see their certificates. |
 | `-config-codes` | Gives each config map a code. The same content has the same code, so you can compare two clusters. |
 | `-no-update-check` | Does not ask github.com for a newer version of the tool. |
 
@@ -237,8 +304,8 @@ sudo "$(command -v darkhunt-inspect)" -out ~/reports/app-1
 ## Update
 
 Gets the newest release from GitHub and replaces the program. If something goes wrong,
-the old version stays. A report on a server uses no network, so it can't tell you
-about a newer release. `cluster` connects to your cluster, and with `-packages` also to the
+the old version stays. A report on a server connects only to the ports of the server itself, and
+with `-no-port-check` to nothing, so it can't tell you about a newer release. `cluster` connects to your cluster, to the addresses of its applications (not with `-no-port-check`), and with `-packages` also to the
 registries of its images. It also asks github.com for the newest release and tells you if
 there is one. Nothing about you or the cluster is sent there.
 
