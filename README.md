@@ -29,7 +29,6 @@ Nothing is uploaded, and nothing on the server or in the cluster is changed.
 
 ```powershell
 irm https://raw.githubusercontent.com/darkhunt-security/darkhunt-inspect-installer/main/install.ps1 | iex
-mkdir C:\Reports\app-1
 & "$env:LOCALAPPDATA\Programs\darkhunt-inspect\darkhunt-inspect.exe" -out C:\Reports\app-1
 ```
 
@@ -39,7 +38,6 @@ The `.exe` is not signed yet, so Windows may warn about an unknown publisher.
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/darkhunt-security/darkhunt-inspect-installer/main/install.sh | bash
-mkdir -p ~/reports/app-1
 sudo ~/.local/bin/darkhunt-inspect -out ~/reports/app-1
 ```
 
@@ -47,7 +45,6 @@ sudo ~/.local/bin/darkhunt-inspect -out ~/reports/app-1
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/darkhunt-security/darkhunt-inspect-installer/main/install.sh | bash
-mkdir -p ~/reports/my-app
 ~/.local/bin/darkhunt-inspect snapshot -root ~/my-app -out ~/reports/my-app
 ```
 
@@ -143,7 +140,7 @@ too much, make the report again with `-redact <word>`, and that word is removed.
 | Option | What it does |
 |---|---|
 | none | Shows which application folders it finds. Writes nothing. |
-| `-out <folder>` | Writes the report there. The folder must exist, outside the application folders. |
+| `-out <folder>` | Writes the report there, outside the application folders. The tool creates the folder. If it already has a report, the new one goes into a folder beside it, with the time in its name. |
 | `-root cms=<folder>` | Adds an application folder it missed, under the name `cms`. |
 | `-only` | Inspects just the folders you name with `-root`. |
 | `-node <name>` | Your own name for this server, shown at the top of the page. |
@@ -157,21 +154,20 @@ Run this on your own computer, not in the cluster. You need the access file of t
 **Windows**
 
 ```powershell
-mkdir C:\Reports\staging
 & "$env:LOCALAPPDATA\Programs\darkhunt-inspect\darkhunt-inspect.exe" cluster -kubeconfig C:\access.yaml -name staging -out C:\Reports\staging
 ```
 
 **Linux and Mac**
 
 ```bash
-mkdir -p ~/reports/staging
 ~/.local/bin/darkhunt-inspect cluster -kubeconfig ~/access.yaml -name staging -out ~/reports/staging
 ```
 
 You get the same two files. For every application in the cluster the page shows:
 
 - the image it should run, and the one that each pod really runs
-- its earlier revisions that the cluster still keeps, with their images
+- its earlier revisions that the cluster still keeps, with their images and what changed
+  from one to the next
 - its Helm release, and when Helm last changed it
 - restarts, health checks, and CPU and memory settings
 - its storage, and the services and addresses that lead to it
@@ -195,6 +191,7 @@ Names and addresses of the cluster's machines are not in it either.
 | `-anonymous` | Replaces the names in the report with aliases such as `workload-…`. The screen shows which alias is which application; keep that list. Names of official Docker images and of Kubernetes itself stay. |
 | `-packages` | Also lists the packages inside the images. It downloads the images for that, so it takes minutes. Not together with `-anonymous`. |
 | `-config-codes` | Gives each config map a code. The same content has the same code, so you can compare two clusters. |
+| `-no-update-check` | Does not ask github.com for a newer version of the tool. |
 
 ## A server without internet
 
@@ -220,7 +217,6 @@ Select-String windows-amd64 .\SHA256SUMS
 Both lines must show the same code. Capital letters make no difference.
 
 ```powershell
-mkdir C:\Reports\app-1
 .\darkhunt-inspect-windows-amd64.exe -out C:\Reports\app-1
 ```
 
@@ -234,15 +230,16 @@ It must say `OK`. On ARM, use the name ending in `arm64` below.
 
 ```bash
 chmod +x darkhunt-inspect-linux-amd64
-mkdir -p ~/reports/app-1
 sudo ./darkhunt-inspect-linux-amd64 -out ~/reports/app-1
 ```
 
 ## Update
 
 Gets the newest release from GitHub and replaces the program. If something goes wrong,
-the old version stays. A report on a server uses no network. `cluster` connects to your
-cluster, and with `-packages` also to the registries of its images.
+the old version stays. A report on a server uses no network, so it can't tell you
+about a newer release. `cluster` connects to your cluster, and with `-packages` also to the
+registries of its images. It also asks github.com for the newest release and tells you if
+there is one. Nothing about you or the cluster is sent there.
 
 **Windows**
 
