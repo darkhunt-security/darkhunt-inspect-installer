@@ -15,6 +15,14 @@ Nothing is uploaded, and nothing on the server or in the cluster is changed.
 
 ![The first page of a report: Windows version, memory, disks, and DLLs found in more than one version](docs/report.png)
 
+## Windows, Linux and Mac
+
+| | A whole server | One application folder | Kubernetes cluster |
+|---|---|---|---|
+| **Windows** Server 2016 or later, 64-bit | yes | yes | yes |
+| **Linux** 64-bit, Intel, AMD or ARM | yes | yes | yes |
+| **Mac** with Apple silicon, macOS 12 or later | no | yes | yes |
+
 ## Install and run
 
 **Windows** (PowerShell, started as administrator)
@@ -35,8 +43,51 @@ mkdir -p ~/reports/app-1
 sudo ~/.local/bin/darkhunt-inspect -out ~/reports/app-1
 ```
 
-Without administrator rights or `sudo` you still get a report, but the system hides some
-of the details.
+**Mac**
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/darkhunt-security/darkhunt-inspect-installer/main/install.sh | bash
+mkdir -p ~/reports/my-app
+~/.local/bin/darkhunt-inspect snapshot -root ~/my-app -out ~/reports/my-app
+```
+
+This reports on the folder `~/my-app`. For a cluster see [Kubernetes and Rancher](#kubernetes-and-rancher).
+
+On a server without administrator rights or `sudo` you still get a report, but the system
+hides some of the details.
+
+## A shorter command
+
+To type `darkhunt-inspect` instead of the whole path, enter the line for your shell once.
+Then open a new terminal.
+
+| Shell | Line |
+|---|---|
+| zsh, the usual one on a Mac | `echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc` |
+| bash on Linux | `echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc` |
+| bash on a Mac | `echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bash_profile` |
+| sh | `echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.profile` |
+| fish | `fish_add_path ~/.local/bin` |
+
+To see which shell you have: `echo $SHELL`
+
+**Windows** (PowerShell)
+
+```powershell
+[Environment]::SetEnvironmentVariable('Path', [Environment]::GetEnvironmentVariable('Path', 'User') + ";$env:LOCALAPPDATA\Programs\darkhunt-inspect", 'User')
+```
+
+Now this is enough:
+
+```bash
+darkhunt-inspect version
+```
+
+`sudo` often doesn't know the short command. On Linux, use this for a whole server:
+
+```bash
+sudo "$(command -v darkhunt-inspect)" -out ~/reports/app-1
+```
 
 ## The report
 
@@ -199,7 +250,7 @@ cluster, and with `-packages` also to the registries of its images.
 & "$env:LOCALAPPDATA\Programs\darkhunt-inspect\darkhunt-inspect.exe" update
 ```
 
-**Linux**
+**Linux and Mac**
 
 ```bash
 ~/.local/bin/darkhunt-inspect update
@@ -215,7 +266,7 @@ This deletes the program. Your reports stay.
 Remove-Item "$env:LOCALAPPDATA\Programs\darkhunt-inspect\darkhunt-inspect.exe*"
 ```
 
-**Linux**
+**Linux and Mac**
 
 ```bash
 rm ~/.local/bin/darkhunt-inspect*
@@ -231,7 +282,7 @@ $env:INSTALL_DIR = "D:\Tools"
 irm https://raw.githubusercontent.com/darkhunt-security/darkhunt-inspect-installer/main/install.ps1 | iex
 ```
 
-**Linux**
+**Linux and Mac**
 
 ```bash
 export DARKHUNT_INSPECT_VERSION="<release>"
@@ -240,10 +291,3 @@ curl -fsSL https://raw.githubusercontent.com/darkhunt-security/darkhunt-inspect-
 ```
 
 You need only the line for what you want to change.
-
-## Requirements
-
-- **Windows:** Windows Server 2016 or later, 64-bit
-- **Linux:** 64-bit, Intel, AMD or ARM
-- **Mac:** Apple silicon. Reports on a Kubernetes cluster, or on one folder at a time with
-  `darkhunt-inspect snapshot -root <folder> -out <folder>`
