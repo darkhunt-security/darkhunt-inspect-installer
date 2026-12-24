@@ -142,7 +142,7 @@ memory settings, its storage, and the services and routes that lead to it. An ac
 |---|---|
 | Names of applications, pods, images, variables, config maps and secrets | Values of variables, and what is in config maps and secrets. The tool does not ask the cluster for secrets |
 | Number, version and state of the machines | Names and addresses of the machines |
-| Routes and the last day of their certificates | Host names of the routes |
+| Routes and the last day of their certificates | Host names of the routes, unless you add `-host-names` |
 
 **Of a container image**
 
@@ -248,6 +248,7 @@ Used after the word `cluster`. On Windows the command is the same, with the path
 | `-packages` | Also lists the packages inside the images. It downloads the images for that, so it takes minutes. Not together with `-anonymous`. |
 | `-spdx` | Also writes `inventory.spdx.json`: the software in the format SPDX 2.3. |
 | `-no-port-check` | Does not connect to the addresses of the applications to see their certificates. |
+| `-host-names` | Puts the host names of the routes into the report, for example to match them with your DNS records. Without it the report only says how many there are. Think of it before you send the report to somebody. Not together with `-anonymous`. |
 | `-config-codes` | Reads the config maps and gives each one a code, its version and the time of its last change. The same content has the same code, so you can compare two clusters. |
 | `-no-update-check` | Does not ask github.com for a newer version of the tool. |
 
