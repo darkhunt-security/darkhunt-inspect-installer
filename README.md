@@ -181,7 +181,9 @@ server. This also shows when only some of the files were replaced.
 | In the build, on the finished application folder, with `snapshot` | what should be there |
 | On a schedule, for example every week | what somebody changed by hand in between |
 
-For **Azure DevOps**, with an agent on the server and the program in `C:\Tools`:
+These are steps for **Azure DevOps**, with an agent on the server.
+
+**Windows**, with the program in `C:\Tools`:
 
 ```yaml
 - powershell: |
@@ -193,8 +195,21 @@ For **Azure DevOps**, with an agent on the server and the program in `C:\Tools`:
   artifact: inventory
 ```
 
+**Ubuntu** or another Linux, with the program in `/opt/tools`:
+
+```yaml
+- bash: |
+    sudo /opt/tools/darkhunt-inspect -out "$(Agent.TempDirectory)/inventory" || code=$?
+    if [ "$code" = 3 ]; then exit 0; fi  # the report is written, some parts could not be read
+    exit ${code:-0}
+  displayName: Inventory of the server
+- publish: $(Agent.TempDirectory)/inventory
+  artifact: inventory
+```
+
 In other systems it is the same: run the program, accept the [exit codes](#exit-codes) 0 and 3, and
-keep the folder. For a complete report the agent needs administrator rights. The report then leaves the
+keep the folder. For a complete report the agent needs administrator rights, on Linux
+`sudo` without a password. The report then leaves the
 server and lies in your pipeline, so ask first if the server belongs to a customer. The tool makes the
 reports; it doesn't compare two of them.
 
