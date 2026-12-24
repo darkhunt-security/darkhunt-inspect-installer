@@ -126,7 +126,7 @@ footer{background:#111;color:#e9e6dd;padding:56px 0 64px}footer h2{color:#fff}fo
 </head>
 <body>
 <div class="strip part"><div class="wide">
-<span><i></i>13 of 14 sources complete; partial: loaded files, started as administrator</span>
+<span><i></i>14 of 15 sources complete; partial: loaded files, started as administrator</span>
 <a href="#not-collected">14 collection gaps, and why</a>
 </div></div>
 <div class="top"><div class="wide">
@@ -160,6 +160,7 @@ footer{background:#111;color:#e9e6dd;padding:56px 0 64px}footer h2{color:#fff}fo
 <li><a href="#services">Services <span>5</span></a></li>
 <li><a href="#tasks">Scheduled tasks <span>2</span></a></li>
 <li><a href="#programs">Running programs <span>5</span></a></li>
+<li><a href="#network">Open ports <span>8</span></a></li>
 <li><a href="#windows">Windows parts</a></li>
 <li class="part" title="Cryptography Bill of Materials">CBOM</li>
 <li><a href="#certificates">Certificates <span>3</span></a></li>
@@ -359,6 +360,43 @@ footer{background:#111;color:#e9e6dd;padding:56px 0 64px}footer h2{color:#fff}fo
 </details>
 </section>
 
+<section id="network">
+<h2>Open ports and firewall</h2>
+<h3 class="part-head">Firewall of the server</h3>
+<p>Windows Firewall</p>
+<div class="card"><table><thead><tr><th>Network</th><th>Firewall</th><th>Incoming, on a port without a rule</th><th>Outgoing, without a rule</th></tr></thead><tbody>
+<tr><td>Domain</td><td>on</td><td>blocked<small>3 rules for incoming</small></td><td>allowed<small>1 rule for outgoing</small></td></tr>
+<tr><td>Private<small>not in use</small></td><td>on</td><td>blocked<small>3 rules for incoming</small></td><td>allowed<small>1 rule for outgoing</small></td></tr>
+<tr><td>Public<small>not in use</small></td><td>off</td><td><small>2 rules for incoming</small></td><td><small>1 rule for outgoing</small></td></tr>
+</tbody></table></div>
+<h3 class="part-head">Firewall rules</h3>
+<p>The rules that somebody added. A rule that blocks goes before all that allow.</p>
+<div class="card"><table><thead><tr><th>Direction</th><th>Rule</th><th>Port</th><th>From or to</th></tr></thead><tbody>
+<tr><td>incoming</td><td>allow<small>Made-up time</small><small>program svchost.exe</small><small>service W32Time</small></td><td><span class="v">123</span> UDP</td><td>any address</td></tr>
+<tr><td>incoming<small>Domain, Private only</small></td><td>allow<small>Made-up web server for [address]</small><small>program System</small></td><td><span class="v">443</span> TCP</td><td>any address</td></tr>
+<tr><td>outgoing</td><td>block<small>Made-up no mail</small></td><td><span class="v">25</span> TCP</td><td>any address</td></tr>
+</tbody></table></div>
+<details><summary>1 other rule</summary><div class="card"><table><thead><tr><th>Direction</th><th>Rule</th><th>Port</th><th>From or to</th></tr></thead><tbody>
+<tr><td>incoming</td><td>allow<small>MadeUp-RPC-In</small><small>program svchost.exe</small><small>service W32Time</small><small>came with Windows</small></td><td><span class="v">RPC-EPMap</span> TCP</td><td>certain addresses</td></tr>
+</tbody></table></div></details>
+<h3 class="part-head">Open TCP ports</h3>
+<p>The tool started TLS with each port, from this server itself, and noted what came back. The firewall column says what the own firewall of this server is set to do with a new connection from another computer. A firewall in front of the server is not seen.</p>
+<div class="card"><table><thead><tr><th>Port</th><th>Program</th><th>Waits on</th><th>Firewall</th><th>Answer</th></tr></thead><tbody>
+<tr><td class="v">135</td><td>svchost.exe</td><td>every address</td><td><div>allowed from certain addresses</div><small>rule MadeUp-RPC-In</small></td><td><span class="soft">not tried, it starts in another way than with TLS</span></td></tr>
+<tr><td class="v">443</td><td>System</td><td>one address</td><td><div>allowed from any address</div><small>rule Made-up web server for [address]</small></td><td><div>certificate-1, until <span class="v">2028-01-27</span></div><small>TLS 1.3, TLS_AES_256_GCM_SHA384, key exchange X25519MLKEM768 (post-quantum)</small></td></tr>
+<tr><td class="v">1433</td><td>sqlservr.exe</td><td>every address</td><td><div>blocked, as for all ports without a rule</div></td><td><span class="soft">not tried, it starts in another way than with TLS</span></td></tr>
+<tr><td class="v">5986</td><td>System</td><td>every address</td><td><div>blocked, as for all ports without a rule</div></td><td><div>certificate-3, until <span class="v">2028-11-22</span></div><small>TLS 1.3, TLS_AES_256_GCM_SHA384, key exchange X25519MLKEM768 (post-quantum)</small></td></tr>
+<tr><td class="v">8080</td><td>dotnet.exe</td><td>this server only</td><td></td><td><span class="soft">no TLS</span></td></tr>
+<tr><td class="v">15671</td><td>erl.exe</td><td>every address</td><td><div>blocked, as for all ports without a rule</div></td><td><div>certificate-2, until <span class="v">2028-06-15</span></div><small>TLS 1.2, TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256, key exchange P256</small></td></tr>
+</tbody></table></div>
+<h3 class="part-head">Open UDP ports</h3>
+<p>UDP knows no connections: this is a list of the ports that programs have opened. The tool sends nothing to them.</p>
+<div class="card"><table><thead><tr><th>Port</th><th>Program</th><th>Waits on</th><th>Firewall</th></tr></thead><tbody>
+<tr><td><span class="v">123</span></td><td>svchost.exe</td><td>every address</td><td><div>allowed from any address</div><small>rule Made-up time</small></td></tr>
+<tr><td><span class="v">50100</span><small>and 1 more that the system chose</small></td><td>dotnet.exe</td><td>every address</td><td><div>blocked, as for all ports without a rule</div></td></tr>
+</tbody></table></div>
+</section>
+
 <section id="windows">
 <h2>Windows parts</h2>
 <h3 class="part-head">Updates</h3>
@@ -375,16 +413,6 @@ footer{background:#111;color:#e9e6dd;padding:56px 0 64px}footer h2{color:#fff}fo
 <tr><td class="nw"><span class="v">2028-01-27</span><small>certificate-1, since 2026-12-23</small></td><td><div>IIS Made-up Shop, port <span class="v">443</span></div></td><td><span class="soft">not a public one this tool knows</span></td><td><span class="v">RSA 2048</span><small>SHA256-RSA</small></td><td>2<small>with a wildcard</small></td></tr>
 <tr><td class="nw"><span class="v">2028-06-15</span><small>certificate-2, since 2026-12-23</small></td><td><div>erl.exe, port <span class="v">15671</span><small>sent by the port</small></div></td><td>self-signed</td><td><span class="v">ECDSA P-256</span><small>ECDSA-SHA256</small></td><td>1</td></tr>
 <tr><td class="nw"><span class="v">2028-11-22</span><small>certificate-3, since 2026-12-23</small></td><td><div>Windows web service (HTTP.sys), port <span class="v">5986</span></div></td><td>self-signed</td><td><span class="v">ECDSA P-256</span><small>ECDSA-SHA256</small></td><td>1</td></tr>
-</tbody></table></div>
-<h3 class="part-head">Open ports</h3>
-<p>The tool started TLS with each port, from this server itself, and noted what came back. A firewall is not looked at.</p>
-<div class="card"><table><thead><tr><th>Port</th><th>Program</th><th>Waits on</th><th>Answer</th></tr></thead><tbody>
-<tr><td class="v">135</td><td>svchost.exe</td><td>every address</td><td><span class="soft">not tried, it starts in another way than with TLS</span></td></tr>
-<tr><td class="v">443</td><td>System</td><td>one address</td><td><div>certificate-1, until <span class="v">2028-01-27</span></div><small>TLS 1.3, TLS_AES_256_GCM_SHA384, key exchange X25519MLKEM768 (post-quantum)</small></td></tr>
-<tr><td class="v">1433</td><td>sqlservr.exe</td><td>every address</td><td><span class="soft">not tried, it starts in another way than with TLS</span></td></tr>
-<tr><td class="v">5986</td><td>System</td><td>every address</td><td><div>certificate-3, until <span class="v">2028-11-22</span></div><small>TLS 1.3, TLS_AES_256_GCM_SHA384, key exchange X25519MLKEM768 (post-quantum)</small></td></tr>
-<tr><td class="v">8080</td><td>dotnet.exe</td><td>this server only</td><td><span class="soft">no TLS</span></td></tr>
-<tr><td class="v">15671</td><td>erl.exe</td><td>every address</td><td><div>certificate-2, until <span class="v">2028-06-15</span></div><small>TLS 1.2, TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256, key exchange P256</small></td></tr>
 </tbody></table></div>
 <h3 class="part-head">TLS settings of the whole server</h3>
 <div class="card"><table><thead><tr><th>Setting</th><th>Value</th><th>Read from</th></tr></thead><tbody>
@@ -434,6 +462,7 @@ footer{background:#111;color:#e9e6dd;padding:56px 0 64px}footer h2{color:#fff}fo
 <tr><td>scheduled tasks</td><td>complete</td><td class="v">2026-12-22 20:00:00</td></tr>
 <tr><td>iis</td><td>complete</td><td class="v">2026-12-22 20:00:00</td></tr>
 <tr><td>certificates and tls</td><td>complete</td><td class="v">2026-12-22 20:00:00</td></tr>
+<tr><td>firewall</td><td>complete</td><td class="v">2026-12-22 20:00:00</td></tr>
 <tr><td>products</td><td>complete</td><td class="v">2026-12-22 20:00:00</td></tr>
 <tr><td>open ports</td><td>complete</td><td class="v">2026-12-22 20:00:00</td></tr>
 </tbody></table></div>
@@ -450,7 +479,7 @@ footer{background:#111;color:#e9e6dd;padding:56px 0 64px}footer h2{color:#fff}fo
 <footer id="about"><div class="wide">
 <h2>About this report</h2>
 <dl class="kv">
-<dt>Report ID</dt><dd><code>urn:uuid:0fdedd56-6b13-879c-9811-a68b0f965e6c</code></dd>
+<dt>Report ID</dt><dd><code>urn:uuid:f08f75b8-9eca-87fb-9d10-55212c986adc</code></dd>
 <dt>Installation code</dt><dd><code>ce9593d6c5f85b1e0d33295878e4037e</code></dd>
 <dt>Hardware code</dt><dd><code>1228219ab2ac2cbb72b8461b7d77be8e</code></dd>
 <dt>Tool version</dt><dd>sample</dd>
@@ -584,6 +613,7 @@ footer{background:#111;color:#e9e6dd;padding:56px 0 64px}footer h2{color:#fff}fo
 })();
 </script>
 </body></html>
+
 
 
 

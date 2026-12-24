@@ -37,7 +37,7 @@ looks at the server itself and writes down what is there.
 | What is inside a container image? | Its system and all its packages, before it runs anywhere |
 
 Use it before an upgrade, when support asks for versions, or to keep a record of a server.
-In application folders it finds the packages of .NET, Node.js, Python, Java, Go, PHP, Ruby and Rust.
+It finds the packages of [eight languages](#supported-languages), among them .NET, Java, Node.js and Python.
 
 ## What you get
 
@@ -61,6 +61,27 @@ in the cluster is changed, and nothing is uploaded.
 | **Windows** Server 2016 or later, 64-bit | yes | yes | yes | yes |
 | **Linux** 64-bit, Intel, AMD or ARM | yes | yes | yes | yes |
 | **Mac** with Apple silicon, macOS 12 or later | no | yes | yes | yes |
+
+## Supported languages
+
+In every application folder, on Windows and Linux, it finds the packages of:
+
+| Language | What is really there | What a package list asks for |
+|---|---|---|
+| .NET | `.deps.json`, also inside a single `.exe`; versions of the DLLs | `packages.lock.json`, `packages.config` |
+| Node.js | `node_modules` | `package-lock.json`, `yarn.lock`, `pnpm-lock.yaml` |
+| Python | `site-packages`, also in a virtual environment | `requirements.txt`, `poetry.lock`, `Pipfile.lock`, `uv.lock` |
+| Java | JAR and WAR files, also one inside another | `pom.xml`, `gradle.lockfile` |
+| Go | the compiled program | `go.mod` |
+| PHP | `vendor` of Composer | `composer.lock` |
+| Ruby | installed gems | `Gemfile.lock` |
+| Rust | a program built with `cargo auditable` | `Cargo.lock` |
+
+The two can differ: `package-lock.json` asks for lodash 4.17.21, and `node_modules` holds 4.17.20.
+The report shows such packages first. In a container image it lists only what is really there.
+
+These are the languages that we test. [Syft](https://github.com/anchore/syft), which reads the packages,
+knows more, and what it finds is in the report too.
 
 ## Quick start
 
