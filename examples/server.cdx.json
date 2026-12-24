@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:0fdedd56-6b13-879c-9811-a68b0f965e6c",
+  "serialNumber": "urn:uuid:f08f75b8-9eca-87fb-9d10-55212c986adc",
   "version": 1,
   "metadata": {
     "timestamp": "2026-12-22T20:00:00Z",
@@ -88,6 +88,10 @@
         },
         {
           "name": "darkhunt:inspect:coverage:certificates-and-tls",
+          "value": "complete"
+        },
+        {
+          "name": "darkhunt:inspect:coverage:firewall",
           "value": "complete"
         },
         {
@@ -985,20 +989,52 @@
           "value": "Windows web service (HTTP.sys), port 5986: certificate-3; the port sent certificate-3"
         },
         {
-          "name": "darkhunt:inspect:tls:open-port",
-          "value": "port 135, svchost.exe, every address: not tried"
+          "name": "darkhunt:inspect:firewall:program",
+          "value": "Windows Firewall"
+        },
+        {
+          "name": "darkhunt:inspect:firewall:network",
+          "value": "Domain: on, 3 rules for incoming connections, a port without a rule is blocked; outgoing connections without a rule are allowed, 1 rule"
+        },
+        {
+          "name": "darkhunt:inspect:firewall:network",
+          "value": "Private, not in use: on, 3 rules for incoming connections, a port without a rule is blocked; outgoing connections without a rule are allowed, 1 rule"
+        },
+        {
+          "name": "darkhunt:inspect:firewall:network",
+          "value": "Public, not in use: off"
+        },
+        {
+          "name": "darkhunt:inspect:firewall:rule",
+          "value": "incoming: allow, UDP port 123, from any address, rule “Made-up time”, program svchost.exe, service W32Time"
+        },
+        {
+          "name": "darkhunt:inspect:firewall:rule",
+          "value": "incoming: allow, TCP port 443, from any address, rule “Made-up web server for [address]”, program System, Domain and Private only"
+        },
+        {
+          "name": "darkhunt:inspect:firewall:rule",
+          "value": "incoming: allow, TCP ports RPC-EPMap, from certain addresses, rule “MadeUp-RPC-In”, program svchost.exe, service W32Time, came with Windows"
+        },
+        {
+          "name": "darkhunt:inspect:firewall:rule",
+          "value": "outgoing: block, TCP port 25, to any address, rule “Made-up no mail”"
         },
         {
           "name": "darkhunt:inspect:tls:open-port",
-          "value": "port 443, System, one address: certificate-1; agreed on TLS 1.3, TLS_AES_256_GCM_SHA384, key exchange X25519MLKEM768 (post-quantum)"
+          "value": "port 135, svchost.exe, every address: not tried; firewall: allowed from certain addresses, rule “MadeUp-RPC-In”"
         },
         {
           "name": "darkhunt:inspect:tls:open-port",
-          "value": "port 1433, sqlservr.exe, every address: not tried"
+          "value": "port 443, System, one address: certificate-1; agreed on TLS 1.3, TLS_AES_256_GCM_SHA384, key exchange X25519MLKEM768 (post-quantum); firewall: allowed from any address, rule “Made-up web server for [address]”"
         },
         {
           "name": "darkhunt:inspect:tls:open-port",
-          "value": "port 5986, System, every address: certificate-3; agreed on TLS 1.3, TLS_AES_256_GCM_SHA384, key exchange X25519MLKEM768 (post-quantum)"
+          "value": "port 1433, sqlservr.exe, every address: not tried; firewall: blocked, as for all ports without a rule"
+        },
+        {
+          "name": "darkhunt:inspect:tls:open-port",
+          "value": "port 5986, System, every address: certificate-3; agreed on TLS 1.3, TLS_AES_256_GCM_SHA384, key exchange X25519MLKEM768 (post-quantum); firewall: blocked, as for all ports without a rule"
         },
         {
           "name": "darkhunt:inspect:tls:open-port",
@@ -1006,7 +1042,15 @@
         },
         {
           "name": "darkhunt:inspect:tls:open-port",
-          "value": "port 15671, erl.exe, every address: certificate-2; agreed on TLS 1.2, TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256, key exchange P256"
+          "value": "port 15671, erl.exe, every address: certificate-2; agreed on TLS 1.2, TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256, key exchange P256; firewall: blocked, as for all ports without a rule"
+        },
+        {
+          "name": "darkhunt:inspect:udp:open-port",
+          "value": "port 123, svchost.exe, every address; firewall: allowed from any address, rule “Made-up time”"
+        },
+        {
+          "name": "darkhunt:inspect:udp:open-port",
+          "value": "port 50100 and 1 more that the system chose, dotnet.exe, every address; firewall: blocked, as for all ports without a rule"
         },
         {
           "name": "darkhunt:inspect:tls:setting:ssl-3.0-server",
