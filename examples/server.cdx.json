@@ -1,0 +1,3668 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:0fdedd56-6b13-879c-9811-a68b0f965e6c",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-22T20:00:00Z",
+    "lifecycles": [
+      {
+        "phase": "operations"
+      }
+    ],
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "publisher": "Darkhunt",
+          "name": "darkhunt-inspect",
+          "version": "sample"
+        }
+      ]
+    },
+    "component": {
+      "bom-ref": "inventory",
+      "type": "device",
+      "name": "dep-07/app-1",
+      "properties": [
+        {
+          "name": "darkhunt:inspect:deployment",
+          "value": "dep-07"
+        },
+        {
+          "name": "darkhunt:inspect:node",
+          "value": "app-1"
+        },
+        {
+          "name": "darkhunt:inspect:completeness",
+          "value": "incomplete"
+        },
+        {
+          "name": "darkhunt:inspect:started-as-administrator",
+          "value": "true"
+        },
+        {
+          "name": "darkhunt:inspect:coverage:host",
+          "value": "complete"
+        },
+        {
+          "name": "darkhunt:inspect:coverage:updates",
+          "value": "complete"
+        },
+        {
+          "name": "darkhunt:inspect:coverage:windows-features",
+          "value": "complete"
+        },
+        {
+          "name": "darkhunt:inspect:coverage:server-roles",
+          "value": "complete"
+        },
+        {
+          "name": "darkhunt:inspect:coverage:hardware",
+          "value": "complete"
+        },
+        {
+          "name": "darkhunt:inspect:coverage:installed-software",
+          "value": "complete"
+        },
+        {
+          "name": "darkhunt:inspect:coverage:services",
+          "value": "complete"
+        },
+        {
+          "name": "darkhunt:inspect:coverage:processes",
+          "value": "complete"
+        },
+        {
+          "name": "darkhunt:inspect:coverage:loaded-files",
+          "value": "partial"
+        },
+        {
+          "name": "darkhunt:inspect:coverage:scheduled-tasks",
+          "value": "complete"
+        },
+        {
+          "name": "darkhunt:inspect:coverage:iis",
+          "value": "complete"
+        },
+        {
+          "name": "darkhunt:inspect:coverage:certificates-and-tls",
+          "value": "complete"
+        },
+        {
+          "name": "darkhunt:inspect:coverage:products",
+          "value": "complete"
+        },
+        {
+          "name": "darkhunt:inspect:coverage:open-ports",
+          "value": "complete"
+        },
+        {
+          "name": "darkhunt:inspect:machine-id:windows-installation",
+          "value": "ce9593d6c5f85b1e0d33295878e4037e"
+        },
+        {
+          "name": "darkhunt:inspect:machine-id:windows-installation:status",
+          "value": "observed"
+        },
+        {
+          "name": "darkhunt:inspect:machine-id:windows-installation:source",
+          "value": "registry"
+        },
+        {
+          "name": "darkhunt:inspect:machine-id:hardware",
+          "value": "1228219ab2ac2cbb72b8461b7d77be8e"
+        },
+        {
+          "name": "darkhunt:inspect:machine-id:hardware:status",
+          "value": "observed"
+        },
+        {
+          "name": "darkhunt:inspect:machine-id:hardware:source",
+          "value": "Windows management service"
+        },
+        {
+          "name": "darkhunt:inspect:folder:root-1",
+          "value": "not-inspected; found in IIS application"
+        },
+        {
+          "name": "darkhunt:inspect:folder:root-2",
+          "value": "not-inspected; found in Windows service"
+        },
+        {
+          "name": "darkhunt:inspect:folder:root-3",
+          "value": "not-inspected; found in IIS application"
+        },
+        {
+          "name": "darkhunt:inspect:folder:root-4",
+          "value": "not-inspected; found in Windows service"
+        },
+        {
+          "name": "darkhunt:inspect:folder:root-5",
+          "value": "not-inspected; found in scheduled task"
+        },
+        {
+          "name": "darkhunt:inspect:privacy:values-removed",
+          "value": "0"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "application:cms",
+      "type": "application",
+      "name": "cms",
+      "properties": [
+        {
+          "name": "darkhunt:inspect:files:completeness",
+          "value": "complete"
+        },
+        {
+          "name": "darkhunt:inspect:files:fingerprint",
+          "value": "213678bfac82dcd058fbd1515f56e83b5f411328904d099f2593a65ecd043f59"
+        },
+        {
+          "name": "darkhunt:inspect:files:excluded-configuration",
+          "value": "1"
+        },
+        {
+          "name": "darkhunt:inspect:files:excluded-other",
+          "value": "0"
+        },
+        {
+          "name": "darkhunt:inspect:files:included-kind",
+          "value": "library"
+        },
+        {
+          "name": "darkhunt:inspect:files:included-kind",
+          "value": "executable"
+        },
+        {
+          "name": "darkhunt:inspect:files:included-kind",
+          "value": "web-forms"
+        },
+        {
+          "name": "darkhunt:inspect:files:included-kind",
+          "value": "javascript"
+        },
+        {
+          "name": "darkhunt:inspect:files:included-kind",
+          "value": "dotnet-manifest"
+        },
+        {
+          "name": "darkhunt:inspect:files:included-kind",
+          "value": "script"
+        },
+        {
+          "name": "darkhunt:inspect:connection:sqlserver",
+          "value": "another-server"
+        },
+        {
+          "name": "darkhunt:inspect:connection:sqlserver:status",
+          "value": "derived"
+        },
+        {
+          "name": "darkhunt:inspect:connection:sqlserver:source",
+          "value": "Web.config"
+        }
+      ],
+      "components": [
+        {
+          "bom-ref": "file:cms:default.aspx",
+          "type": "file",
+          "name": "cms/Default.aspx",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "0d8b6295292b6295a3c378deca7f2e5747cc477204a5d9d3bed93380c321f488"
+            }
+          ],
+          "properties": [
+            {
+              "name": "darkhunt:inspect:file:path",
+              "value": "Default.aspx"
+            },
+            {
+              "name": "darkhunt:inspect:file:kind",
+              "value": "web-forms"
+            },
+            {
+              "name": "darkhunt:inspect:file:size",
+              "value": "11"
+            },
+            {
+              "name": "darkhunt:inspect:file:modified-at",
+              "value": "2026-12-12T20:00:00Z"
+            }
+          ]
+        },
+        {
+          "bom-ref": "file:cms:bin/madeup.cms.dll",
+          "type": "file",
+          "name": "cms/bin/MadeUp.Cms.dll",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "48168fa99cb7e014e77dbf4af79fc5b2a50caac8e820883ea7326f88bc713ac9"
+            }
+          ],
+          "properties": [
+            {
+              "name": "darkhunt:inspect:file:path",
+              "value": "bin/MadeUp.Cms.dll"
+            },
+            {
+              "name": "darkhunt:inspect:file:kind",
+              "value": "library"
+            },
+            {
+              "name": "darkhunt:inspect:file:size",
+              "value": "7"
+            },
+            {
+              "name": "darkhunt:inspect:file:modified-at",
+              "value": "2026-12-12T20:00:00Z"
+            },
+            {
+              "name": "darkhunt:inspect:binary:kind",
+              "value": "unreadable"
+            }
+          ]
+        },
+        {
+          "bom-ref": "file:cms:bin/newtonsoft.json.dll",
+          "type": "file",
+          "name": "cms/bin/Newtonsoft.Json.dll",
+          "version": "13.0.1.25517",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "b624949df8b0e3a6153fdfb730a7c6f4990b6592ee0d922e1788433d276610f3"
+            }
+          ],
+          "properties": [
+            {
+              "name": "darkhunt:inspect:file:path",
+              "value": "bin/Newtonsoft.Json.dll"
+            },
+            {
+              "name": "darkhunt:inspect:file:kind",
+              "value": "library"
+            },
+            {
+              "name": "darkhunt:inspect:file:size",
+              "value": "701992"
+            },
+            {
+              "name": "darkhunt:inspect:file:modified-at",
+              "value": "2026-12-12T20:00:00Z"
+            },
+            {
+              "name": "darkhunt:inspect:binary:kind",
+              "value": "managed"
+            },
+            {
+              "name": "darkhunt:inspect:binary:architecture",
+              "value": "any CPU"
+            },
+            {
+              "name": "darkhunt:inspect:assembly:name",
+              "value": "Newtonsoft.Json"
+            },
+            {
+              "name": "darkhunt:inspect:assembly:version",
+              "value": "13.0.0.0"
+            },
+            {
+              "name": "darkhunt:inspect:assembly:public-key-token",
+              "value": "30ad4fe6b2a6aeed"
+            },
+            {
+              "name": "darkhunt:inspect:assembly:product-version",
+              "value": "13.0.1+ae9fe44e1323e91bcbd185ca1a14099fba7c021f"
+            },
+            {
+              "name": "darkhunt:inspect:assembly:reference",
+              "value": "System 4.0.0.0"
+            },
+            {
+              "name": "darkhunt:inspect:assembly:reference",
+              "value": "System.Core 4.0.0.0"
+            },
+            {
+              "name": "darkhunt:inspect:assembly:reference",
+              "value": "System.Data 4.0.0.0"
+            },
+            {
+              "name": "darkhunt:inspect:assembly:reference",
+              "value": "System.Numerics 4.0.0.0"
+            },
+            {
+              "name": "darkhunt:inspect:assembly:reference",
+              "value": "System.Runtime.Serialization 4.0.0.0"
+            },
+            {
+              "name": "darkhunt:inspect:assembly:reference",
+              "value": "System.Xml 4.0.0.0"
+            },
+            {
+              "name": "darkhunt:inspect:assembly:reference",
+              "value": "System.Xml.Linq 4.0.0.0"
+            },
+            {
+              "name": "darkhunt:inspect:assembly:reference",
+              "value": "mscorlib 4.0.0.0"
+            },
+            {
+              "name": "darkhunt:inspect:signature:state",
+              "value": "signed"
+            },
+            {
+              "name": "darkhunt:inspect:signature:signer",
+              "value": "Json.NET (.NET Foundation)"
+            },
+            {
+              "name": "darkhunt:inspect:signature:issuer",
+              "value": ".NET Foundation Projects Code Signing CA"
+            },
+            {
+              "name": "darkhunt:inspect:signature:certificate-serial",
+              "value": "0a71a1b0c296f5c79065470a3c20537e"
+            },
+            {
+              "name": "darkhunt:inspect:signature:certificate-valid-until",
+              "value": "2021-10-29"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "bom-ref": "external:cms:sqlserver",
+      "type": "application",
+      "name": "SQL Server",
+      "properties": [
+        {
+          "name": "darkhunt:inspect:version:status",
+          "value": "external"
+        }
+      ],
+      "isExternal": true
+    },
+    {
+      "bom-ref": "application:documents",
+      "type": "application",
+      "name": "documents",
+      "properties": [
+        {
+          "name": "darkhunt:inspect:files:completeness",
+          "value": "complete"
+        },
+        {
+          "name": "darkhunt:inspect:files:fingerprint",
+          "value": "0aaec6a3e5d0ef62a55a6ef704857d9c63aca386dca82717ceafb98cb1add175"
+        },
+        {
+          "name": "darkhunt:inspect:files:excluded-configuration",
+          "value": "1"
+        },
+        {
+          "name": "darkhunt:inspect:files:excluded-other",
+          "value": "0"
+        },
+        {
+          "name": "darkhunt:inspect:files:included-kind",
+          "value": "library"
+        },
+        {
+          "name": "darkhunt:inspect:files:included-kind",
+          "value": "executable"
+        },
+        {
+          "name": "darkhunt:inspect:files:included-kind",
+          "value": "web-forms"
+        },
+        {
+          "name": "darkhunt:inspect:files:included-kind",
+          "value": "javascript"
+        },
+        {
+          "name": "darkhunt:inspect:files:included-kind",
+          "value": "dotnet-manifest"
+        },
+        {
+          "name": "darkhunt:inspect:files:included-kind",
+          "value": "script"
+        },
+        {
+          "name": "darkhunt:inspect:application:declared",
+          "value": "MadeUp.Documents 9.5.0, application manifest (.deps.json)"
+        },
+        {
+          "name": "darkhunt:inspect:connection:rabbitmq",
+          "value": "this-server"
+        },
+        {
+          "name": "darkhunt:inspect:connection:rabbitmq:status",
+          "value": "observed"
+        },
+        {
+          "name": "darkhunt:inspect:connection:rabbitmq:source",
+          "value": "appsettings.json"
+        }
+      ],
+      "components": [
+        {
+          "bom-ref": "file:documents:madeup.documents.deps.json",
+          "type": "file",
+          "name": "documents/MadeUp.Documents.deps.json",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "c6ca80d938a691afe73ce37d67638728a508eafbfc16dcc304a4a64e0f1849be"
+            }
+          ],
+          "properties": [
+            {
+              "name": "darkhunt:inspect:file:path",
+              "value": "MadeUp.Documents.deps.json"
+            },
+            {
+              "name": "darkhunt:inspect:file:kind",
+              "value": "dotnet-manifest"
+            },
+            {
+              "name": "darkhunt:inspect:file:size",
+              "value": "413"
+            },
+            {
+              "name": "darkhunt:inspect:file:modified-at",
+              "value": "2026-12-12T20:00:00Z"
+            }
+          ]
+        },
+        {
+          "bom-ref": "file:documents:madeup.documents.exe",
+          "type": "file",
+          "name": "documents/MadeUp.Documents.exe",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "48168fa99cb7e014e77dbf4af79fc5b2a50caac8e820883ea7326f88bc713ac9"
+            }
+          ],
+          "properties": [
+            {
+              "name": "darkhunt:inspect:file:path",
+              "value": "MadeUp.Documents.exe"
+            },
+            {
+              "name": "darkhunt:inspect:file:kind",
+              "value": "executable"
+            },
+            {
+              "name": "darkhunt:inspect:file:size",
+              "value": "7"
+            },
+            {
+              "name": "darkhunt:inspect:file:modified-at",
+              "value": "2026-12-12T20:00:00Z"
+            },
+            {
+              "name": "darkhunt:inspect:binary:kind",
+              "value": "unreadable"
+            }
+          ]
+        },
+        {
+          "bom-ref": "file:documents:rabbitmq.client.dll",
+          "type": "file",
+          "name": "documents/RabbitMQ.Client.dll",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "48168fa99cb7e014e77dbf4af79fc5b2a50caac8e820883ea7326f88bc713ac9"
+            }
+          ],
+          "properties": [
+            {
+              "name": "darkhunt:inspect:file:path",
+              "value": "RabbitMQ.Client.dll"
+            },
+            {
+              "name": "darkhunt:inspect:file:kind",
+              "value": "library"
+            },
+            {
+              "name": "darkhunt:inspect:file:size",
+              "value": "7"
+            },
+            {
+              "name": "darkhunt:inspect:file:modified-at",
+              "value": "2026-12-12T20:00:00Z"
+            },
+            {
+              "name": "darkhunt:inspect:binary:kind",
+              "value": "unreadable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "bom-ref": "package:rabbitmq.client@6.8.1",
+      "type": "library",
+      "name": "RabbitMQ.Client",
+      "version": "6.8.1",
+      "purl": "pkg:nuget/RabbitMQ.Client@6.8.1",
+      "properties": [
+        {
+          "name": "darkhunt:inspect:version:status",
+          "value": "observed"
+        },
+        {
+          "name": "darkhunt:inspect:version:source",
+          "value": "application manifest (.deps.json)"
+        },
+        {
+          "name": "darkhunt:inspect:version:observed-at",
+          "value": "2026-12-22T20:00:00Z"
+        },
+        {
+          "name": "darkhunt:inspect:used-by",
+          "value": "documents"
+        },
+        {
+          "name": "darkhunt:inspect:package:declared-file",
+          "value": "documents:RabbitMQ.Client.dll"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "version",
+            "confidence": 1,
+            "concludedValue": "6.8.1",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1,
+                "value": "application manifest (.deps.json)"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "package:system.text.json@8.0.4",
+      "type": "library",
+      "name": "System.Text.Json",
+      "version": "8.0.4",
+      "purl": "pkg:nuget/System.Text.Json@8.0.4",
+      "properties": [
+        {
+          "name": "darkhunt:inspect:version:status",
+          "value": "observed"
+        },
+        {
+          "name": "darkhunt:inspect:version:source",
+          "value": "application manifest (.deps.json)"
+        },
+        {
+          "name": "darkhunt:inspect:version:observed-at",
+          "value": "2026-12-22T20:00:00Z"
+        },
+        {
+          "name": "darkhunt:inspect:used-by",
+          "value": "documents"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "version",
+            "confidence": 1,
+            "concludedValue": "8.0.4",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1,
+                "value": "application manifest (.deps.json)"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "application:portal",
+      "type": "application",
+      "name": "portal",
+      "properties": [
+        {
+          "name": "darkhunt:inspect:files:completeness",
+          "value": "complete"
+        },
+        {
+          "name": "darkhunt:inspect:files:fingerprint",
+          "value": "cb1724f181a9299ed04929c51c64fd86493d0c6556c10719516dd142c3ac0063"
+        },
+        {
+          "name": "darkhunt:inspect:files:excluded-configuration",
+          "value": "4"
+        },
+        {
+          "name": "darkhunt:inspect:files:excluded-other",
+          "value": "0"
+        },
+        {
+          "name": "darkhunt:inspect:files:included-kind",
+          "value": "library"
+        },
+        {
+          "name": "darkhunt:inspect:files:included-kind",
+          "value": "executable"
+        },
+        {
+          "name": "darkhunt:inspect:files:included-kind",
+          "value": "web-forms"
+        },
+        {
+          "name": "darkhunt:inspect:files:included-kind",
+          "value": "javascript"
+        },
+        {
+          "name": "darkhunt:inspect:files:included-kind",
+          "value": "dotnet-manifest"
+        },
+        {
+          "name": "darkhunt:inspect:files:included-kind",
+          "value": "script"
+        },
+        {
+          "name": "darkhunt:inspect:application:declared",
+          "value": "madeup-portal 2.3.0, installed files"
+        },
+        {
+          "name": "darkhunt:inspect:application:declared",
+          "value": "madeup-portal 2.3.0, package list"
+        }
+      ],
+      "components": [
+        {
+          "bom-ref": "file:portal:server.js",
+          "type": "file",
+          "name": "portal/server.js",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "48168fa99cb7e014e77dbf4af79fc5b2a50caac8e820883ea7326f88bc713ac9"
+            }
+          ],
+          "properties": [
+            {
+              "name": "darkhunt:inspect:file:path",
+              "value": "server.js"
+            },
+            {
+              "name": "darkhunt:inspect:file:kind",
+              "value": "javascript"
+            },
+            {
+              "name": "darkhunt:inspect:file:size",
+              "value": "7"
+            },
+            {
+              "name": "darkhunt:inspect:file:modified-at",
+              "value": "2026-12-12T20:00:00Z"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "bom-ref": "package:npm:express@4.18.2",
+      "type": "library",
+      "name": "express",
+      "version": "4.18.2",
+      "purl": "pkg:npm/express@4.18.2",
+      "properties": [
+        {
+          "name": "darkhunt:inspect:version:status",
+          "value": "observed"
+        },
+        {
+          "name": "darkhunt:inspect:version:source",
+          "value": "installed files"
+        },
+        {
+          "name": "darkhunt:inspect:version:observed-at",
+          "value": "2026-12-22T20:00:00Z"
+        },
+        {
+          "name": "darkhunt:inspect:used-by",
+          "value": "portal"
+        },
+        {
+          "name": "darkhunt:inspect:package:kind",
+          "value": "npm"
+        },
+        {
+          "name": "darkhunt:inspect:version:source",
+          "value": "package list"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "version",
+            "confidence": 1,
+            "concludedValue": "4.18.2",
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1,
+                "value": "installed files"
+              }
+            ]
+          },
+          {
+            "field": "version",
+            "confidence": 1,
+            "concludedValue": "4.18.2",
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1,
+                "value": "package list"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "package:npm:lodash@4.17.20",
+      "type": "library",
+      "name": "lodash",
+      "version": "4.17.20",
+      "purl": "pkg:npm/lodash@4.17.20",
+      "properties": [
+        {
+          "name": "darkhunt:inspect:version:status",
+          "value": "observed"
+        },
+        {
+          "name": "darkhunt:inspect:version:source",
+          "value": "installed files"
+        },
+        {
+          "name": "darkhunt:inspect:version:observed-at",
+          "value": "2026-12-22T20:00:00Z"
+        },
+        {
+          "name": "darkhunt:inspect:used-by",
+          "value": "portal"
+        },
+        {
+          "name": "darkhunt:inspect:package:kind",
+          "value": "npm"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "version",
+            "confidence": 1,
+            "concludedValue": "4.17.20",
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1,
+                "value": "installed files"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "package:npm:lodash@4.17.21",
+      "type": "library",
+      "name": "lodash",
+      "version": "4.17.21",
+      "purl": "pkg:npm/lodash@4.17.21",
+      "properties": [
+        {
+          "name": "darkhunt:inspect:version:status",
+          "value": "observed"
+        },
+        {
+          "name": "darkhunt:inspect:version:source",
+          "value": "package list"
+        },
+        {
+          "name": "darkhunt:inspect:version:observed-at",
+          "value": "2026-12-22T20:00:00Z"
+        },
+        {
+          "name": "darkhunt:inspect:used-by",
+          "value": "portal"
+        },
+        {
+          "name": "darkhunt:inspect:package:kind",
+          "value": "npm"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "version",
+            "confidence": 1,
+            "concludedValue": "4.17.21",
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1,
+                "value": "package list"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "operating-system",
+      "type": "operating-system",
+      "name": "Microsoft Windows Server 2022 Standard",
+      "version": "20348.2849",
+      "properties": [
+        {
+          "name": "darkhunt:inspect:version:status",
+          "value": "observed"
+        },
+        {
+          "name": "darkhunt:inspect:version:source",
+          "value": "registry"
+        },
+        {
+          "name": "darkhunt:inspect:version:observed-at",
+          "value": "2026-12-22T20:00:00Z"
+        },
+        {
+          "name": "darkhunt:inspect:windows:edition",
+          "value": "ServerStandard"
+        },
+        {
+          "name": "darkhunt:inspect:windows:edition:status",
+          "value": "observed"
+        },
+        {
+          "name": "darkhunt:inspect:windows:edition:source",
+          "value": "registry"
+        },
+        {
+          "name": "darkhunt:inspect:windows:release",
+          "value": "10.0.20348 (21H2)"
+        },
+        {
+          "name": "darkhunt:inspect:windows:release:status",
+          "value": "observed"
+        },
+        {
+          "name": "darkhunt:inspect:windows:release:source",
+          "value": "Windows management service"
+        },
+        {
+          "name": "darkhunt:inspect:windows:architecture",
+          "value": "64-bit"
+        },
+        {
+          "name": "darkhunt:inspect:windows:architecture:status",
+          "value": "observed"
+        },
+        {
+          "name": "darkhunt:inspect:windows:architecture:source",
+          "value": "Windows management service"
+        },
+        {
+          "name": "darkhunt:inspect:windows:last-start",
+          "value": "2026-12-20T20:00:00Z"
+        },
+        {
+          "name": "darkhunt:inspect:windows:last-start:status",
+          "value": "observed"
+        },
+        {
+          "name": "darkhunt:inspect:windows:last-start:source",
+          "value": "Windows management service"
+        },
+        {
+          "name": "darkhunt:inspect:windows:uptime-seconds",
+          "value": "172800"
+        },
+        {
+          "name": "darkhunt:inspect:windows:reboot-indicators",
+          "value": "Windows Update"
+        },
+        {
+          "name": "darkhunt:inspect:windows:reboot-indicators:status",
+          "value": "observed"
+        },
+        {
+          "name": "darkhunt:inspect:windows:reboot-indicators:source",
+          "value": "registry"
+        },
+        {
+          "name": "darkhunt:inspect:windows:role",
+          "value": "Web Server (IIS)"
+        },
+        {
+          "name": "darkhunt:inspect:windows:update",
+          "value": "KB5000001"
+        },
+        {
+          "name": "darkhunt:inspect:windows:update",
+          "value": "KB5000002 11/12/2026"
+        },
+        {
+          "name": "darkhunt:inspect:windows:feature",
+          "value": "IIS-WebServer"
+        },
+        {
+          "name": "darkhunt:inspect:windows:feature",
+          "value": "NetFx4"
+        },
+        {
+          "name": "darkhunt:inspect:tls:endpoint",
+          "value": "IIS Made-up Shop, port 443: certificate-1; the port sent certificate-1"
+        },
+        {
+          "name": "darkhunt:inspect:tls:endpoint",
+          "value": "Windows web service (HTTP.sys), port 5986: certificate-3; the port sent certificate-3"
+        },
+        {
+          "name": "darkhunt:inspect:tls:open-port",
+          "value": "port 135, svchost.exe, every address: not tried"
+        },
+        {
+          "name": "darkhunt:inspect:tls:open-port",
+          "value": "port 443, System, one address: certificate-1; agreed on TLS 1.3, TLS_AES_256_GCM_SHA384, key exchange X25519MLKEM768 (post-quantum)"
+        },
+        {
+          "name": "darkhunt:inspect:tls:open-port",
+          "value": "port 1433, sqlservr.exe, every address: not tried"
+        },
+        {
+          "name": "darkhunt:inspect:tls:open-port",
+          "value": "port 5986, System, every address: certificate-3; agreed on TLS 1.3, TLS_AES_256_GCM_SHA384, key exchange X25519MLKEM768 (post-quantum)"
+        },
+        {
+          "name": "darkhunt:inspect:tls:open-port",
+          "value": "port 8080, dotnet.exe, this server only: no tls"
+        },
+        {
+          "name": "darkhunt:inspect:tls:open-port",
+          "value": "port 15671, erl.exe, every address: certificate-2; agreed on TLS 1.2, TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256, key exchange P256"
+        },
+        {
+          "name": "darkhunt:inspect:tls:setting:ssl-3.0-server",
+          "value": "not set, the default of the system applies"
+        },
+        {
+          "name": "darkhunt:inspect:tls:setting:ssl-3.0-server:status",
+          "value": "observed"
+        },
+        {
+          "name": "darkhunt:inspect:tls:setting:ssl-3.0-server:source",
+          "value": "registry"
+        },
+        {
+          "name": "darkhunt:inspect:tls:setting:ssl-3.0-client",
+          "value": "not set, the default of the system applies"
+        },
+        {
+          "name": "darkhunt:inspect:tls:setting:ssl-3.0-client:status",
+          "value": "observed"
+        },
+        {
+          "name": "darkhunt:inspect:tls:setting:ssl-3.0-client:source",
+          "value": "registry"
+        },
+        {
+          "name": "darkhunt:inspect:tls:setting:tls-1.0-server",
+          "value": "off"
+        },
+        {
+          "name": "darkhunt:inspect:tls:setting:tls-1.0-server:status",
+          "value": "observed"
+        },
+        {
+          "name": "darkhunt:inspect:tls:setting:tls-1.0-server:source",
+          "value": "registry"
+        },
+        {
+          "name": "darkhunt:inspect:tls:setting:tls-1.0-client",
+          "value": "off, unless a program asks for it"
+        },
+        {
+          "name": "darkhunt:inspect:tls:setting:tls-1.0-client:status",
+          "value": "observed"
+        },
+        {
+          "name": "darkhunt:inspect:tls:setting:tls-1.0-client:source",
+          "value": "registry"
+        },
+        {
+          "name": "darkhunt:inspect:tls:setting:tls-1.1-server",
+          "value": "not set, the default of the system applies"
+        },
+        {
+          "name": "darkhunt:inspect:tls:setting:tls-1.1-server:status",
+          "value": "observed"
+        },
+        {
+          "name": "darkhunt:inspect:tls:setting:tls-1.1-server:source",
+          "value": "registry"
+        },
+        {
+          "name": "darkhunt:inspect:tls:setting:tls-1.1-client",
+          "value": "not set, the default of the system applies"
+        },
+        {
+          "name": "darkhunt:inspect:tls:setting:tls-1.1-client:status",
+          "value": "observed"
+        },
+        {
+          "name": "darkhunt:inspect:tls:setting:tls-1.1-client:source",
+          "value": "registry"
+        },
+        {
+          "name": "darkhunt:inspect:tls:setting:tls-1.2-server",
+          "value": "on"
+        },
+        {
+          "name": "darkhunt:inspect:tls:setting:tls-1.2-server:status",
+          "value": "observed"
+        },
+        {
+          "name": "darkhunt:inspect:tls:setting:tls-1.2-server:source",
+          "value": "registry"
+        },
+        {
+          "name": "darkhunt:inspect:tls:setting:tls-1.2-client",
+          "value": "not set, the default of the system applies"
+        },
+        {
+          "name": "darkhunt:inspect:tls:setting:tls-1.2-client:status",
+          "value": "observed"
+        },
+        {
+          "name": "darkhunt:inspect:tls:setting:tls-1.2-client:source",
+          "value": "registry"
+        },
+        {
+          "name": "darkhunt:inspect:tls:setting:tls-1.3-server",
+          "value": "not set, the default of the system applies"
+        },
+        {
+          "name": "darkhunt:inspect:tls:setting:tls-1.3-server:status",
+          "value": "observed"
+        },
+        {
+          "name": "darkhunt:inspect:tls:setting:tls-1.3-server:source",
+          "value": "registry"
+        },
+        {
+          "name": "darkhunt:inspect:tls:setting:tls-1.3-client",
+          "value": "not set, the default of the system applies"
+        },
+        {
+          "name": "darkhunt:inspect:tls:setting:tls-1.3-client:status",
+          "value": "observed"
+        },
+        {
+          "name": "darkhunt:inspect:tls:setting:tls-1.3-client:source",
+          "value": "registry"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "version",
+            "confidence": 1,
+            "concludedValue": "20348.2849",
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1,
+                "value": "registry"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "hardware:processor",
+      "type": "device",
+      "name": "Made-up CPU",
+      "properties": [
+        {
+          "name": "darkhunt:inspect:hardware:cores",
+          "value": "4"
+        },
+        {
+          "name": "darkhunt:inspect:hardware:threads",
+          "value": "8"
+        }
+      ]
+    },
+    {
+      "bom-ref": "hardware:memory",
+      "type": "device",
+      "name": "Memory",
+      "properties": [
+        {
+          "name": "darkhunt:inspect:hardware:total-mb",
+          "value": "16384"
+        }
+      ]
+    },
+    {
+      "bom-ref": "hardware:disk:c",
+      "type": "device",
+      "name": "Disk C:",
+      "properties": [
+        {
+          "name": "darkhunt:inspect:hardware:total-mb",
+          "value": "102400"
+        },
+        {
+          "name": "darkhunt:inspect:hardware:free-mb",
+          "value": "40960"
+        }
+      ]
+    },
+    {
+      "bom-ref": "software:made-up archive tool@6.9.0",
+      "type": "application",
+      "name": "Made-up Archive Tool",
+      "version": "6.9.0",
+      "properties": [
+        {
+          "name": "darkhunt:inspect:found-as",
+          "value": "installed-software"
+        },
+        {
+          "name": "darkhunt:inspect:software:registration",
+          "value": "32-bit"
+        },
+        {
+          "name": "darkhunt:inspect:software:installer",
+          "value": "other"
+        },
+        {
+          "name": "darkhunt:inspect:version:status",
+          "value": "observed"
+        },
+        {
+          "name": "darkhunt:inspect:version:source",
+          "value": "installed programs list"
+        },
+        {
+          "name": "darkhunt:inspect:version:observed-at",
+          "value": "2026-12-22T20:00:00Z"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "version",
+            "confidence": 1,
+            "concludedValue": "6.9.0",
+            "methods": [
+              {
+                "technique": "binary-analysis",
+                "confidence": 1,
+                "value": "installed programs list"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "software:made-up archive tool@7.2.1",
+      "type": "application",
+      "publisher": "Made-up Vendor",
+      "name": "Made-up Archive Tool",
+      "version": "7.2.1",
+      "properties": [
+        {
+          "name": "darkhunt:inspect:found-as",
+          "value": "installed-software"
+        },
+        {
+          "name": "darkhunt:inspect:software:registration",
+          "value": "64-bit"
+        },
+        {
+          "name": "darkhunt:inspect:software:installed-on",
+          "value": "20260412"
+        },
+        {
+          "name": "darkhunt:inspect:software:installer",
+          "value": "windows-installer"
+        },
+        {
+          "name": "darkhunt:inspect:software:installed-from",
+          "value": "network folder"
+        },
+        {
+          "name": "darkhunt:inspect:software:folder",
+          "value": "root-5"
+        },
+        {
+          "name": "darkhunt:inspect:version:status",
+          "value": "observed"
+        },
+        {
+          "name": "darkhunt:inspect:version:source",
+          "value": "installed programs list"
+        },
+        {
+          "name": "darkhunt:inspect:version:observed-at",
+          "value": "2026-12-22T20:00:00Z"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "version",
+            "confidence": 1,
+            "concludedValue": "7.2.1",
+            "methods": [
+              {
+                "technique": "binary-analysis",
+                "confidence": 1,
+                "value": "installed programs list"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "software:microsoft .net 8.0.11 - windows server hosting@8.0.11.24521",
+      "type": "application",
+      "name": "Microsoft .NET 8.0.11 - Windows Server Hosting",
+      "version": "8.0.11.24521",
+      "properties": [
+        {
+          "name": "darkhunt:inspect:found-as",
+          "value": "installed-software"
+        },
+        {
+          "name": "darkhunt:inspect:software:registration",
+          "value": "64-bit"
+        },
+        {
+          "name": "darkhunt:inspect:software:installer",
+          "value": "other"
+        },
+        {
+          "name": "darkhunt:inspect:version:status",
+          "value": "observed"
+        },
+        {
+          "name": "darkhunt:inspect:version:source",
+          "value": "installed programs list"
+        },
+        {
+          "name": "darkhunt:inspect:version:observed-at",
+          "value": "2026-12-22T20:00:00Z"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "version",
+            "confidence": 1,
+            "concludedValue": "8.0.11.24521",
+            "methods": [
+              {
+                "technique": "binary-analysis",
+                "confidence": 1,
+                "value": "installed programs list"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "software:rabbitmq server@4.1.2",
+      "type": "application",
+      "name": "RabbitMQ Server",
+      "version": "4.1.2",
+      "properties": [
+        {
+          "name": "darkhunt:inspect:found-as",
+          "value": "installed-software"
+        },
+        {
+          "name": "darkhunt:inspect:software:registration",
+          "value": "32-bit"
+        },
+        {
+          "name": "darkhunt:inspect:software:installer",
+          "value": "other"
+        },
+        {
+          "name": "darkhunt:inspect:version:status",
+          "value": "observed"
+        },
+        {
+          "name": "darkhunt:inspect:version:source",
+          "value": "installed programs list"
+        },
+        {
+          "name": "darkhunt:inspect:version:observed-at",
+          "value": "2026-12-22T20:00:00Z"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "version",
+            "confidence": 1,
+            "concludedValue": "4.1.2",
+            "methods": [
+              {
+                "technique": "binary-analysis",
+                "confidence": 1,
+                "value": "installed programs list"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "software:tool without a version@",
+      "type": "application",
+      "name": "Tool without a version",
+      "properties": [
+        {
+          "name": "darkhunt:inspect:found-as",
+          "value": "installed-software"
+        },
+        {
+          "name": "darkhunt:inspect:software:registration",
+          "value": "64-bit"
+        },
+        {
+          "name": "darkhunt:inspect:software:installer",
+          "value": "other"
+        },
+        {
+          "name": "darkhunt:inspect:version:status",
+          "value": "unknown"
+        },
+        {
+          "name": "darkhunt:inspect:version:source",
+          "value": "installed programs list"
+        },
+        {
+          "name": "darkhunt:inspect:version:observed-at",
+          "value": "2026-12-22T20:00:00Z"
+        }
+      ]
+    },
+    {
+      "bom-ref": "product:dotnet-framework@4.8.1",
+      "type": "platform",
+      "name": ".NET Framework",
+      "version": "4.8.1",
+      "properties": [
+        {
+          "name": "darkhunt:inspect:found-as",
+          "value": "product"
+        },
+        {
+          "name": "darkhunt:inspect:running-version",
+          "value": "4.8.1"
+        },
+        {
+          "name": "darkhunt:inspect:running-version:status",
+          "value": "derived"
+        },
+        {
+          "name": "darkhunt:inspect:running-version:source",
+          "value": "loaded files of running programs"
+        },
+        {
+          "name": "darkhunt:inspect:note",
+          "value": "release number 533325"
+        },
+        {
+          "name": "darkhunt:inspect:version:status",
+          "value": "observed"
+        },
+        {
+          "name": "darkhunt:inspect:version:source",
+          "value": "registry"
+        },
+        {
+          "name": "darkhunt:inspect:version:observed-at",
+          "value": "2026-12-22T20:00:00Z"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "version",
+            "confidence": 1,
+            "concludedValue": "4.8.1",
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1,
+                "value": "registry"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "product:dotnet-runtime@8.0.11",
+      "type": "platform",
+      "name": ".NET runtime",
+      "version": "8.0.11",
+      "properties": [
+        {
+          "name": "darkhunt:inspect:found-as",
+          "value": "product"
+        },
+        {
+          "name": "darkhunt:inspect:running-version",
+          "value": "8.0.11"
+        },
+        {
+          "name": "darkhunt:inspect:running-version:status",
+          "value": "observed"
+        },
+        {
+          "name": "darkhunt:inspect:running-version:source",
+          "value": "loaded files of running programs"
+        },
+        {
+          "name": "darkhunt:inspect:version:status",
+          "value": "observed"
+        },
+        {
+          "name": "darkhunt:inspect:version:source",
+          "value": ".NET folder"
+        },
+        {
+          "name": "darkhunt:inspect:version:observed-at",
+          "value": "2026-12-22T20:00:00Z"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "version",
+            "confidence": 1,
+            "concludedValue": "8.0.11",
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1,
+                "value": ".NET folder"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "product:dotnet-runtime@10.0.1",
+      "type": "platform",
+      "name": ".NET runtime",
+      "version": "10.0.1",
+      "properties": [
+        {
+          "name": "darkhunt:inspect:found-as",
+          "value": "product"
+        },
+        {
+          "name": "darkhunt:inspect:version:status",
+          "value": "observed"
+        },
+        {
+          "name": "darkhunt:inspect:version:source",
+          "value": ".NET folder"
+        },
+        {
+          "name": "darkhunt:inspect:version:observed-at",
+          "value": "2026-12-22T20:00:00Z"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "version",
+            "confidence": 1,
+            "concludedValue": "10.0.1",
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1,
+                "value": ".NET folder"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "product:aspnetcore-runtime@8.0.11",
+      "type": "platform",
+      "name": "ASP.NET Core runtime",
+      "version": "8.0.11",
+      "properties": [
+        {
+          "name": "darkhunt:inspect:found-as",
+          "value": "product"
+        },
+        {
+          "name": "darkhunt:inspect:running-version:status",
+          "value": "not-detected-in-scope"
+        },
+        {
+          "name": "darkhunt:inspect:running-version:source",
+          "value": "in the programs whose loaded files were read"
+        },
+        {
+          "name": "darkhunt:inspect:version:status",
+          "value": "observed"
+        },
+        {
+          "name": "darkhunt:inspect:version:source",
+          "value": ".NET folder"
+        },
+        {
+          "name": "darkhunt:inspect:version:observed-at",
+          "value": "2026-12-22T20:00:00Z"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "version",
+            "confidence": 1,
+            "concludedValue": "8.0.11",
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1,
+                "value": ".NET folder"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "product:dotnet-hosting-bundle@8.0.11",
+      "type": "platform",
+      "name": "ASP.NET Core Hosting Bundle",
+      "version": "8.0.11",
+      "properties": [
+        {
+          "name": "darkhunt:inspect:found-as",
+          "value": "product"
+        },
+        {
+          "name": "darkhunt:inspect:running-version:status",
+          "value": "unknown"
+        },
+        {
+          "name": "darkhunt:inspect:running-version:source",
+          "value": "not looked for: part of IIS"
+        },
+        {
+          "name": "darkhunt:inspect:version:status",
+          "value": "observed"
+        },
+        {
+          "name": "darkhunt:inspect:version:source",
+          "value": "installed programs list"
+        },
+        {
+          "name": "darkhunt:inspect:version:observed-at",
+          "value": "2026-12-22T20:00:00Z"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "version",
+            "confidence": 1,
+            "concludedValue": "8.0.11",
+            "methods": [
+              {
+                "technique": "binary-analysis",
+                "confidence": 1,
+                "value": "installed programs list"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "product:java@17.0.9",
+      "type": "platform",
+      "name": "Java",
+      "version": "17.0.9",
+      "properties": [
+        {
+          "name": "darkhunt:inspect:found-as",
+          "value": "product"
+        },
+        {
+          "name": "darkhunt:inspect:running-version:status",
+          "value": "not-detected-in-scope"
+        },
+        {
+          "name": "darkhunt:inspect:running-version:source",
+          "value": "running programs"
+        },
+        {
+          "name": "darkhunt:inspect:version:status",
+          "value": "observed"
+        },
+        {
+          "name": "darkhunt:inspect:version:source",
+          "value": "Java release file"
+        },
+        {
+          "name": "darkhunt:inspect:version:observed-at",
+          "value": "2026-12-22T20:00:00Z"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "version",
+            "confidence": 1,
+            "concludedValue": "17.0.9",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1,
+                "value": "Java release file"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "product:nodejs@20.11.1",
+      "type": "platform",
+      "name": "Node.js",
+      "version": "20.11.1",
+      "properties": [
+        {
+          "name": "darkhunt:inspect:found-as",
+          "value": "product"
+        },
+        {
+          "name": "darkhunt:inspect:running-version:status",
+          "value": "not-detected-in-scope"
+        },
+        {
+          "name": "darkhunt:inspect:running-version:source",
+          "value": "running programs"
+        },
+        {
+          "name": "darkhunt:inspect:version:status",
+          "value": "observed"
+        },
+        {
+          "name": "darkhunt:inspect:version:source",
+          "value": "program file"
+        },
+        {
+          "name": "darkhunt:inspect:version:observed-at",
+          "value": "2026-12-22T20:00:00Z"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "version",
+            "confidence": 1,
+            "concludedValue": "20.11.1",
+            "methods": [
+              {
+                "technique": "binary-analysis",
+                "confidence": 1,
+                "value": "program file"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "product:erlang@26.2.5.2",
+      "type": "platform",
+      "name": "Erlang/OTP",
+      "version": "26.2.5.2",
+      "properties": [
+        {
+          "name": "darkhunt:inspect:found-as",
+          "value": "product"
+        },
+        {
+          "name": "darkhunt:inspect:running-version",
+          "value": "26.2.5.2"
+        },
+        {
+          "name": "darkhunt:inspect:running-version:status",
+          "value": "derived"
+        },
+        {
+          "name": "darkhunt:inspect:running-version:source",
+          "value": "file of the running program"
+        },
+        {
+          "name": "darkhunt:inspect:version:status",
+          "value": "observed"
+        },
+        {
+          "name": "darkhunt:inspect:version:source",
+          "value": "Erlang release file"
+        },
+        {
+          "name": "darkhunt:inspect:version:observed-at",
+          "value": "2026-12-22T20:00:00Z"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "version",
+            "confidence": 1,
+            "concludedValue": "26.2.5.2",
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1,
+                "value": "Erlang release file"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "product:rabbitmq@4.1.2",
+      "type": "application",
+      "name": "RabbitMQ",
+      "version": "4.1.2",
+      "properties": [
+        {
+          "name": "darkhunt:inspect:found-as",
+          "value": "product"
+        },
+        {
+          "name": "darkhunt:inspect:running-version:status",
+          "value": "unknown"
+        },
+        {
+          "name": "darkhunt:inspect:running-version:source",
+          "value": "Windows service"
+        },
+        {
+          "name": "darkhunt:inspect:note",
+          "value": "The service is running."
+        },
+        {
+          "name": "darkhunt:inspect:version:status",
+          "value": "observed"
+        },
+        {
+          "name": "darkhunt:inspect:version:source",
+          "value": "RabbitMQ program files"
+        },
+        {
+          "name": "darkhunt:inspect:version:observed-at",
+          "value": "2026-12-22T20:00:00Z"
+        },
+        {
+          "name": "darkhunt:inspect:version:source",
+          "value": "installed programs list"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "version",
+            "confidence": 1,
+            "concludedValue": "4.1.2",
+            "methods": [
+              {
+                "technique": "binary-analysis",
+                "confidence": 1,
+                "value": "RabbitMQ program files"
+              }
+            ]
+          },
+          {
+            "field": "version",
+            "confidence": 1,
+            "concludedValue": "4.1.2",
+            "methods": [
+              {
+                "technique": "binary-analysis",
+                "confidence": 1,
+                "value": "installed programs list"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "product:sqlserver@16.0.4150.1",
+      "type": "application",
+      "name": "SQL Server",
+      "version": "16.0.4150.1",
+      "properties": [
+        {
+          "name": "darkhunt:inspect:found-as",
+          "value": "product"
+        },
+        {
+          "name": "darkhunt:inspect:running-version",
+          "value": "16.0.4150.1"
+        },
+        {
+          "name": "darkhunt:inspect:running-version:status",
+          "value": "derived"
+        },
+        {
+          "name": "darkhunt:inspect:running-version:source",
+          "value": "file of the running program"
+        },
+        {
+          "name": "darkhunt:inspect:note",
+          "value": "Standard Edition"
+        },
+        {
+          "name": "darkhunt:inspect:version:status",
+          "value": "observed"
+        },
+        {
+          "name": "darkhunt:inspect:version:source",
+          "value": "registry"
+        },
+        {
+          "name": "darkhunt:inspect:version:observed-at",
+          "value": "2026-12-22T20:00:00Z"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "version",
+            "confidence": 1,
+            "concludedValue": "16.0.4150.1",
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1,
+                "value": "registry"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "windows-service:agent",
+      "type": "application",
+      "name": "Agent",
+      "description": "Made-up Agent",
+      "properties": [
+        {
+          "name": "darkhunt:inspect:found-as",
+          "value": "windows-service"
+        },
+        {
+          "name": "darkhunt:inspect:service:state",
+          "value": "stopped"
+        },
+        {
+          "name": "darkhunt:inspect:service:start-type",
+          "value": "manual"
+        },
+        {
+          "name": "darkhunt:inspect:service:part-of-windows",
+          "value": "false"
+        },
+        {
+          "name": "darkhunt:inspect:service:program-version-status",
+          "value": "observed"
+        }
+      ]
+    },
+    {
+      "bom-ref": "program:root-2:agent.exe",
+      "type": "application",
+      "name": "agent.exe",
+      "version": "3.3.0.0",
+      "properties": [
+        {
+          "name": "darkhunt:inspect:found-as",
+          "value": "program"
+        },
+        {
+          "name": "darkhunt:inspect:program:folder",
+          "value": "root-2"
+        },
+        {
+          "name": "darkhunt:inspect:program:path",
+          "value": "agent.exe"
+        },
+        {
+          "name": "darkhunt:inspect:version:status",
+          "value": "observed"
+        },
+        {
+          "name": "darkhunt:inspect:version:source",
+          "value": "program file"
+        },
+        {
+          "name": "darkhunt:inspect:version:observed-at",
+          "value": "2026-12-22T20:00:00Z"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "version",
+            "confidence": 1,
+            "concludedValue": "3.3.0.0",
+            "methods": [
+              {
+                "technique": "binary-analysis",
+                "confidence": 1,
+                "value": "program file"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "windows-service:madeupdocuments",
+      "type": "application",
+      "name": "MadeUpDocuments",
+      "description": "Made-up documents",
+      "properties": [
+        {
+          "name": "darkhunt:inspect:found-as",
+          "value": "windows-service"
+        },
+        {
+          "name": "darkhunt:inspect:service:state",
+          "value": "running"
+        },
+        {
+          "name": "darkhunt:inspect:service:start-type",
+          "value": "automatic"
+        },
+        {
+          "name": "darkhunt:inspect:service:pid",
+          "value": "900"
+        },
+        {
+          "name": "darkhunt:inspect:service:part-of-windows",
+          "value": "false"
+        },
+        {
+          "name": "darkhunt:inspect:service:program-version-status",
+          "value": "observed"
+        }
+      ]
+    },
+    {
+      "bom-ref": "program:root-4:stock.service.dll",
+      "type": "application",
+      "name": "Stock.Service.dll",
+      "version": "4.2.0.0",
+      "properties": [
+        {
+          "name": "darkhunt:inspect:found-as",
+          "value": "program"
+        },
+        {
+          "name": "darkhunt:inspect:program:folder",
+          "value": "root-4"
+        },
+        {
+          "name": "darkhunt:inspect:program:path",
+          "value": "Stock.Service.dll"
+        },
+        {
+          "name": "darkhunt:inspect:version:status",
+          "value": "observed"
+        },
+        {
+          "name": "darkhunt:inspect:version:source",
+          "value": "program file"
+        },
+        {
+          "name": "darkhunt:inspect:version:observed-at",
+          "value": "2026-12-22T20:00:00Z"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "version",
+            "confidence": 1,
+            "concludedValue": "4.2.0.0",
+            "methods": [
+              {
+                "technique": "binary-analysis",
+                "confidence": 1,
+                "value": "program file"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "windows-service:mssql$madeup",
+      "type": "application",
+      "name": "MSSQL$MADEUP",
+      "properties": [
+        {
+          "name": "darkhunt:inspect:found-as",
+          "value": "windows-service"
+        },
+        {
+          "name": "darkhunt:inspect:service:state",
+          "value": "running"
+        },
+        {
+          "name": "darkhunt:inspect:service:pid",
+          "value": "51"
+        },
+        {
+          "name": "darkhunt:inspect:service:part-of-windows",
+          "value": "false"
+        },
+        {
+          "name": "darkhunt:inspect:service:program-version-status",
+          "value": "unknown"
+        }
+      ]
+    },
+    {
+      "bom-ref": "windows-service:rabbitmq",
+      "type": "application",
+      "name": "RabbitMQ",
+      "properties": [
+        {
+          "name": "darkhunt:inspect:found-as",
+          "value": "windows-service"
+        },
+        {
+          "name": "darkhunt:inspect:service:state",
+          "value": "running"
+        },
+        {
+          "name": "darkhunt:inspect:service:pid",
+          "value": "50"
+        },
+        {
+          "name": "darkhunt:inspect:service:part-of-windows",
+          "value": "false"
+        },
+        {
+          "name": "darkhunt:inspect:service:program-version-status",
+          "value": "unknown"
+        }
+      ]
+    },
+    {
+      "bom-ref": "program:program-files:erlang otp/erts-14.2/bin/erlsrv.exe",
+      "type": "application",
+      "name": "erlsrv.exe",
+      "properties": [
+        {
+          "name": "darkhunt:inspect:found-as",
+          "value": "program"
+        },
+        {
+          "name": "darkhunt:inspect:program:folder",
+          "value": "program-files"
+        },
+        {
+          "name": "darkhunt:inspect:program:path",
+          "value": "Erlang OTP/erts-14.2/bin/erlsrv.exe"
+        },
+        {
+          "name": "darkhunt:inspect:version:status",
+          "value": "unknown"
+        },
+        {
+          "name": "darkhunt:inspect:version:source",
+          "value": "program file"
+        },
+        {
+          "name": "darkhunt:inspect:version:observed-at",
+          "value": "2026-12-22T20:00:00Z"
+        }
+      ]
+    },
+    {
+      "bom-ref": "windows-service:w32time",
+      "type": "application",
+      "name": "W32Time",
+      "description": "Windows Time",
+      "properties": [
+        {
+          "name": "darkhunt:inspect:found-as",
+          "value": "windows-service"
+        },
+        {
+          "name": "darkhunt:inspect:service:state",
+          "value": "running"
+        },
+        {
+          "name": "darkhunt:inspect:service:start-type",
+          "value": "automatic"
+        },
+        {
+          "name": "darkhunt:inspect:service:pid",
+          "value": "700"
+        },
+        {
+          "name": "darkhunt:inspect:service:part-of-windows",
+          "value": "true"
+        },
+        {
+          "name": "darkhunt:inspect:service:program-version-status",
+          "value": "observed"
+        }
+      ]
+    },
+    {
+      "bom-ref": "program:windows:system32/svchost.exe",
+      "type": "application",
+      "name": "svchost.exe",
+      "version": "10.0.20348.1",
+      "properties": [
+        {
+          "name": "darkhunt:inspect:found-as",
+          "value": "program"
+        },
+        {
+          "name": "darkhunt:inspect:program:folder",
+          "value": "windows"
+        },
+        {
+          "name": "darkhunt:inspect:program:path",
+          "value": "system32/svchost.exe"
+        },
+        {
+          "name": "darkhunt:inspect:version:status",
+          "value": "observed"
+        },
+        {
+          "name": "darkhunt:inspect:version:source",
+          "value": "program file"
+        },
+        {
+          "name": "darkhunt:inspect:version:observed-at",
+          "value": "2026-12-22T20:00:00Z"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "version",
+            "confidence": 1,
+            "concludedValue": "10.0.20348.1",
+            "methods": [
+              {
+                "technique": "binary-analysis",
+                "confidence": 1,
+                "value": "program file"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "scheduled-task:made-up nightly import",
+      "type": "application",
+      "name": "Made-up nightly import",
+      "properties": [
+        {
+          "name": "darkhunt:inspect:found-as",
+          "value": "scheduled-task"
+        },
+        {
+          "name": "darkhunt:inspect:task:part-of-windows",
+          "value": "false"
+        },
+        {
+          "name": "darkhunt:inspect:task:enabled",
+          "value": "true"
+        },
+        {
+          "name": "darkhunt:inspect:task:state",
+          "value": "ready"
+        },
+        {
+          "name": "darkhunt:inspect:task:schedule",
+          "value": "every 1 days, from 2026-01-01T03:00:00"
+        },
+        {
+          "name": "darkhunt:inspect:task:schedule",
+          "value": "at logon"
+        },
+        {
+          "name": "darkhunt:inspect:task:last-run",
+          "value": "2026-12-22T03:00:00Z"
+        },
+        {
+          "name": "darkhunt:inspect:task:last-result",
+          "value": "0x1"
+        }
+      ]
+    },
+    {
+      "bom-ref": "program:root-5:nightly.exe",
+      "type": "application",
+      "name": "Nightly.exe",
+      "version": "1.5.0.0",
+      "properties": [
+        {
+          "name": "darkhunt:inspect:found-as",
+          "value": "program"
+        },
+        {
+          "name": "darkhunt:inspect:program:folder",
+          "value": "root-5"
+        },
+        {
+          "name": "darkhunt:inspect:program:path",
+          "value": "Nightly.exe"
+        },
+        {
+          "name": "darkhunt:inspect:version:status",
+          "value": "observed"
+        },
+        {
+          "name": "darkhunt:inspect:version:source",
+          "value": "program file"
+        },
+        {
+          "name": "darkhunt:inspect:version:observed-at",
+          "value": "2026-12-22T20:00:00Z"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "version",
+            "confidence": 1,
+            "concludedValue": "1.5.0.0",
+            "methods": [
+              {
+                "technique": "binary-analysis",
+                "confidence": 1,
+                "value": "program file"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "scheduled-task:microsoft/windows/defrag",
+      "type": "application",
+      "name": "Microsoft/Windows/Defrag",
+      "properties": [
+        {
+          "name": "darkhunt:inspect:found-as",
+          "value": "scheduled-task"
+        },
+        {
+          "name": "darkhunt:inspect:task:part-of-windows",
+          "value": "true"
+        },
+        {
+          "name": "darkhunt:inspect:task:enabled",
+          "value": "true"
+        },
+        {
+          "name": "darkhunt:inspect:task:schedule",
+          "value": "every 1 days, from 2026-01-01T03:00:00"
+        },
+        {
+          "name": "darkhunt:inspect:task:schedule",
+          "value": "at logon"
+        }
+      ]
+    },
+    {
+      "bom-ref": "process:dotnet.exe",
+      "type": "application",
+      "name": "dotnet.exe",
+      "properties": [
+        {
+          "name": "darkhunt:inspect:found-as",
+          "value": "process"
+        },
+        {
+          "name": "darkhunt:inspect:process:count",
+          "value": "1"
+        },
+        {
+          "name": "darkhunt:inspect:process:instance",
+          "value": "pid 900"
+        },
+        {
+          "name": "darkhunt:inspect:process:loaded",
+          "value": "pid 900, observed, 3 listed, 2 of the system counted only"
+        },
+        {
+          "name": "darkhunt:inspect:process:dotnet",
+          "value": "pid 900: dotnet-runtime 8.0.11"
+        },
+        {
+          "name": "darkhunt:inspect:process:loaded-file",
+          "value": "pid 900: program-files: dotnet/dotnet.exe, file version 8.0.1124.51707"
+        },
+        {
+          "name": "darkhunt:inspect:process:loaded-file",
+          "value": "pid 900: program-files: dotnet/shared/Microsoft.NETCore.App/8.0.11/coreclr.dll"
+        },
+        {
+          "name": "darkhunt:inspect:process:loaded-file",
+          "value": "pid 900: root-4: Stock.Service.dll, file version 4.2.0.0"
+        },
+        {
+          "name": "darkhunt:inspect:process:program-version-status",
+          "value": "derived"
+        }
+      ]
+    },
+    {
+      "bom-ref": "program:program-files:dotnet/dotnet.exe",
+      "type": "application",
+      "name": "dotnet.exe",
+      "version": "8.0.1124.51707",
+      "properties": [
+        {
+          "name": "darkhunt:inspect:found-as",
+          "value": "program"
+        },
+        {
+          "name": "darkhunt:inspect:program:folder",
+          "value": "program-files"
+        },
+        {
+          "name": "darkhunt:inspect:program:path",
+          "value": "dotnet/dotnet.exe"
+        },
+        {
+          "name": "darkhunt:inspect:version:status",
+          "value": "derived"
+        },
+        {
+          "name": "darkhunt:inspect:version:source",
+          "value": "file of the running program"
+        },
+        {
+          "name": "darkhunt:inspect:version:observed-at",
+          "value": "2026-12-22T20:00:00Z"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "version",
+            "confidence": 0.5,
+            "concludedValue": "8.0.1124.51707",
+            "methods": [
+              {
+                "technique": "binary-analysis",
+                "confidence": 0.5,
+                "value": "file of the running program"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "process:erl.exe",
+      "type": "application",
+      "name": "erl.exe",
+      "properties": [
+        {
+          "name": "darkhunt:inspect:found-as",
+          "value": "process"
+        },
+        {
+          "name": "darkhunt:inspect:process:count",
+          "value": "1"
+        },
+        {
+          "name": "darkhunt:inspect:process:instance",
+          "value": "pid 52"
+        },
+        {
+          "name": "darkhunt:inspect:process:loaded",
+          "value": "pid 52, access denied"
+        },
+        {
+          "name": "darkhunt:inspect:process:program-version-status",
+          "value": "unknown"
+        }
+      ]
+    },
+    {
+      "bom-ref": "program:program-files:erlang otp/erts-14.2/bin/erl.exe",
+      "type": "application",
+      "name": "erl.exe",
+      "properties": [
+        {
+          "name": "darkhunt:inspect:found-as",
+          "value": "program"
+        },
+        {
+          "name": "darkhunt:inspect:program:folder",
+          "value": "program-files"
+        },
+        {
+          "name": "darkhunt:inspect:program:path",
+          "value": "Erlang OTP/erts-14.2/bin/erl.exe"
+        },
+        {
+          "name": "darkhunt:inspect:version:status",
+          "value": "unknown"
+        },
+        {
+          "name": "darkhunt:inspect:version:source",
+          "value": "program file"
+        },
+        {
+          "name": "darkhunt:inspect:version:observed-at",
+          "value": "2026-12-22T20:00:00Z"
+        }
+      ]
+    },
+    {
+      "bom-ref": "process:sqlservr.exe",
+      "type": "application",
+      "name": "sqlservr.exe",
+      "properties": [
+        {
+          "name": "darkhunt:inspect:found-as",
+          "value": "process"
+        },
+        {
+          "name": "darkhunt:inspect:process:count",
+          "value": "1"
+        },
+        {
+          "name": "darkhunt:inspect:process:instance",
+          "value": "pid 51"
+        },
+        {
+          "name": "darkhunt:inspect:process:loaded",
+          "value": "pid 51, access denied"
+        },
+        {
+          "name": "darkhunt:inspect:process:program-version-status",
+          "value": "derived"
+        }
+      ]
+    },
+    {
+      "bom-ref": "program:program-files:microsoft sql server/mssql16.madeup/mssql/binn/sqlservr.exe",
+      "type": "application",
+      "name": "sqlservr.exe",
+      "version": "16.0.4150.1",
+      "properties": [
+        {
+          "name": "darkhunt:inspect:found-as",
+          "value": "program"
+        },
+        {
+          "name": "darkhunt:inspect:program:folder",
+          "value": "program-files"
+        },
+        {
+          "name": "darkhunt:inspect:program:path",
+          "value": "Microsoft SQL Server/MSSQL16.MADEUP/MSSQL/Binn/sqlservr.exe"
+        },
+        {
+          "name": "darkhunt:inspect:version:status",
+          "value": "derived"
+        },
+        {
+          "name": "darkhunt:inspect:version:source",
+          "value": "file of the running program"
+        },
+        {
+          "name": "darkhunt:inspect:version:observed-at",
+          "value": "2026-12-22T20:00:00Z"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "version",
+            "confidence": 0.5,
+            "concludedValue": "16.0.4150.1",
+            "methods": [
+              {
+                "technique": "binary-analysis",
+                "confidence": 0.5,
+                "value": "file of the running program"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "process:svchost.exe",
+      "type": "application",
+      "name": "svchost.exe",
+      "properties": [
+        {
+          "name": "darkhunt:inspect:found-as",
+          "value": "process"
+        },
+        {
+          "name": "darkhunt:inspect:process:count",
+          "value": "2"
+        },
+        {
+          "name": "darkhunt:inspect:process:instance",
+          "value": "pid 700, started 2026-12-20T21:00:00Z"
+        },
+        {
+          "name": "darkhunt:inspect:process:instance",
+          "value": "pid 701"
+        },
+        {
+          "name": "darkhunt:inspect:process:program-version-status",
+          "value": "derived"
+        }
+      ]
+    },
+    {
+      "bom-ref": "process:w3wp.exe",
+      "type": "application",
+      "name": "w3wp.exe",
+      "properties": [
+        {
+          "name": "darkhunt:inspect:found-as",
+          "value": "process"
+        },
+        {
+          "name": "darkhunt:inspect:process:count",
+          "value": "1"
+        },
+        {
+          "name": "darkhunt:inspect:process:instance",
+          "value": "pid 4100"
+        },
+        {
+          "name": "darkhunt:inspect:process:loaded",
+          "value": "pid 4100, observed, 1 listed, 3 of the system counted only"
+        },
+        {
+          "name": "darkhunt:inspect:process:dotnet",
+          "value": "pid 4100: dotnet-framework 4.8.9310.0"
+        },
+        {
+          "name": "darkhunt:inspect:process:loaded-file",
+          "value": "pid 4100: windows: Microsoft.NET/Framework64/v4.0.30319/Temporary ASP.NET Files/root/1a2b/Shop.Web.dll, file version 9.5.0.0"
+        },
+        {
+          "name": "darkhunt:inspect:process:program-version-status",
+          "value": "unknown"
+        }
+      ]
+    },
+    {
+      "bom-ref": "program:windows:system32/inetsrv/w3wp.exe",
+      "type": "application",
+      "name": "w3wp.exe",
+      "properties": [
+        {
+          "name": "darkhunt:inspect:found-as",
+          "value": "program"
+        },
+        {
+          "name": "darkhunt:inspect:program:folder",
+          "value": "windows"
+        },
+        {
+          "name": "darkhunt:inspect:program:path",
+          "value": "System32/inetsrv/w3wp.exe"
+        },
+        {
+          "name": "darkhunt:inspect:version:status",
+          "value": "unknown"
+        },
+        {
+          "name": "darkhunt:inspect:version:source",
+          "value": "program file"
+        },
+        {
+          "name": "darkhunt:inspect:version:observed-at",
+          "value": "2026-12-22T20:00:00Z"
+        }
+      ]
+    },
+    {
+      "bom-ref": "iis",
+      "type": "application",
+      "publisher": "Microsoft Corporation",
+      "name": "Internet Information Services",
+      "version": "10.0",
+      "properties": [
+        {
+          "name": "darkhunt:inspect:version:status",
+          "value": "observed"
+        },
+        {
+          "name": "darkhunt:inspect:version:source",
+          "value": "registry"
+        },
+        {
+          "name": "darkhunt:inspect:version:observed-at",
+          "value": "2026-12-22T20:00:00Z"
+        },
+        {
+          "name": "darkhunt:inspect:iis:module",
+          "value": "AspNetCoreModuleV2"
+        },
+        {
+          "name": "darkhunt:inspect:iis:module",
+          "value": "UriCacheModule"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "version",
+            "confidence": 1,
+            "concludedValue": "10.0",
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1,
+                "value": "registry"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "iis-application-pool:madeuppool",
+      "type": "application",
+      "name": "MadeUpPool",
+      "properties": [
+        {
+          "name": "darkhunt:inspect:found-as",
+          "value": "iis-application-pool"
+        },
+        {
+          "name": "darkhunt:inspect:iis:pool-runtime",
+          "value": "v4.0"
+        },
+        {
+          "name": "darkhunt:inspect:iis:pool-mode",
+          "value": "Classic"
+        },
+        {
+          "name": "darkhunt:inspect:iis:pool-32-bit",
+          "value": "true"
+        },
+        {
+          "name": "darkhunt:inspect:iis:state",
+          "value": "started"
+        },
+        {
+          "name": "darkhunt:inspect:iis:state:status",
+          "value": "observed"
+        },
+        {
+          "name": "darkhunt:inspect:iis:state:source",
+          "value": "IIS"
+        },
+        {
+          "name": "darkhunt:inspect:iis:worker-process",
+          "value": "pid 4100"
+        }
+      ]
+    },
+    {
+      "bom-ref": "iis-application-pool:modernpool",
+      "type": "application",
+      "name": "ModernPool",
+      "properties": [
+        {
+          "name": "darkhunt:inspect:found-as",
+          "value": "iis-application-pool"
+        },
+        {
+          "name": "darkhunt:inspect:iis:pool-runtime",
+          "value": "none (used by ASP.NET Core)"
+        },
+        {
+          "name": "darkhunt:inspect:iis:pool-mode",
+          "value": "Integrated"
+        },
+        {
+          "name": "darkhunt:inspect:iis:pool-32-bit",
+          "value": "false"
+        },
+        {
+          "name": "darkhunt:inspect:iis:state",
+          "value": "stopped"
+        },
+        {
+          "name": "darkhunt:inspect:iis:state:status",
+          "value": "observed"
+        },
+        {
+          "name": "darkhunt:inspect:iis:state:source",
+          "value": "IIS"
+        }
+      ]
+    },
+    {
+      "bom-ref": "algorithm:rsa 2048",
+      "type": "data",
+      "name": "RSA 2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "parameterSetIdentifier": "2048"
+        }
+      }
+    },
+    {
+      "bom-ref": "algorithm:sha256-rsa",
+      "type": "data",
+      "name": "SHA256-RSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature"
+        }
+      }
+    },
+    {
+      "bom-ref": "certificate:certificate-1",
+      "type": "data",
+      "name": "certificate-1",
+      "properties": [
+        {
+          "name": "darkhunt:inspect:found-as",
+          "value": "certificate"
+        },
+        {
+          "name": "darkhunt:inspect:certificate:code",
+          "value": "6906ca0a929fec849cb683a1bcba8e51"
+        },
+        {
+          "name": "darkhunt:inspect:certificate:issued-by",
+          "value": "other"
+        },
+        {
+          "name": "darkhunt:inspect:certificate:valid-until",
+          "value": "2028-01-27"
+        },
+        {
+          "name": "darkhunt:inspect:certificate:key",
+          "value": "RSA 2048"
+        },
+        {
+          "name": "darkhunt:inspect:certificate:signature-algorithm",
+          "value": "SHA256-RSA"
+        },
+        {
+          "name": "darkhunt:inspect:certificate:number-of-names",
+          "value": "2"
+        },
+        {
+          "name": "darkhunt:inspect:certificate:wildcard",
+          "value": "true"
+        },
+        {
+          "name": "darkhunt:inspect:certificate:used-by",
+          "value": "IIS Made-up Shop, port 443"
+        },
+        {
+          "name": "darkhunt:inspect:certificate:sent-by",
+          "value": "port 443, System"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "notValidBefore": "2026-12-23T00:00:00Z",
+          "notValidAfter": "2028-01-27T00:00:00Z",
+          "certificateFormat": "X.509",
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "algorithm:rsa 2048"
+            },
+            {
+              "type": "algorithm",
+              "ref": "algorithm:sha256-rsa"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "bom-ref": "algorithm:ecdsa p-256",
+      "type": "data",
+      "name": "ECDSA P-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "P-256"
+        }
+      }
+    },
+    {
+      "bom-ref": "algorithm:ecdsa-sha256",
+      "type": "data",
+      "name": "ECDSA-SHA256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature"
+        }
+      }
+    },
+    {
+      "bom-ref": "certificate:certificate-2",
+      "type": "data",
+      "name": "certificate-2",
+      "properties": [
+        {
+          "name": "darkhunt:inspect:found-as",
+          "value": "certificate"
+        },
+        {
+          "name": "darkhunt:inspect:certificate:code",
+          "value": "6ecc5ca2c81b1afa127e9691f26cb31e"
+        },
+        {
+          "name": "darkhunt:inspect:certificate:issued-by",
+          "value": "self-signed"
+        },
+        {
+          "name": "darkhunt:inspect:certificate:valid-until",
+          "value": "2028-06-15"
+        },
+        {
+          "name": "darkhunt:inspect:certificate:key",
+          "value": "ECDSA P-256"
+        },
+        {
+          "name": "darkhunt:inspect:certificate:signature-algorithm",
+          "value": "ECDSA-SHA256"
+        },
+        {
+          "name": "darkhunt:inspect:certificate:number-of-names",
+          "value": "1"
+        },
+        {
+          "name": "darkhunt:inspect:certificate:wildcard",
+          "value": "false"
+        },
+        {
+          "name": "darkhunt:inspect:certificate:sent-by",
+          "value": "port 15671, erl.exe"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "notValidBefore": "2026-12-23T00:00:00Z",
+          "notValidAfter": "2028-06-15T00:00:00Z",
+          "certificateFormat": "X.509",
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "algorithm:ecdsa p-256"
+            },
+            {
+              "type": "algorithm",
+              "ref": "algorithm:ecdsa-sha256"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "bom-ref": "certificate:certificate-3",
+      "type": "data",
+      "name": "certificate-3",
+      "properties": [
+        {
+          "name": "darkhunt:inspect:found-as",
+          "value": "certificate"
+        },
+        {
+          "name": "darkhunt:inspect:certificate:code",
+          "value": "7c692ee627f8d9733556dd4faaa68859"
+        },
+        {
+          "name": "darkhunt:inspect:certificate:issued-by",
+          "value": "self-signed"
+        },
+        {
+          "name": "darkhunt:inspect:certificate:valid-until",
+          "value": "2028-11-22"
+        },
+        {
+          "name": "darkhunt:inspect:certificate:key",
+          "value": "ECDSA P-256"
+        },
+        {
+          "name": "darkhunt:inspect:certificate:signature-algorithm",
+          "value": "ECDSA-SHA256"
+        },
+        {
+          "name": "darkhunt:inspect:certificate:number-of-names",
+          "value": "1"
+        },
+        {
+          "name": "darkhunt:inspect:certificate:wildcard",
+          "value": "false"
+        },
+        {
+          "name": "darkhunt:inspect:certificate:used-by",
+          "value": "Windows web service (HTTP.sys), port 5986"
+        },
+        {
+          "name": "darkhunt:inspect:certificate:sent-by",
+          "value": "port 5986, System"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "notValidBefore": "2026-12-23T00:00:00Z",
+          "notValidAfter": "2028-11-22T00:00:00Z",
+          "certificateFormat": "X.509",
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "algorithm:ecdsa p-256"
+            },
+            {
+              "type": "algorithm",
+              "ref": "algorithm:ecdsa-sha256"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "bom-ref": "protocol:tls 1.3/tls_aes_256_gcm_sha384/x25519mlkem768",
+      "type": "data",
+      "name": "TLS 1.3, TLS_AES_256_GCM_SHA384, key exchange X25519MLKEM768 (post-quantum)",
+      "properties": [
+        {
+          "name": "darkhunt:inspect:found-as",
+          "value": "tls-connection"
+        },
+        {
+          "name": "darkhunt:inspect:protocol:post-quantum-key-exchange",
+          "value": "true"
+        },
+        {
+          "name": "darkhunt:inspect:protocol:agreed-with",
+          "value": "port 443, System"
+        },
+        {
+          "name": "darkhunt:inspect:protocol:agreed-with",
+          "value": "port 5986, System"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_256_GCM_SHA384",
+              "tlsGroups": [
+                "X25519MLKEM768"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "bom-ref": "protocol:tls 1.2/tls_ecdhe_ecdsa_with_aes_128_gcm_sha256/p256",
+      "type": "data",
+      "name": "TLS 1.2, TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256, key exchange P256",
+      "properties": [
+        {
+          "name": "darkhunt:inspect:found-as",
+          "value": "tls-connection"
+        },
+        {
+          "name": "darkhunt:inspect:protocol:post-quantum-key-exchange",
+          "value": "false"
+        },
+        {
+          "name": "darkhunt:inspect:protocol:agreed-with",
+          "value": "port 15671, erl.exe"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.2",
+          "cipherSuites": [
+            {
+              "name": "TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256",
+              "tlsGroups": [
+                "P256"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "services": [
+    {
+      "bom-ref": "iis-site:made-up shop",
+      "name": "Made-up Shop",
+      "properties": [
+        {
+          "name": "darkhunt:inspect:iis:state",
+          "value": "started"
+        },
+        {
+          "name": "darkhunt:inspect:iis:state:status",
+          "value": "observed"
+        },
+        {
+          "name": "darkhunt:inspect:iis:binding",
+          "value": "https 443 with a host name on a fixed address"
+        },
+        {
+          "name": "darkhunt:inspect:iis:binding",
+          "value": "http 8080 on a fixed address"
+        },
+        {
+          "name": "darkhunt:inspect:iis:binding",
+          "value": "net.tcp"
+        }
+      ]
+    },
+    {
+      "bom-ref": "iis-application:made-up shop:/",
+      "name": "Made-up Shop/",
+      "properties": [
+        {
+          "name": "darkhunt:inspect:iis:site",
+          "value": "Made-up Shop"
+        },
+        {
+          "name": "darkhunt:inspect:iis:application-pool",
+          "value": "MadeUpPool"
+        },
+        {
+          "name": "darkhunt:inspect:iis:virtual-directory",
+          "value": "/ = root-3"
+        },
+        {
+          "name": "darkhunt:inspect:iis:virtual-directory",
+          "value": "/docs = another-computer"
+        }
+      ]
+    },
+    {
+      "bom-ref": "iis-application:made-up shop:/api",
+      "name": "Made-up Shop/api",
+      "properties": [
+        {
+          "name": "darkhunt:inspect:iis:site",
+          "value": "Made-up Shop"
+        },
+        {
+          "name": "darkhunt:inspect:iis:application-pool",
+          "value": "ModernPool"
+        },
+        {
+          "name": "darkhunt:inspect:iis:virtual-directory",
+          "value": "/ = root-1"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "application:cms",
+      "dependsOn": [
+        "external:cms:sqlserver"
+      ]
+    },
+    {
+      "ref": "application:documents",
+      "dependsOn": [
+        "package:rabbitmq.client@6.8.1",
+        "package:system.text.json@8.0.4"
+      ]
+    },
+    {
+      "ref": "application:portal",
+      "dependsOn": [
+        "package:npm:express@4.18.2",
+        "package:npm:lodash@4.17.20",
+        "package:npm:lodash@4.17.21"
+      ]
+    },
+    {
+      "ref": "certificate:certificate-1",
+      "dependsOn": [
+        "algorithm:rsa 2048",
+        "algorithm:sha256-rsa"
+      ]
+    },
+    {
+      "ref": "certificate:certificate-2",
+      "dependsOn": [
+        "algorithm:ecdsa p-256",
+        "algorithm:ecdsa-sha256"
+      ]
+    },
+    {
+      "ref": "certificate:certificate-3",
+      "dependsOn": [
+        "algorithm:ecdsa p-256",
+        "algorithm:ecdsa-sha256"
+      ]
+    },
+    {
+      "ref": "iis",
+      "dependsOn": [
+        "iis-application-pool:madeuppool",
+        "iis-application-pool:modernpool"
+      ]
+    },
+    {
+      "ref": "iis-application-pool:madeuppool",
+      "dependsOn": [
+        "process:w3wp.exe"
+      ]
+    },
+    {
+      "ref": "iis-application:made-up shop:/",
+      "dependsOn": [
+        "iis-application-pool:madeuppool"
+      ]
+    },
+    {
+      "ref": "iis-application:made-up shop:/api",
+      "dependsOn": [
+        "iis-application-pool:modernpool"
+      ]
+    },
+    {
+      "ref": "iis-site:made-up shop",
+      "dependsOn": [
+        "certificate:certificate-1",
+        "iis",
+        "iis-application:made-up shop:/",
+        "iis-application:made-up shop:/api"
+      ]
+    },
+    {
+      "ref": "inventory",
+      "dependsOn": [
+        "application:cms",
+        "application:documents",
+        "application:portal",
+        "certificate:certificate-1",
+        "certificate:certificate-2",
+        "certificate:certificate-3",
+        "hardware:disk:c",
+        "hardware:memory",
+        "hardware:processor",
+        "iis",
+        "iis-site:made-up shop",
+        "operating-system",
+        "process:dotnet.exe",
+        "process:erl.exe",
+        "process:sqlservr.exe",
+        "process:svchost.exe",
+        "process:w3wp.exe",
+        "product:aspnetcore-runtime@8.0.11",
+        "product:dotnet-framework@4.8.1",
+        "product:dotnet-hosting-bundle@8.0.11",
+        "product:dotnet-runtime@10.0.1",
+        "product:dotnet-runtime@8.0.11",
+        "product:erlang@26.2.5.2",
+        "product:java@17.0.9",
+        "product:nodejs@20.11.1",
+        "product:rabbitmq@4.1.2",
+        "product:sqlserver@16.0.4150.1",
+        "program:program-files:dotnet/dotnet.exe",
+        "program:program-files:erlang otp/erts-14.2/bin/erl.exe",
+        "program:program-files:erlang otp/erts-14.2/bin/erlsrv.exe",
+        "program:program-files:microsoft sql server/mssql16.madeup/mssql/binn/sqlservr.exe",
+        "program:root-2:agent.exe",
+        "program:root-4:stock.service.dll",
+        "program:root-5:nightly.exe",
+        "program:windows:system32/inetsrv/w3wp.exe",
+        "program:windows:system32/svchost.exe",
+        "protocol:tls 1.2/tls_ecdhe_ecdsa_with_aes_128_gcm_sha256/p256",
+        "protocol:tls 1.3/tls_aes_256_gcm_sha384/x25519mlkem768",
+        "scheduled-task:made-up nightly import",
+        "scheduled-task:microsoft/windows/defrag",
+        "software:made-up archive tool@6.9.0",
+        "software:made-up archive tool@7.2.1",
+        "software:microsoft .net 8.0.11 - windows server hosting@8.0.11.24521",
+        "software:rabbitmq server@4.1.2",
+        "software:tool without a version@",
+        "windows-service:agent",
+        "windows-service:madeupdocuments",
+        "windows-service:mssql$madeup",
+        "windows-service:rabbitmq",
+        "windows-service:w32time"
+      ]
+    },
+    {
+      "ref": "process:dotnet.exe",
+      "dependsOn": [
+        "program:program-files:dotnet/dotnet.exe"
+      ]
+    },
+    {
+      "ref": "process:erl.exe",
+      "dependsOn": [
+        "program:program-files:erlang otp/erts-14.2/bin/erl.exe"
+      ]
+    },
+    {
+      "ref": "process:sqlservr.exe",
+      "dependsOn": [
+        "program:program-files:microsoft sql server/mssql16.madeup/mssql/binn/sqlservr.exe"
+      ]
+    },
+    {
+      "ref": "process:svchost.exe",
+      "dependsOn": [
+        "program:windows:system32/svchost.exe"
+      ]
+    },
+    {
+      "ref": "process:w3wp.exe",
+      "dependsOn": [
+        "program:windows:system32/inetsrv/w3wp.exe"
+      ]
+    },
+    {
+      "ref": "scheduled-task:made-up nightly import",
+      "dependsOn": [
+        "program:root-5:nightly.exe"
+      ]
+    },
+    {
+      "ref": "scheduled-task:microsoft/windows/defrag",
+      "dependsOn": [
+        "program:root-5:nightly.exe"
+      ]
+    },
+    {
+      "ref": "windows-service:agent",
+      "dependsOn": [
+        "program:root-2:agent.exe"
+      ]
+    },
+    {
+      "ref": "windows-service:madeupdocuments",
+      "dependsOn": [
+        "process:dotnet.exe",
+        "program:root-4:stock.service.dll"
+      ]
+    },
+    {
+      "ref": "windows-service:mssql$madeup",
+      "dependsOn": [
+        "process:sqlservr.exe"
+      ]
+    },
+    {
+      "ref": "windows-service:rabbitmq",
+      "dependsOn": [
+        "program:program-files:erlang otp/erts-14.2/bin/erlsrv.exe"
+      ]
+    },
+    {
+      "ref": "windows-service:w32time",
+      "dependsOn": [
+        "process:svchost.exe",
+        "program:windows:system32/svchost.exe"
+      ]
+    }
+  ],
+  "compositions": [
+    {
+      "aggregate": "complete",
+      "assemblies": [
+        "application:cms"
+      ]
+    },
+    {
+      "aggregate": "incomplete",
+      "dependencies": [
+        "application:cms"
+      ]
+    },
+    {
+      "aggregate": "complete",
+      "assemblies": [
+        "application:documents"
+      ]
+    },
+    {
+      "aggregate": "complete",
+      "dependencies": [
+        "application:documents"
+      ]
+    },
+    {
+      "aggregate": "complete",
+      "assemblies": [
+        "application:portal"
+      ]
+    },
+    {
+      "aggregate": "unknown",
+      "dependencies": [
+        "application:portal"
+      ]
+    },
+    {
+      "aggregate": "incomplete",
+      "dependencies": [
+        "inventory"
+      ]
+    }
+  ],
+  "annotations": [
+    {
+      "bom-ref": "not-collected:1",
+      "subjects": [
+        "inventory"
+      ],
+      "annotator": {
+        "component": {
+          "type": "application",
+          "publisher": "Darkhunt",
+          "name": "darkhunt-inspect",
+          "version": "sample"
+        }
+      },
+      "timestamp": "2026-12-22T20:00:00Z",
+      "text": "Not collected (products, version unknown, unknown): RabbitMQ. The service is running. No local source that could be read names the version that was started."
+    },
+    {
+      "bom-ref": "not-collected:2",
+      "subjects": [
+        "application:cms"
+      ],
+      "annotator": {
+        "component": {
+          "type": "application",
+          "publisher": "Darkhunt",
+          "name": "darkhunt-inspect",
+          "version": "sample"
+        }
+      },
+      "timestamp": "2026-12-22T20:00:00Z",
+      "text": "Not collected (dotnet, unreadable metadata, unknown): bin/MadeUp.Cms.dll. The version details could not be read. The file itself was hashed."
+    },
+    {
+      "bom-ref": "not-collected:3",
+      "subjects": [
+        "application:documents"
+      ],
+      "annotator": {
+        "component": {
+          "type": "application",
+          "publisher": "Darkhunt",
+          "name": "darkhunt-inspect",
+          "version": "sample"
+        }
+      },
+      "timestamp": "2026-12-22T20:00:00Z",
+      "text": "Not collected (dotnet, unreadable metadata, unknown): MadeUp.Documents.exe. The version details could not be read. The file itself was hashed."
+    },
+    {
+      "bom-ref": "not-collected:4",
+      "subjects": [
+        "application:documents"
+      ],
+      "annotator": {
+        "component": {
+          "type": "application",
+          "publisher": "Darkhunt",
+          "name": "darkhunt-inspect",
+          "version": "sample"
+        }
+      },
+      "timestamp": "2026-12-22T20:00:00Z",
+      "text": "Not collected (dotnet, unreadable metadata, unknown): RabbitMQ.Client.dll. The version details could not be read. The file itself was hashed."
+    },
+    {
+      "bom-ref": "not-collected:5",
+      "subjects": [
+        "application:cms"
+      ],
+      "annotator": {
+        "component": {
+          "type": "application",
+          "publisher": "Darkhunt",
+          "name": "darkhunt-inspect",
+          "version": "sample"
+        }
+      },
+      "timestamp": "2026-12-22T20:00:00Z",
+      "text": "Not collected (packages, no package manifest, unknown): 1 DLLs. No package manifest names these .NET DLLs. Their package versions are unknown; their assembly, file and product versions are in the file list."
+    },
+    {
+      "bom-ref": "not-collected:6",
+      "subjects": [
+        "inventory"
+      ],
+      "annotator": {
+        "component": {
+          "type": "application",
+          "publisher": "Darkhunt",
+          "name": "darkhunt-inspect",
+          "version": "sample"
+        }
+      },
+      "timestamp": "2026-12-22T20:00:00Z",
+      "text": "Not collected (installed software, partial source, unknown): 1 entries. These entries of the installed programs list have no name, so they are counted only."
+    },
+    {
+      "bom-ref": "not-collected:7",
+      "subjects": [
+        "inventory"
+      ],
+      "annotator": {
+        "component": {
+          "type": "application",
+          "publisher": "Darkhunt",
+          "name": "darkhunt-inspect",
+          "version": "sample"
+        }
+      },
+      "timestamp": "2026-12-22T20:00:00Z",
+      "text": "Not collected (loaded files, access denied, access denied): 2 processes. Windows did not tell which DLLs these have loaded: erl.exe 52; sqlservr.exe 51."
+    },
+    {
+      "bom-ref": "not-collected:8",
+      "subjects": [
+        "inventory"
+      ],
+      "annotator": {
+        "component": {
+          "type": "application",
+          "publisher": "Darkhunt",
+          "name": "darkhunt-inspect",
+          "version": "sample"
+        }
+      },
+      "timestamp": "2026-12-22T20:00:00Z",
+      "text": "Not collected (iis, on another computer, external): Made-up Shop/. The configured folder is on another computer. Remote folders are out of scope."
+    },
+    {
+      "bom-ref": "not-collected:9",
+      "subjects": [
+        "inventory"
+      ],
+      "annotator": {
+        "component": {
+          "type": "application",
+          "publisher": "Darkhunt",
+          "name": "darkhunt-inspect",
+          "version": "sample"
+        }
+      },
+      "timestamp": "2026-12-22T20:00:00Z",
+      "text": "Not collected (application folders, folder not inspected, unknown): root-1. The administrator limited this run to the named folders."
+    },
+    {
+      "bom-ref": "not-collected:10",
+      "subjects": [
+        "inventory"
+      ],
+      "annotator": {
+        "component": {
+          "type": "application",
+          "publisher": "Darkhunt",
+          "name": "darkhunt-inspect",
+          "version": "sample"
+        }
+      },
+      "timestamp": "2026-12-22T20:00:00Z",
+      "text": "Not collected (application folders, folder not inspected, unknown): root-2. The administrator limited this run to the named folders."
+    },
+    {
+      "bom-ref": "not-collected:11",
+      "subjects": [
+        "inventory"
+      ],
+      "annotator": {
+        "component": {
+          "type": "application",
+          "publisher": "Darkhunt",
+          "name": "darkhunt-inspect",
+          "version": "sample"
+        }
+      },
+      "timestamp": "2026-12-22T20:00:00Z",
+      "text": "Not collected (application folders, folder not inspected, unknown): root-3. The administrator limited this run to the named folders."
+    },
+    {
+      "bom-ref": "not-collected:12",
+      "subjects": [
+        "inventory"
+      ],
+      "annotator": {
+        "component": {
+          "type": "application",
+          "publisher": "Darkhunt",
+          "name": "darkhunt-inspect",
+          "version": "sample"
+        }
+      },
+      "timestamp": "2026-12-22T20:00:00Z",
+      "text": "Not collected (application folders, folder not inspected, unknown): root-4. The administrator limited this run to the named folders."
+    },
+    {
+      "bom-ref": "not-collected:13",
+      "subjects": [
+        "inventory"
+      ],
+      "annotator": {
+        "component": {
+          "type": "application",
+          "publisher": "Darkhunt",
+          "name": "darkhunt-inspect",
+          "version": "sample"
+        }
+      },
+      "timestamp": "2026-12-22T20:00:00Z",
+      "text": "Not collected (application folders, folder not inspected, unknown): root-5. The administrator limited this run to the named folders."
+    },
+    {
+      "bom-ref": "not-collected:14",
+      "subjects": [
+        "inventory"
+      ],
+      "annotator": {
+        "component": {
+          "type": "application",
+          "publisher": "Darkhunt",
+          "name": "darkhunt-inspect",
+          "version": "sample"
+        }
+      },
+      "timestamp": "2026-12-22T20:00:00Z",
+      "text": "Not collected (updates, partial source, observed). This source of Windows (Win32_QuickFixEngineering) lists updates of Windows components only. Entries: 2."
+    }
+  ]
+}

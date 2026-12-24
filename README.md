@@ -9,7 +9,7 @@ or in a Kubernetes cluster.
 |---|---|
 | **SBOM** | the software: programs, packages and libraries with their versions |
 | **OBOM** | what is set up and running: services, scheduled tasks, IIS sites, programs |
-| **CBOM** | the certificates of web servers and their TLS settings |
+| **CBOM** | the certificates that servers and programs use, and their TLS settings |
 | **KBOM**, for a cluster | nodes, applications, pods and images |
 
 An SBOM (software bill of materials) usually lists what an application was built from. On
@@ -17,7 +17,7 @@ the server it often looks different: somebody replaced a file, an old version is
 running, two applications use different versions of the same library. Darkhunt Inspect
 looks at the server itself and writes down what is there.
 
-![The first page of a report: Windows version, memory, disks, and DLLs found in more than one version](docs/report.png)
+![The first page of a report on a test server: how much could be read, Windows version, memory and disks, a menu with SBOM, OBOM and CBOM, and DLLs found in more than one version](docs/report.png)
 
 ## What it answers
 
@@ -26,18 +26,35 @@ looks at the server itself and writes down what is there.
 | Which version is installed on this server? | Applications, services, installed programs and scheduled tasks, on Windows also IIS sites |
 | Which version of a library does each application use? | Every library file with its version and checksum, and the running program that has loaded it |
 | Did somebody replace a file by hand? | The version in the package list of a .NET application next to the version of the file |
-| When do our certificates end? | Every certificate that IIS, nginx or Apache uses, and those of cert-manager in Kubernetes, with the last day |
+| When do our certificates end? | The certificates of IIS, nginx, Apache and other programs that answer with TLS, in Kubernetes those of routes and cert-manager. The one that ends first is on top |
 | What runs in our Kubernetes cluster? | The image of every pod, and what changed from one revision to the next |
+| What is inside a container image? | Its system and all its packages, before it runs anywhere |
 
 Use it before an upgrade, when support asks for versions, or to keep a record of a server.
-
-It is one program file, with nothing to set up. It only reads: nothing on the server or in
-the cluster is changed, and nothing is uploaded. You get an HTML page to read, and the same
-data as a JSON file in the open format [CycloneDX](https://cyclonedx.org), which tools such
-as Dependency-Track can import. With `-spdx` you also get the
-software in the format SPDX.
-
 In application folders it finds the packages of .NET, Node.js, Python, Java, Go, PHP, Ruby and Rust.
+
+## What you get
+
+| File | For |
+|---|---|
+| `inventory.html` | reading. It works without internet and has a search |
+| `inventory.cdx.json` | other tools, such as Dependency-Track. The same data in the open format [CycloneDX](https://cyclonedx.org) 1.7 |
+| `inventory.spdx.json`, only with `-spdx` | tools that ask for SPDX 2.3. It has the software only |
+
+Look at a sample first, with made-up names: [a server](examples/server.html) (also as
+[JSON](examples/server.cdx.json)) and [a cluster](examples/cluster.html). GitHub shows a page as
+code, so download it with the button at the top right and open it in a browser.
+
+The tool is one program file, with nothing to set up. It only reads: nothing on the server or
+in the cluster is changed, and nothing is uploaded.
+
+## Supported systems
+
+| | A whole server | One application folder | Kubernetes cluster | Container image |
+|---|---|---|---|---|
+| **Windows** Server 2016 or later, 64-bit | yes | yes | yes | yes |
+| **Linux** 64-bit, Intel, AMD or ARM | yes | yes | yes | yes |
+| **Mac** with Apple silicon, macOS 12 or later | no | yes | yes | yes |
 
 ## Quick start
 
@@ -57,14 +74,31 @@ curl -fsSL https://raw.githubusercontent.com/darkhunt-security/darkhunt-inspect-
 sudo ~/.local/bin/darkhunt-inspect -out ~/reports/app-1
 ```
 
-**Kubernetes**, from a Mac or Linux computer
+**Kubernetes**, from your own computer with the access file of the cluster (kubeconfig).
+This is for a Mac or Linux; on Windows, use the path of the `.exe` from above.
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/darkhunt-security/darkhunt-inspect-installer/main/install.sh | bash
 ~/.local/bin/darkhunt-inspect cluster -kubeconfig ~/access.yaml -out ~/reports/staging
 ```
 
-Then open `inventory.html` in a browser. It works without internet.
+**One container image**
+
+```bash
+~/.local/bin/darkhunt-inspect image nginx:1.27 -out ~/reports/nginx
+```
+
+**One application folder**
+
+```bash
+~/.local/bin/darkhunt-inspect snapshot -root ~/apps/shop -out ~/reports/shop
+```
+
+Then open `inventory.html` in a browser. Its first line says how much could be read, and
+“Collection gaps” says what is missing and why. Without administrator rights or `sudo` you
+still get a report on a server, but the system hides some of the details.
+
+No internet on the server? See [A server without internet](#a-server-without-internet).
 
 ## Example: a replaced file
 
@@ -82,11 +116,12 @@ first another image, then only a restart.
 ![The stock application: its image, its pod, and what changed in each revision that the cluster keeps](docs/cluster.png)
 
 For every application the page also shows its Helm release, restarts, health checks, CPU and
-memory settings, its storage, and the services and addresses that lead to it. You need the
-access file of the cluster (kubeconfig). Run the tool on your own computer, not in the
-cluster.
+memory settings, its storage, and the services and routes that lead to it. An account with
+[these rights](#rights-in-a-cluster) is enough.
 
 ## What is in a report
+
+**Of a server**
 
 | In the report | Not in the report |
 |---|---|
@@ -96,31 +131,29 @@ cluster.
 | Last day and type of key of a certificate | Names in a certificate, its serial number and private key |
 | Which products the applications use, such as SQL Server | Web addresses, full folder paths, program arguments |
 
-There are also two codes that stay the same in every report of a server, so that you can
-tell servers apart. They don't show the server's real ID.
+**Of a cluster**
 
-Look through the page before you send it to somebody. If a service or folder name says
-too much, make the report again with `-redact <word>`, and that word is removed.
+| In the report | Not in the report |
+|---|---|
+| Names of applications, pods, images, variables, config maps and secrets | Values of variables, and what is in config maps and secrets. The tool does not ask the cluster for secrets |
+| Number, version and state of the machines | Names and addresses of the machines |
+| Routes and the last day of their certificates | Host names of the routes |
 
-Of a cluster the report has the names of applications, pods, images, variables and secrets.
-It never has the values of variables or secrets, and the tool does not ask the cluster for
-secrets. Names and addresses of the cluster's machines are not in it either.
+**Of a container image**
+
+| In the report | Not in the report |
+|---|---|
+| Name of the image, its system and packages, and where in the image they are | What is written in the files |
+
+A report on a server or a cluster also has a code that stays the same every time, so that you
+can tell them apart. It doesn't show the real ID.
+
+Look through the page before you send it to somebody. If a name in it says too much, make the
+report again with `-redact <word>`, and that word is removed.
 
 ## Compared with other tools
 
 ![Darkhunt Inspect next to Syft and Trivy: what each one shows on a server, in a cluster and in a build. The same as text is below](docs/comparison.png)
-
-A BOM is a bill of materials: a list of what something consists of. There are several kinds.
-
-| | What it lists | What you find in the report |
-|---|---|---|
-| **SBOM**, software | packages and libraries with their versions | installed software, packages of 8 languages, every DLL with its version and checksum |
-| **OBOM**, operations | what is set up and running | services, scheduled tasks, running programs, IIS sites, and which program uses which file |
-| **CBOM**, cryptography | where encryption is used, and which | certificates of web servers with their last day and type of key, and the TLS version and cipher suite that each port answers with. Encryption inside the program code is not in it |
-| **KBOM**, Kubernetes | what a cluster consists of | nodes, applications, pods, images and what changed |
-
-You don't have to choose. A report on a server is the first three in one, and a report on a cluster has
-the images, the certificates and the KBOM.
 
 <details><summary>The comparison as text</summary>
 
@@ -130,7 +163,7 @@ the images, the certificates and the KBOM.
 | **Which inventory you get** | | | |
 | SBOM, software | yes | yes | yes |
 | OBOM, operations | yes | no | no |
-| CBOM, cryptography | yes, certificates and TLS of web servers | no | no |
+| CBOM, cryptography | yes, certificates and TLS, but not encryption inside program code | no | no |
 | KBOM, Kubernetes | yes | no | yes |
 | **On a server** | | | |
 | Linux packages | yes | yes | yes |
@@ -145,7 +178,7 @@ the images, the certificates and the KBOM.
 | Works without the right to read secrets | yes | – | no, the role in its documentation includes it |
 | **Elsewhere** | | | |
 | Source code | yes | yes | yes |
-| A container image on its own | no | yes | yes |
+| A container image on its own | yes | yes | yes |
 | Known vulnerabilities | with Grype or Dependency-Track | with Grype | yes |
 | **The result** | | | |
 | A page to read (HTML) | yes | with your own template | with a template |
@@ -165,19 +198,16 @@ Compared on 23 December 2026 with Syft 1.58.0 and Trivy 0.77.0. We ran both on a
 with a replaced DLL, and on a folder with a certificate; the other rows come from the documentation and the source code.
 Is something wrong or out of date? Open an issue.
 
-## Supported systems
+## Help
 
-| | A whole server | One application folder | Kubernetes cluster |
-|---|---|---|---|
-| **Windows** Server 2016 or later, 64-bit | yes | yes | yes |
-| **Linux** 64-bit, Intel, AMD or ARM | yes | yes | yes |
-| **Mac** with Apple silicon, macOS 12 or later | no | yes | yes |
+`darkhunt-inspect help` shows all commands and options.
 
-For one application folder: `darkhunt-inspect snapshot -root <folder> -out <folder>`
+Something doesn't work? [Open an issue](https://github.com/darkhunt-security/darkhunt-inspect-installer/issues)
+with the output of `darkhunt-inspect version` and the message on the screen. Issues are public,
+so don't attach a report of your own server.
 
-On a server without administrator rights or `sudo` you still get a report, but the system
-hides some of the details. Anything that could not be read is listed in the report with the
-reason.
+The licences of the libraries inside the program are in `THIRD-PARTY-LICENSES.txt` of each
+[release](https://github.com/darkhunt-security/darkhunt-inspect-installer/releases/latest).
 
 ---
 
@@ -194,6 +224,7 @@ reason.
 | `-spdx` | Also writes `inventory.spdx.json`: the software in the format SPDX 2.3. |
 | `-no-port-check` | Does not connect to the ports of this server. Without this option it starts TLS with them, as a browser does, to see the certificate and the encryption. It asks for no page and signs in nowhere. |
 | `-node <name>` | Your own name for this server, shown at the top of the page. |
+| `-deployment <name>` | Your own name for the installation it belongs to, shown under the name of the server. |
 | `-redact <word>` | Removes this word from the report. |
 
 ## Options for a cluster
@@ -212,8 +243,66 @@ Used after the word `cluster`. On Windows the command is the same, with the path
 | `-packages` | Also lists the packages inside the images. It downloads the images for that, so it takes minutes. Not together with `-anonymous`. |
 | `-spdx` | Also writes `inventory.spdx.json`: the software in the format SPDX 2.3. |
 | `-no-port-check` | Does not connect to the addresses of the applications to see their certificates. |
-| `-config-codes` | Gives each config map a code. The same content has the same code, so you can compare two clusters. |
+| `-config-codes` | Reads the config maps and gives each one a code, its version and the time of its last change. The same content has the same code, so you can compare two clusters. |
 | `-no-update-check` | Does not ask github.com for a newer version of the tool. |
+
+## Rights in a cluster
+
+The access file of an administrator works. For an account of its own, this role is enough. The
+tool only sends list requests. A part that the account may not read is named in the report. For
+`-config-codes`, add `configmaps` to the first rule.
+
+```yaml
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: darkhunt-inspect
+rules:
+  - {apiGroups: [""], resources: [nodes, namespaces, pods, services, persistentvolumeclaims, events], verbs: [list]}
+  - {apiGroups: [apps], resources: [deployments, statefulsets, daemonsets, replicasets, controllerrevisions], verbs: [list]}
+  - {apiGroups: [batch], resources: [jobs, cronjobs], verbs: [list]}
+  - {apiGroups: [discovery.k8s.io], resources: [endpointslices], verbs: [list]}
+  - {apiGroups: [networking.k8s.io], resources: [ingresses, networkpolicies], verbs: [list]}
+  - {apiGroups: [storage.k8s.io], resources: [storageclasses], verbs: [list]}
+  - {apiGroups: [autoscaling], resources: [horizontalpodautoscalers], verbs: [list]}
+  - {apiGroups: [policy], resources: [poddisruptionbudgets], verbs: [list]}
+  - {apiGroups: [rbac.authorization.k8s.io], resources: [rolebindings, clusterrolebindings], verbs: [list]}
+  - {apiGroups: [apiextensions.k8s.io], resources: [customresourcedefinitions], verbs: [list]}
+  - {apiGroups: [gateway.networking.k8s.io], resources: [httproutes], verbs: [list]}
+  - {apiGroups: [traefik.io], resources: [ingressroutes, ingressroutetcps, ingressrouteudps], verbs: [list]}
+  - {apiGroups: [catalog.cattle.io], resources: [apps], verbs: [list]}
+  - {apiGroups: [cert-manager.io], resources: [certificates], verbs: [list]}
+```
+
+## Options for a container image
+
+Used after the word `image` and the name of the image. The tool downloads the image, reads it
+and deletes it. It does not start it. For a private image sign in first, with `docker login`.
+
+| Option | What it does |
+|---|---|
+| `-out <folder>` | Writes the report there. Without it you see only a summary. |
+| `-platform <system>` | Which one, if the image exists for several: `linux/arm64`. |
+| `-redact <word>` | Removes this word from the report. |
+| `-spdx` | Also writes `inventory.spdx.json`: the software in the format SPDX 2.3. |
+
+An image that is only on your computer must be saved to a file first. Then no connection is made:
+
+```bash
+docker save -o api.tar api:2.1
+~/.local/bin/darkhunt-inspect image api.tar -out ~/reports/api
+```
+
+## Exit codes
+
+For scripts that start the tool.
+
+| Code | Means |
+|---|---|
+| 0 | the report is complete |
+| 1 | it failed, there is no report |
+| 2 | the command is wrong |
+| 3 | the report is written, but something could not be read |
 
 ## The JSON file
 
@@ -226,7 +315,7 @@ are all in this one file. The replaced file from the example above, shortened:
   "name": "gateway/MadeUp.Shared.dll",
   "version": "9.5.3.0",
   "hashes": [
-    { "alg": "SHA-256", "content": "f68dbf80230b18fe436a4e897f2295bb3fdac7ca86f02cbcc239696ee81a653d" }
+    { "alg": "SHA-256", "content": "f25f8825b30f1ffe3702a8fe46d6215e3f2141d81427e2b41e462c6efe457994" }
   ],
   "properties": [
     { "name": "darkhunt:inspect:assembly:version", "value": "9.5.0.0" },
@@ -312,9 +401,10 @@ sudo "$(command -v darkhunt-inspect)" -out ~/reports/app-1
 
 Gets the newest release from GitHub and replaces the program. If something goes wrong,
 the old version stays. A report on a server connects only to the ports of the server itself, and
-with `-no-port-check` to nothing, so it can't tell you about a newer release. `cluster` connects to your cluster, to the addresses of its applications (not with `-no-port-check`), and with `-packages` also to the
+with `-no-port-check` to nothing, so it can't tell you about a newer release. `update -check` only looks for one. `cluster` connects to your cluster, to the addresses of its applications (not with `-no-port-check`), and with `-packages` also to the
 registries of its images. It also asks github.com for the newest release and tells you if
-there is one. Nothing about you or the cluster is sent there.
+there is one. Nothing about you or the cluster is sent there. `image` connects only to the
+registry of the image.
 
 **Windows**
 
