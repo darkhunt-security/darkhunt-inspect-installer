@@ -100,11 +100,43 @@ curl -fsSL https://raw.githubusercontent.com/darkhunt-security/darkhunt-inspect-
 ~/.local/bin/darkhunt-inspect snapshot -root ~/apps/shop -out ~/reports/shop
 ```
 
+A report on a server took about two minutes on our Windows test servers, with IIS and more than
+20 program folders, and half a minute on Ubuntu. The more files the application folders have, the
+longer it takes.
+
 Then open `inventory.html` in a browser. Its first line says how much could be read, and
 “Collection gaps” says what is missing and why. Without administrator rights or `sudo` you
 still get a report on a server, but the system hides some of the details.
 
 No internet on the server? See [A server without internet](#a-server-without-internet).
+
+## What it does on your server
+
+| It does | It does not |
+|---|---|
+| Read which programs, services, tasks, IIS sites, certificates and firewall rules there are | Change, install or restart anything |
+| Read the files in the application folders, for versions and checksums | Put what is written in them into the report |
+| Look into the settings files of applications for one question: is the database on this server or on another one | Keep anything else from them, such as passwords |
+| Connect to the open ports of the server itself, to see their certificates | Connect to any other computer |
+| Write the report into the folder that you name | Send it anywhere |
+
+It starts only programs of the system that show something: `appcmd list` on Windows with IIS, and on
+Linux `systemctl`, `rpm`, `nft` and `iptables-save`.
+
+**Don't take our word for it.** You can check this yourself:
+
+1. Try it on a test server first.
+2. Block the network for the program, or the whole server. The report still works.
+3. Add `-no-port-check`. Then it makes no connection at all, not even to the server itself.
+4. Watch it with [Process Monitor](https://learn.microsoft.com/sysinternals/downloads/procmon) from
+   Microsoft, or with `strace` on Linux. They show every file it opens and writes.
+5. Read the report before you give it to somebody. It is a page and a text file, nothing is hidden in it.
+
+We check the same for every change of the tool, on Windows Server 2022 and 2025 and on Ubuntu: the
+application folders stay as they are, and a record of its connections shows none to another computer.
+
+All this is about a report on a server. `cluster`, `image` and `update` do use the network, as described
+under [Update](#update).
 
 ## Example: a replaced file
 
@@ -137,6 +169,34 @@ first another image, then only a restart.
 For every application the page also shows its Helm release, restarts, health checks, CPU and
 memory settings, its storage, and the services and routes that lead to it. An account with
 [these rights](#rights-in-a-cluster) is enough.
+
+## In a pipeline
+
+Run it as a step of your deployment, and every deployment leaves a record of what is really on the
+server. This also shows when only some of the files were replaced.
+
+| When | What you get |
+|---|---|
+| After a deployment, on the server | what is installed and running there now |
+| In the build, on the finished application folder, with `snapshot` | what should be there |
+| On a schedule, for example every week | what somebody changed by hand in between |
+
+For **Azure DevOps**, with an agent on the server and the program in `C:\Tools`:
+
+```yaml
+- powershell: |
+    & C:\Tools\darkhunt-inspect.exe -out "$(Agent.TempDirectory)\inventory"
+    if ($LASTEXITCODE -eq 3) { exit 0 }  # the report is written, some parts could not be read
+    exit $LASTEXITCODE
+  displayName: Inventory of the server
+- publish: $(Agent.TempDirectory)\inventory
+  artifact: inventory
+```
+
+In other systems it is the same: run the program, accept the [exit codes](#exit-codes) 0 and 3, and
+keep the folder. For a complete report the agent needs administrator rights. The report then leaves the
+server and lies in your pipeline, so ask first if the server belongs to a customer. The tool makes the
+reports; it doesn't compare two of them.
 
 ## What is in a report
 
