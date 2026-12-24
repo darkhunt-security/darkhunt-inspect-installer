@@ -8,7 +8,7 @@ or in a Kubernetes cluster.
 | One report lists | |
 |---|---|
 | **SBOM** | the software: programs, packages and libraries with their versions |
-| **OBOM** | what is set up and running: services, scheduled tasks, IIS sites, programs |
+| **OBOM** | what is set up and running: services, scheduled tasks, IIS sites, programs, open ports and the firewall |
 | **CBOM** | the certificates that servers and programs use, and their TLS settings |
 | **KBOM**, for a cluster | nodes, applications, pods and images |
 
@@ -32,6 +32,7 @@ looks at the server itself and writes down what is there.
 | Which version of a library does each application use? | Every library file with its version and checksum, and the running program that has loaded it |
 | Did somebody replace a file by hand? | The version in the package list of a .NET application next to the version of the file |
 | When do our certificates end? | The certificates of IIS, nginx, Apache and other programs that answer with TLS, in Kubernetes those of routes and cert-manager. The one that ends first is on top |
+| Which ports can other computers reach? | Every open port with its program, and what the firewall of the server does with it. The rules that somebody added to the firewall |
 | What runs in our Kubernetes cluster? | The image of every pod, and what changed from one revision to the next |
 | What is inside a container image? | Its system and all its packages, before it runs anywhere |
 
@@ -113,6 +114,19 @@ This is a test server with made-up applications. The package list of `gateway`
 
 ![The gateway application: each DLL with its file version, the version in .deps.json, its signature and the program that uses it](docs/application.png)
 
+## Example: open although the firewall is on
+
+This is a test server with a made-up shop. Its firewall blocks every port without a rule, so
+`shop-admin` on port 8090 can't be reached. Port 8080 has no rule either, but everybody can reach
+it: it belongs to a container, and Docker lets connections to containers through by itself. And the
+rule for port 9000 is still there, although no program uses that port any more.
+
+![Open ports and firewall of the test server: three rules, one of them for a port without a program, and four open ports with what the firewall does with each](docs/firewall.png)
+
+This works with the Windows Firewall, and on Linux with ufw, firewalld, nftables and iptables. It is
+about the firewall of the server itself; one in front of it, for example in a cloud, is not seen.
+Linux shows the rules only with `sudo`.
+
 ## Example: a Kubernetes application
 
 This is a test cluster with a made-up shop. The report says what each revision changed:
@@ -133,6 +147,7 @@ memory settings, its storage, and the services and routes that lead to it. An ac
 | Names and versions of programs, services, tasks and IIS sites | Passwords, keys and connection strings |
 | Names, sizes and checksums of application files | What is written in those files |
 | System version, processor, memory and disk space | Names of the server and its users |
+| Open ports, and the rules of the firewall | Addresses in these rules, unless you add `-firewall-addresses` |
 | Last day and type of key of a certificate | Names in a certificate, its serial number and private key |
 | Which products the applications use, such as SQL Server | Web addresses, full folder paths, program arguments |
 
@@ -158,41 +173,35 @@ report again with `-redact <word>`, and that word is removed.
 
 ## Compared with other tools
 
-![Darkhunt Inspect next to Syft and Trivy: what each one shows on a server, in a cluster and in a build. The same as text is below](docs/comparison.png)
+<table>
+<tr><th align="left">&nbsp;</th><th>Darkhunt&nbsp;Inspect</th><th><a href="https://github.com/anchore/syft">Syft</a></th><th><a href="https://github.com/aquasecurity/trivy">Trivy</a></th></tr>
+<tr><td><b>Made for</b></td><td align="center">what runs on a server or in a cluster</td><td align="center">SBOM of an image or a folder</td><td align="center">finding security problems</td></tr>
+<tr><th align="left" colspan="4"><br>What you get</th></tr>
+<tr><td>SBOM<br><sub>software: programs, packages, libraries</sub></td><td align="center">✅</td><td align="center">✅</td><td align="center">✅</td></tr>
+<tr><td>OBOM<br><sub>operations: services, tasks, sites, ports</sub></td><td align="center">✅</td><td align="center">–</td><td align="center">–</td></tr>
+<tr><td>CBOM<br><sub>cryptography: certificates and TLS, not encryption inside program code</sub></td><td align="center">✅</td><td align="center">–</td><td align="center">–</td></tr>
+<tr><td>KBOM<br><sub>Kubernetes: nodes, applications, images</sub></td><td align="center">✅</td><td align="center">–</td><td align="center">✅</td></tr>
+<tr><th align="left" colspan="4"><br>On a server</th></tr>
+<tr><td>Linux packages</td><td align="center">✅</td><td align="center">✅</td><td align="center">✅</td></tr>
+<tr><td>Services, scheduled tasks, installed Windows programs, IIS sites</td><td align="center">✅</td><td align="center">–</td><td align="center">–</td></tr>
+<tr><td>Libraries that a running program has loaded</td><td align="center">✅</td><td align="center">–</td><td align="center">–</td></tr>
+<tr><td>Real version of a DLL that somebody replaced<br><sub>the others show the old version</sub></td><td align="center">✅</td><td align="center">–</td><td align="center">–</td></tr>
+<tr><td>Certificates, which site uses them, and their last day</td><td align="center">✅</td><td align="center">–</td><td align="center">–</td></tr>
+<tr><td>Open ports, and what the firewall does with them</td><td align="center">✅</td><td align="center">–</td><td align="center">–</td></tr>
+<tr><th align="left" colspan="4"><br>In a Kubernetes cluster</th></tr>
+<tr><td>Image of every pod</td><td align="center">✅</td><td align="center">–</td><td align="center">✅</td></tr>
+<tr><td>What changed from one revision to the next</td><td align="center">✅</td><td align="center">–</td><td align="center">–</td></tr>
+<tr><td>Works without the right to read secrets<br><sub>the role in Trivy’s documentation includes it</sub></td><td align="center">✅</td><td align="center">–</td><td align="center">–</td></tr>
+<tr><th align="left" colspan="4"><br>In your build</th></tr>
+<tr><td>Source code</td><td align="center">✅</td><td align="center">✅</td><td align="center">✅</td></tr>
+<tr><td>A container image</td><td align="center">✅</td><td align="center">✅</td><td align="center">✅</td></tr>
+<tr><td>Known vulnerabilities</td><td align="center">with Grype</td><td align="center">with Grype</td><td align="center">✅</td></tr>
+<tr><th align="left" colspan="4"><br>The result</th></tr>
+<tr><td>A page to read (HTML)</td><td align="center">✅</td><td align="center">with a template</td><td align="center">with a template</td></tr>
+<tr><td>CycloneDX and SPDX</td><td align="center">✅</td><td align="center">✅</td><td align="center">✅</td></tr>
+</table>
 
-<details><summary>The comparison as text</summary>
-
-| | Darkhunt Inspect | [Syft](https://github.com/anchore/syft) | [Trivy](https://github.com/aquasecurity/trivy) |
-|---|---|---|---|
-| **Made for** | what runs on a server or in a cluster | SBOM of an image or a folder | finding security problems |
-| **Which inventory you get** | | | |
-| SBOM, software | yes | yes | yes |
-| OBOM, operations | yes | no | no |
-| CBOM, cryptography | yes, certificates and TLS, but not encryption inside program code | no | no |
-| KBOM, Kubernetes | yes | no | yes |
-| **On a server** | | | |
-| Linux packages | yes | yes | yes |
-| Services, scheduled tasks, installed Windows programs | yes | no | no |
-| IIS sites | yes | no | no |
-| Which libraries a running program has loaded | yes | no | no |
-| Real version of a DLL that somebody replaced | yes, next to the version in the package list | no, shows the old version | no, shows the old version |
-| Which site uses which certificate, and its last day | yes | no | no |
-| **In a Kubernetes cluster** | | | |
-| Which image each pod runs | yes | no | yes |
-| What changed from one revision to the next | yes | no | no |
-| Works without the right to read secrets | yes | – | no, the role in its documentation includes it |
-| **Elsewhere** | | | |
-| Source code | yes | yes | yes |
-| A container image on its own | yes | yes | yes |
-| Known vulnerabilities | with Grype or Dependency-Track | with Grype | yes |
-| **The result** | | | |
-| A page to read (HTML) | yes | with your own template | with a template |
-| CycloneDX | yes | yes | yes |
-| SPDX | yes, with `-spdx` | yes | yes |
-
-“–” means that the question doesn't fit: Syft doesn't connect to a cluster.
-
-</details>
+✅ yes &nbsp; – no, or it doesn’t fit: Syft doesn’t connect to a cluster
 
 **Which one to take:** for vulnerabilities take Trivy, and for an SBOM in your build Syft.
 Take Darkhunt Inspect to see what one server or cluster really runs, and to hand that to
@@ -228,6 +237,7 @@ The licences of the libraries inside the program are in `THIRD-PARTY-LICENSES.tx
 | `-only` | Inspects just the folders you name with `-root`. |
 | `-spdx` | Also writes `inventory.spdx.json`: the software in the format SPDX 2.3. |
 | `-no-port-check` | Does not connect to the ports of this server. Without this option it starts TLS with them, as a browser does, to see the certificate and the encryption. It asks for no page and signs in nowhere. |
+| `-firewall-addresses` | Puts the addresses in the rules of the firewall into the report. Without it the report only says “certain addresses”. Think of it before you send the report to somebody. |
 | `-node <name>` | Your own name for this server, shown at the top of the page. |
 | `-deployment <name>` | Your own name for the installation it belongs to, shown under the name of the server. |
 | `-redact <word>` | Removes this word from the report. |
