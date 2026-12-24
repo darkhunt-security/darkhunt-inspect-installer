@@ -17,7 +17,7 @@ the server it often looks different: somebody replaced a file, an old version is
 running, two applications use different versions of the same library. Darkhunt Inspect
 looks at the server itself and writes down what is there.
 
-![The first page of a report: Windows version, memory, disks, and DLLs found in more than one version](docs/report.png)
+![The first page of a report on a test server: how much could be read, Windows version, memory and disks, a menu with SBOM, OBOM and CBOM, and DLLs found in more than one version](docs/report.png)
 
 ## What it answers
 
@@ -28,6 +28,7 @@ looks at the server itself and writes down what is there.
 | Did somebody replace a file by hand? | The version in the package list of a .NET application next to the version of the file |
 | When do our certificates end? | Every certificate that IIS, nginx or Apache uses, and those of cert-manager in Kubernetes, with the last day |
 | What runs in our Kubernetes cluster? | The image of every pod, and what changed from one revision to the next |
+| What is inside a container image? | Its system and all its packages, before it runs anywhere |
 
 Use it before an upgrade, when support asks for versions, or to keep a record of a server.
 
@@ -64,7 +65,14 @@ curl -fsSL https://raw.githubusercontent.com/darkhunt-security/darkhunt-inspect-
 ~/.local/bin/darkhunt-inspect cluster -kubeconfig ~/access.yaml -out ~/reports/staging
 ```
 
-Then open `inventory.html` in a browser. It works without internet.
+**One container image**. On Windows, use the path of the `.exe` from above.
+
+```bash
+~/.local/bin/darkhunt-inspect image nginx:1.27 -out ~/reports/nginx
+```
+
+Then open `inventory.html` in a browser. It works without internet. Its first line says how
+much could be read, and “Collection gaps” says what is missing and why.
 
 ## Example: a replaced file
 
@@ -106,6 +114,8 @@ Of a cluster the report has the names of applications, pods, images, variables a
 It never has the values of variables or secrets, and the tool does not ask the cluster for
 secrets. Names and addresses of the cluster's machines are not in it either.
 
+Of a container image the report has its name and the paths of the files inside it.
+
 ## Compared with other tools
 
 ![Darkhunt Inspect next to Syft and Trivy: what each one shows on a server, in a cluster and in a build. The same as text is below](docs/comparison.png)
@@ -145,7 +155,7 @@ the images, the certificates and the KBOM.
 | Works without the right to read secrets | yes | – | no, the role in its documentation includes it |
 | **Elsewhere** | | | |
 | Source code | yes | yes | yes |
-| A container image on its own | no | yes | yes |
+| A container image on its own | yes | yes | yes |
 | Known vulnerabilities | with Grype or Dependency-Track | with Grype | yes |
 | **The result** | | | |
 | A page to read (HTML) | yes | with your own template | with a template |
@@ -167,11 +177,11 @@ Is something wrong or out of date? Open an issue.
 
 ## Supported systems
 
-| | A whole server | One application folder | Kubernetes cluster |
-|---|---|---|---|
-| **Windows** Server 2016 or later, 64-bit | yes | yes | yes |
-| **Linux** 64-bit, Intel, AMD or ARM | yes | yes | yes |
-| **Mac** with Apple silicon, macOS 12 or later | no | yes | yes |
+| | A whole server | One application folder | Kubernetes cluster | Container image |
+|---|---|---|---|---|
+| **Windows** Server 2016 or later, 64-bit | yes | yes | yes | yes |
+| **Linux** 64-bit, Intel, AMD or ARM | yes | yes | yes | yes |
+| **Mac** with Apple silicon, macOS 12 or later | no | yes | yes | yes |
 
 For one application folder: `darkhunt-inspect snapshot -root <folder> -out <folder>`
 
@@ -212,8 +222,38 @@ Used after the word `cluster`. On Windows the command is the same, with the path
 | `-packages` | Also lists the packages inside the images. It downloads the images for that, so it takes minutes. Not together with `-anonymous`. |
 | `-spdx` | Also writes `inventory.spdx.json`: the software in the format SPDX 2.3. |
 | `-no-port-check` | Does not connect to the addresses of the applications to see their certificates. |
-| `-config-codes` | Gives each config map a code. The same content has the same code, so you can compare two clusters. |
+| `-config-codes` | Reads the config maps and gives each one a code, its version and the time of its last change. The same content has the same code, so you can compare two clusters. |
 | `-no-update-check` | Does not ask github.com for a newer version of the tool. |
+
+## Options for a container image
+
+Used after the word `image` and the name of the image. The tool downloads the image, reads it
+and deletes it. It does not start it. For a private image sign in first, with `docker login`.
+
+| Option | What it does |
+|---|---|
+| `-out <folder>` | Writes the report there. Without it you see only a summary. |
+| `-platform <system>` | Which one, if the image exists for several: `linux/arm64`. |
+| `-redact <word>` | Removes this word from the report. |
+| `-spdx` | Also writes `inventory.spdx.json`: the software in the format SPDX 2.3. |
+
+An image that is only on your computer must be saved to a file first. Then no connection is made:
+
+```bash
+docker save -o api.tar api:2.1
+~/.local/bin/darkhunt-inspect image api.tar -out ~/reports/api
+```
+
+## Exit codes
+
+For scripts that start the tool.
+
+| Code | Means |
+|---|---|
+| 0 | the report is complete |
+| 1 | it failed, there is no report |
+| 2 | the command is wrong |
+| 3 | the report is written, but something could not be read |
 
 ## The JSON file
 
@@ -226,7 +266,7 @@ are all in this one file. The replaced file from the example above, shortened:
   "name": "gateway/MadeUp.Shared.dll",
   "version": "9.5.3.0",
   "hashes": [
-    { "alg": "SHA-256", "content": "f68dbf80230b18fe436a4e897f2295bb3fdac7ca86f02cbcc239696ee81a653d" }
+    { "alg": "SHA-256", "content": "f25f8825b30f1ffe3702a8fe46d6215e3f2141d81427e2b41e462c6efe457994" }
   ],
   "properties": [
     { "name": "darkhunt:inspect:assembly:version", "value": "9.5.0.0" },
@@ -314,7 +354,8 @@ Gets the newest release from GitHub and replaces the program. If something goes 
 the old version stays. A report on a server connects only to the ports of the server itself, and
 with `-no-port-check` to nothing, so it can't tell you about a newer release. `cluster` connects to your cluster, to the addresses of its applications (not with `-no-port-check`), and with `-packages` also to the
 registries of its images. It also asks github.com for the newest release and tells you if
-there is one. Nothing about you or the cluster is sent there.
+there is one. Nothing about you or the cluster is sent there. `image` connects only to the
+registry of the image.
 
 **Windows**
 
