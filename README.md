@@ -12,6 +12,11 @@ or in a Kubernetes cluster.
 | **CBOM** | the certificates that servers and programs use, and their TLS settings |
 | **KBOM**, for a cluster | nodes, applications, pods and images |
 
+> **About this repository:** it holds the ready program for Windows, Linux and Mac, and the
+> scripts that install it. The source code is in a separate, private repository. Every
+> [release](https://github.com/darkhunt-security/darkhunt-inspect-installer/releases) here is
+> built from it automatically.
+
 An SBOM (software bill of materials) usually lists what an application was built from. On
 the server it often looks different: somebody replaced a file, an old version is still
 running, two applications use different versions of the same library. Darkhunt Inspect
