@@ -92,7 +92,8 @@ irm https://raw.githubusercontent.com/darkhunt-security/darkhunt-inspect-install
 & "$env:LOCALAPPDATA\Programs\darkhunt-inspect\darkhunt-inspect.exe" -out C:\Reports\app-1
 ```
 
-The `.exe` is not signed yet, so Windows may warn about an unknown publisher.
+The `.exe` is not signed yet, so Windows may warn about an unknown publisher. The script checks the
+signature of the release instead, and installs nothing if it is wrong.
 
 **Linux**
 
@@ -143,6 +144,9 @@ No internet on the server? See [A server without internet](#a-server-without-int
 
 It starts only programs of the system that show something: `appcmd list` on Windows with IIS, and on
 Linux `systemctl`, `rpm`, `nft` and `iptables-save`.
+
+> **Please [update](#update) if your version is older than 0.19.** Those versions could also start `go`,
+> if it was on the server, in a folder with a `go.mod`, and `go` could download packages.
 
 **Don't take our word for it.** You can check this yourself:
 
