@@ -102,6 +102,8 @@ curl -fsSL https://raw.githubusercontent.com/darkhunt-security/darkhunt-inspect-
 sudo ~/.local/bin/darkhunt-inspect -out ~/reports/app-1
 ```
 
+The script checks the signature of the release with `openssl`. Without `openssl` it installs nothing.
+
 **Kubernetes**, from your own computer with the access file of the cluster (kubeconfig).
 This is for a Mac or Linux; on Windows, use the path of the `.exe` from above.
 
@@ -351,6 +353,7 @@ Used after the word `cluster`. On Windows the command is the same, with the path
 |---|---|
 | `-out <folder>` | Writes the report there. Without it you see only a summary. |
 | `-kubeconfig <file>` | The access file. Without it the tool uses the same one as `kubectl`. |
+| `-trust-access-file` | Lets the access file start a program on your computer to sign in, or send another file. Amazon and Google clusters often need that. Without it the tool stops and shows what the file would start. Use it only if you know who made the file. |
 | `-context <name>` | Which cluster, if the access file has more than one. |
 | `-name <name>` | Your own name for the cluster, shown at the top of the page. |
 | `-redact <word>` | Removes this word from the report. |

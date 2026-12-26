@@ -18,6 +18,7 @@ if ($version -eq 'latest') {
   if (-not $version) { throw 'The latest release could not be found. Set DARKHUNT_INSPECT_VERSION.' }
 }
 $signed = $env:DARKHUNT_INSPECT_VERSION -notmatch '^v0\.([0-9]|1[0-5])\.'   # nobody signed the releases before 0.16.0
+$named = $env:DARKHUNT_INSPECT_VERSION -notmatch '^v0\.([0-9]|1[0-9]|2[01])\.'   # since 0.22.0 the signed list says which release it belongs to
 $base = "https://github.com/$repo/releases/download/$version"
 $tmp = Join-Path ([IO.Path]::GetTempPath()) ([IO.Path]::GetRandomFileName())
 New-Item -ItemType Directory $tmp | Out-Null
@@ -32,6 +33,8 @@ try {
     if (-not $rsa.VerifyData([IO.File]::ReadAllBytes("$tmp\SHA256SUMS"), 'SHA256', [IO.File]::ReadAllBytes("$tmp\SHA256SUMS.sig"))) { throw "The signature of $version is wrong. Nothing was installed." }
     Write-Host 'Signature verified.'
   } else { Write-Host "$version is older than 0.16.0 and has no signature. Only its checksum is checked." }
+  # An old release has a good signature too. It must not be passed off as the one that was asked for.
+  if ($named -and (Get-Content "$tmp\SHA256SUMS" -TotalCount 1) -cne "# version: $version") { throw "The list of checksums is not the one of $version. Nothing was installed." }
   $line = Get-Content "$tmp\SHA256SUMS" | Where-Object { $_ -match "^([0-9a-fA-F]{64})\s+\*?$([regex]::Escape($asset))$" } | Select-Object -First 1
   if (-not $line) { throw "SHA256SUMS does not name $asset. Nothing was installed." }
   if ((Get-FileHash -Algorithm SHA256 "$tmp\$asset").Hash -ne $line.Substring(0, 64)) { throw "The checksum of $asset is wrong. Nothing was installed." }
