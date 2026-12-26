@@ -29,7 +29,9 @@ case "$(uname -s)-$(uname -m)" in
 esac
 
 SIGNED=yes
+NAMED=yes # the signed list says which release it belongs to
 case "$VERSION" in v0.[0-9].*|v0.1[0-5].*) SIGNED= ;; esac # somebody asked for an old release
+case "$VERSION" in v0.[0-9].*|v0.1[0-9].*|v0.2[01].*) NAMED= ;; esac
 if [ "$VERSION" = latest ]; then
   VERSION=$(curl -fsSL "https://api.github.com/repos/${REPO}/releases/latest" | sed -nE 's/.*"tag_name": *"([^"]+)".*/\1/p' | head -n 1)
   [ -n "$VERSION" ] || { echo "The latest release could not be found. Set DARKHUNT_INSPECT_VERSION." >&2; exit 1; }
@@ -43,8 +45,12 @@ curl -fL --progress-bar -o "$TMP/$ASSET" "$BASE/$ASSET"
 curl -fsSL -o "$TMP/SHA256SUMS" "$BASE/SHA256SUMS"
 if [ -z "$SIGNED" ]; then
   echo "${VERSION} is older than 0.16.0 and has no signature. Only its checksum is checked."
+elif [ "${DARKHUNT_INSPECT_NO_SIGNATURE:-}" = yes ]; then
+  echo "The signature is not checked, because DARKHUNT_INSPECT_NO_SIGNATURE is set. Only the checksum is."
 elif ! command -v openssl >/dev/null; then
-  echo "openssl is not on this computer, so the signature is not checked. Only the checksum is."
+  echo "openssl is not on this computer, so the signature can't be checked. Nothing was installed." >&2
+  echo "Install openssl and try again. To install without this check, set DARKHUNT_INSPECT_NO_SIGNATURE=yes." >&2
+  exit 1
 else
   printf '%s\n' "$KEY" > "$TMP/key.pem"
   curl -fsSL -o "$TMP/SHA256SUMS.sig" "$BASE/SHA256SUMS.sig" \
@@ -52,6 +58,10 @@ else
   openssl dgst -sha256 -verify "$TMP/key.pem" -signature "$TMP/SHA256SUMS.sig" "$TMP/SHA256SUMS" >/dev/null 2>&1 \
     || { echo "The signature of ${VERSION} is wrong. Nothing was installed." >&2; exit 1; }
   echo "Signature verified."
+fi
+# An old release has a good signature too. It must not be passed off as the one that was asked for.
+if [ -n "$NAMED" ] && [ "$(head -n 1 "$TMP/SHA256SUMS")" != "# version: ${VERSION}" ]; then
+  echo "The list of checksums is not the one of ${VERSION}. Nothing was installed." >&2; exit 1
 fi
 (cd "$TMP" && grep -E "[ *]${ASSET}\$" SHA256SUMS > one && { if command -v sha256sum >/dev/null; then sha256sum -c one; else shasum -a 256 -c one; fi; }) >/dev/null \
   || { echo "The checksum of ${ASSET} is wrong or missing. Nothing was installed." >&2; exit 1; }
