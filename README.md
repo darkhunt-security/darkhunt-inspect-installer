@@ -33,6 +33,7 @@ looks at the server itself and writes down what is there.
 | Did somebody replace a file by hand? | The version in the package list of a .NET application next to the version of the file |
 | When do our certificates end? | The certificates of IIS, nginx, Apache and other programs that answer with TLS, in Kubernetes those of routes and cert-manager. The one that ends first is on top |
 | Which ports can other computers reach? | Every open port with its program, and what the firewall of the server does with it. The rules that somebody added to the firewall |
+| Which servers belong together? | With the option `-connections`: the name and addresses of the server, and [which other servers](#which-servers-belong-together) its applications use |
 | What runs in our Kubernetes cluster? | The image of every pod, and what changed from one revision to the next |
 | What is inside a container image? | Its system and all its packages, before it runs anywhere |
 
@@ -140,7 +141,7 @@ No internet on the server? See [A server without internet](#a-server-without-int
 |---|---|
 | Read which programs, services, tasks, IIS sites, certificates and firewall rules there are | Change, install or restart anything |
 | Read the files in the application folders, for versions and checksums | Put what is written in them into the report |
-| Look into the settings files of applications for one question: is the database on this server or on another one | Keep anything else from them, such as passwords |
+| Look into the settings files of applications for one question: is the database on this server or on another one | Keep anything else from them, such as passwords. Only with `-connections` it also keeps the name of the other server |
 | Connect to the open ports of the server itself, to see their certificates | Connect to any other computer |
 | Write the report into the folder that you name | Send it anywhere |
 
@@ -246,12 +247,12 @@ reports; it doesn't compare two of them.
 
 | In the report | Not in the report |
 |---|---|
-| Names and versions of programs, services, tasks and IIS sites | Passwords, keys and connection strings |
-| Names, sizes and checksums of application files | What is written in those files |
-| System version, processor, memory and disk space | Names of the server and its users |
+| Names and versions of programs, services, tasks and IIS sites | Passwords, keys, connection strings, web addresses and program arguments |
+| Names, sizes and checksums of application files | What is written in those files, and the full path of their folder |
+| System version, processor, memory and disk space | Names of the users. Name and addresses of the server, unless you add `-connections` |
 | Open ports, and the rules of the firewall | Addresses in these rules, unless you add `-firewall-addresses` |
 | Last day and type of key of a certificate | Names in a certificate, its serial number and private key |
-| Which products the applications use, such as SQL Server | Web addresses, full folder paths, program arguments |
+| Which products the applications use, such as SQL Server, and whether they are on this server or on another one | Which other server that is, unless you add `-connections` |
 
 **Of a cluster**
 
@@ -340,9 +341,41 @@ The licences of the libraries inside the program are in `THIRD-PARTY-LICENSES.tx
 | `-spdx` | Also writes `inventory.spdx.json`: the software in the format SPDX 2.3. |
 | `-no-port-check` | Does not connect to the ports of this server. Without this option it starts TLS with them, as a browser does, to see the certificate and the encryption. It asks for no page and signs in nowhere. |
 | `-firewall-addresses` | Puts the addresses in the rules of the firewall into the report. Without it the report only says “certain addresses”. Think of it before you send the report to somebody. |
-| `-node <name>` | Your own name for this server, shown at the top of the page. |
+| `-connections` | Puts the name and addresses of this server into the report, and the other servers that its applications use. With it you can see [which servers belong together](#which-servers-belong-together). It takes no value. Think of it before you send the report to somebody. |
+| `-node <name>` | Your own name for this server, shown at the top of the page. The tool refuses the real name of the computer. |
 | `-deployment <name>` | Your own name for the installation it belongs to, shown under the name of the server. |
 | `-redact <word>` | Removes this word from the report. |
+
+## Which servers belong together
+
+A report is about one server. If an application is spread over several, make a report on each of them with `-connections`:
+
+```powershell
+& "$env:LOCALAPPDATA\Programs\darkhunt-inspect\darkhunt-inspect.exe" -out C:\Reports\app-1 -connections
+```
+
+It takes no value, because the tool finds the names and addresses itself. This is new in the report of `app-1`, with made-up names:
+
+| In the report | Example |
+|---|---|
+| the name of the server and the addresses of its network cards | `app-1.madeup.example`, `10.77.1.4` |
+| what its programs are connected to at that moment | application `claims` to `10.77.1.5:1433` |
+| the names of its databases and message brokers, from the settings of .NET applications | `db-1` for SQL Server |
+
+If the report of another server says that it is `db-1` or `10.77.1.5`, the two belong together. The tool makes
+the reports; it doesn't compare them, and it asks no other computer.
+
+| What is in between | How you find the other server |
+|---|---|
+| nothing, or another network card of it | by its address |
+| a router, or a public address of Azure or AWS | by its name in the settings. The server itself doesn't know that address |
+| a load balancer on a server | in two steps: the report of that server says where it leads |
+| a router or a load balancer of a cloud, and the settings have another name for the server | not at all: somebody who knows it must tell you |
+
+- What a person does on the server is left out. Of a browser or a remote shell the report has only the name of the program.
+- Who uses the server is left out too. Only connections that its own programs opened are listed.
+- A connection that is open only for a moment can be missing: the tool looks at the start and at the end.
+- Without administrator rights or `sudo` a part is missing, and the report says how much.
 
 ## Options for a cluster
 
