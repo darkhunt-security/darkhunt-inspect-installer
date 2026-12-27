@@ -36,6 +36,7 @@ looks at the server itself and writes down what is there.
 | Which servers belong together? | With the option `-connections`: the name and addresses of the server, and [which other servers](#which-servers-belong-together) its applications use |
 | What runs in our Kubernetes cluster? | The image of every pod, and what changed from one revision to the next |
 | What is inside a container image? | Its system and all its packages, before it runs anywhere |
+| What is inside the containers on this server? | On Linux: the system and the packages of every container that runs, without starting or entering it |
 
 Use it before an upgrade, when support asks for versions, or to keep a record of a server.
 It finds the packages of [eight languages](#supported-languages), among them .NET, Java, Node.js and Python.
@@ -141,6 +142,7 @@ No internet on the server? See [A server without internet](#a-server-without-int
 |---|---|
 | Read which programs, services, tasks, IIS sites, certificates and firewall rules there are | Change, install or restart anything |
 | Read the files in the application folders, for versions and checksums | Put what is written in them into the report |
+| On Linux, read the files of the containers that run on the server, and a folder mounted into one if a program in it runs from there | Read secrets that are mounted into a container |
 | Look into the settings files of applications for one question: is the database on this server or on another one | Keep anything else from them, such as passwords. Only with `-connections` it also keeps the name of the other server |
 | Connect to the open ports of the server itself, to see their certificates | Connect to any other computer |
 | Write the report into the folder that you name | Send it anywhere |
@@ -248,6 +250,7 @@ reports; it doesn't compare two of them.
 | In the report | Not in the report |
 |---|---|
 | Names and versions of programs, services, tasks and IIS sites | Passwords, keys, connection strings, web addresses and program arguments |
+| On Linux: the system, packages and running programs of each container, as `container-1`, `container-2` | Name, ID and image of a container. The screen shows the start of the ID, so you can tell which is which |
 | Names, sizes and checksums of application files | What is written in those files, and the full path of their folder |
 | System version, processor, memory and disk space | Names of the users. Name and addresses of the server, unless you add `-connections` |
 | Open ports, and the rules of the firewall | Addresses in these rules, unless you add `-firewall-addresses` |
@@ -339,6 +342,7 @@ The licences of the libraries inside the program are in `THIRD-PARTY-LICENSES.tx
 | `-root cms=<folder>` | Adds an application folder it missed, under the name `cms`. |
 | `-only` | Inspects just the folders you name with `-root`. |
 | `-spdx` | Also writes `inventory.spdx.json`: the software in the format SPDX 2.3. |
+| `-no-containers` | Leaves out what is in the containers on a Linux server. |
 | `-no-port-check` | Does not connect to the ports of this server. Without this option it starts TLS with them, as a browser does, to see the certificate and the encryption. It asks for no page and signs in nowhere. |
 | `-firewall-addresses` | Puts the addresses in the rules of the firewall into the report. Without it the report only says “certain addresses”. Think of it before you send the report to somebody. |
 | `-connections` | Puts the name and addresses of this server into the report, and the other servers that its applications use. With it you can see [which servers belong together](#which-servers-belong-together). It takes no value. Think of it before you send the report to somebody. |
@@ -386,7 +390,7 @@ Used after the word `cluster`. On Windows the command is the same, with the path
 |---|---|
 | `-out <folder>` | Writes the report there. Without it you see only a summary. |
 | `-kubeconfig <file>` | The access file. Without it the tool uses the same one as `kubectl`. |
-| `-trust-access-file` | Lets the access file start a program on your computer to sign in, or send another file. Amazon and Google clusters often need that. Without it the tool stops and shows what the file would start. Use it only if you know who made the file. |
+| `-trust-access-file` | Lets the access file start a program on your computer to sign in, or send another file, such as a client certificate. Amazon and Google clusters often need that. Without it the tool stops and shows what the file would start. Use it only if you know who made the file. |
 | `-context <name>` | Which cluster, if the access file has more than one. |
 | `-name <name>` | Your own name for the cluster, shown at the top of the page. |
 | `-redact <word>` | Removes this word from the report. |
