@@ -50,7 +50,7 @@ to an administrator, and the report names every gap.
 | Which servers belong together? | With the option `-connections`: the name and addresses of the server, and [which other servers](https://github.com/darkhunt-security/darkhunt-inspect-installer/wiki/Which-servers-belong-together) its applications use |
 | What runs in our Kubernetes cluster? | The image of every pod, and what changed from one revision to the next |
 | What is inside a container image? | Its system and all its packages, before it runs anywhere |
-| What is inside the containers on this server? | On Linux: the system and the packages of the containers that run, without starting anything in them |
+| What is inside the containers on this server? | On Linux: the system and the packages of the containers that run, without starting anything in them. On a Kubernetes node also the pod and the image of each |
 
 Use it before an upgrade, when support asks for versions, or to keep a record of a server.
 
@@ -162,7 +162,8 @@ Debian, Alpine and Rocky Linux.
 | Write the report into the folder that you name | Send it anywhere |
 
 It starts only programs of the system that show something: `appcmd list` on Windows with IIS, and on
-Linux `systemctl`, `rpm`, `nft` and `iptables-save`, also in its older variants. This is about a report on a server;
+Linux `systemctl`, `rpm`, `nft` and `iptables-save`, also in its older variants. On a Kubernetes node it also starts `crictl`, to list the containers and
+the images, and only if nobody but root can change that program. This is about a report on a server;
 the [other commands](https://github.com/darkhunt-security/darkhunt-inspect-installer/wiki/What-it-does-on-your-server) can start a sign-in program.
 
 **Don't take our word for it.** You can check this yourself:
