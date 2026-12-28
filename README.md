@@ -26,9 +26,13 @@ the server it often looks different: somebody replaced a file, an old version is
 running, two applications use different versions of the same library. Darkhunt Inspect
 looks at the server itself and writes down what is there.
 
-| The report of a Windows server | The report of a Linux server |
-|---|---|
-| <img src="docs/report.png" width="410" alt="Report of a Windows Server 2025: how much could be read, version, memory and disks, a menu, and DLLs found in more than one version"> | <img src="docs/report-linux.png" width="410" alt="Report of an Ubuntu 24.04 server: how much could be read, version, memory and disk, a program that still runs with replaced files, a menu, and the applications"> |
+**A Windows server**
+
+![Report of a Windows Server 2025: how much could be read, version, memory and disks, a menu, and DLLs found in more than one version](docs/report.png)
+
+**A Linux server**
+
+![Report of an Ubuntu 24.04 server: how much could be read, version, memory and disk, a program that still runs with replaced files, a menu, and the applications](docs/report-linux.png)
 
 ## What it answers
 
