@@ -5,34 +5,29 @@
 **See what is really installed and running on your servers and clusters:** programs and libraries
 with their exact versions, services, certificates and open ports.
 
-It is one program file. It only reads: nothing is changed, and nothing is uploaded. You get a
-page to read and a file for other tools.
+**Systems:** Windows Server, Linux, Kubernetes and container images<br>
+**Languages:** .NET, Java, Node.js, Python, Go, PHP, Ruby and Rust
 
-**[Quick start](#quick-start)** · [Sample report](https://darkhunt-security.github.io/darkhunt-inspect-installer/examples/linux.html) · [What it does on your server](#what-it-does-on-your-server) · [What is in a report](#what-is-in-a-report) · [All options](docs/reference.md)
+It is one program file, free to use. It only reads: nothing is changed, and nothing is uploaded.
 
-| Works with | |
-|---|---|
-| **Systems** | [Windows Server, Linux, Kubernetes and container images](#supported-systems) |
-| **Languages** | [.NET, Java, Node.js, Python, Go, PHP, Ruby and Rust](#supported-languages) |
+[Quick start](#quick-start) · [Sample report](https://darkhunt-security.github.io/darkhunt-inspect-installer/examples/linux.html) · [What it does on your server](#what-it-does-on-your-server) · [What is in a report](#what-is-in-a-report) · [All options](docs/reference.md) · [Why not open source?](#why-the-source-code-is-not-here)
 
-| One report lists | |
-|---|---|
-| **SBOM** | the software: programs, packages and libraries with their versions |
-| **OBOM** | what is set up and running: services, scheduled tasks, IIS sites, programs, open ports and the firewall |
-| **CBOM** | the certificates that servers and programs use, and their TLS settings |
-| **KBOM**, for a cluster | nodes, applications, pods and images |
-
-> **About this repository:** Darkhunt Inspect is made by [Darkhunt](https://darkhunt.ai). Here you find
-> the ready program for Windows, Linux and Mac, and the scripts that install it. The source code is in a
-> separate, private repository. Every [release](https://github.com/darkhunt-security/darkhunt-inspect-installer/releases)
-> here is built from it automatically.
+## Why
 
 An SBOM (software bill of materials) usually lists what an application was built from. On
 the server it often looks different: somebody replaced a file, an old version is still
 running, two applications use different versions of the same library. Darkhunt Inspect
-looks at the server itself and writes down what is there.
+looks at the server itself and writes down what is there:
 
-**A Windows server**
+| Part | What it lists |
+|---|---|
+| **SBOM** | software: programs, packages and libraries with their versions |
+| **OBOM** | operations: services, scheduled tasks, IIS sites, open ports and the firewall |
+| **CBOM** | cryptography: certificates and TLS settings |
+| **KBOM** | Kubernetes, in a report on a cluster: nodes, applications, pods and images |
+
+**A Windows server**. The first line of a report says how much could be read. Some files are closed even
+to an administrator, and the report names every gap.
 
 ![Report of a Windows Server 2025: how much could be read, version, memory and disks, a menu, and DLLs found in more than one version](docs/report.png)
 
@@ -65,8 +60,8 @@ Use it before an upgrade, when support asks for versions, or to keep a record of
 | `inventory.cdx.json` | other tools, such as Dependency-Track. The same data in the open format [CycloneDX](https://cyclonedx.org) 1.7 |
 | `inventory.spdx.json`, only with `-spdx` | tools that ask for SPDX 2.3. It has the software only |
 
-Look at a sample first, with made-up names: [a Windows server](https://darkhunt-security.github.io/darkhunt-inspect-installer/examples/server.html) (also as
-[JSON](examples/server.cdx.json)), [a Linux server](https://darkhunt-security.github.io/darkhunt-inspect-installer/examples/linux.html) or
+Look at a sample from one of our test servers first, with made-up applications: [a Linux server](https://darkhunt-security.github.io/darkhunt-inspect-installer/examples/linux.html)
+(also as [JSON](examples/linux.cdx.json)), [a Windows server](https://darkhunt-security.github.io/darkhunt-inspect-installer/examples/server.html) or
 [a cluster](https://darkhunt-security.github.io/darkhunt-inspect-installer/examples/cluster.html). They open in the browser.
 
 ## Quick start
@@ -118,7 +113,8 @@ Then open `inventory.html` in a browser. Its first line says how much could be r
 “Collection gaps” says what is missing and why. Without administrator rights or `sudo` you
 still get a report on a server, but the system hides some of the details.
 
-No internet on the server? See [A server without internet](docs/reference.md#a-server-without-internet).
+No internet on the server, or you don't want to run a script from the web? You can
+[download and check the program by hand](docs/reference.md#install-by-hand).
 
 ## Supported systems
 
@@ -128,8 +124,8 @@ No internet on the server? See [A server without internet](docs/reference.md#a-s
 | **Linux** 64-bit, Intel, AMD or ARM | yes | yes | yes | yes |
 | **Mac** with Apple silicon, macOS 12 or later | no | yes | yes | yes |
 
-Every change of the tool is tested on Windows Server 2022 and 2025 and on Ubuntu, and parts of it in
-containers with Debian, Alpine and Rocky Linux.
+Our automatic tests run on Windows Server 2022 and 2025 and on Ubuntu, and partly in containers with
+Debian, Alpine and Rocky Linux.
 
 ## Supported languages
 
@@ -175,8 +171,8 @@ Linux `systemctl`, `rpm`, `nft` and `iptables-save`.
    Microsoft, or with `strace` on Linux. They show every file it opens and writes.
 5. Read the report before you give it to somebody. It is a page and a text file, nothing is hidden in it.
 
-We check the same for every change of the tool, on Windows Server 2022 and 2025 and on Ubuntu: the
-application folders stay as they are, and a record of its connections shows none to another computer.
+Our automatic tests check the same on Windows Server 2022 and 2025 and on Ubuntu: the application
+folders stay as they are, and a record of its connections shows none to another computer.
 
 ### What it connects to
 
@@ -241,57 +237,7 @@ server. This also shows when only some of the files were replaced.
 | In the build, on the finished application folder, with `snapshot` | what should be there |
 | On a schedule, for example every week | what somebody changed by hand in between |
 
-**Azure DevOps on Windows**, with an agent on the server and the program in `C:\Tools`:
-
-```yaml
-- powershell: |
-    & C:\Tools\darkhunt-inspect.exe -out "$(Agent.TempDirectory)\inventory"
-    if ($LASTEXITCODE -eq 3) { exit 0 }  # the report is written, some parts could not be read
-    exit $LASTEXITCODE
-  displayName: Inventory of the server
-- publish: $(Agent.TempDirectory)\inventory
-  artifact: inventory
-```
-
-**Azure DevOps on Linux**, with the program in `/opt/tools`:
-
-```yaml
-- bash: |
-    sudo /opt/tools/darkhunt-inspect -out "$(Agent.TempDirectory)/inventory" || code=$?
-    if [ "$code" = 3 ]; then exit 0; fi  # the report is written, some parts could not be read
-    exit "${code:-0}"
-  displayName: Inventory of the server
-- publish: $(Agent.TempDirectory)/inventory
-  artifact: inventory
-```
-
-**GitHub Actions**, with a runner on the server:
-
-```yaml
-jobs:
-  inventory:
-    runs-on: self-hosted
-    steps:
-      - name: Inventory of the server
-        shell: bash
-        run: |
-          sudo /opt/tools/darkhunt-inspect -out "$RUNNER_TEMP/inventory" || code=$?
-          if [ "$code" = 3 ]; then exit 0; fi  # the report is written, some parts could not be read
-          exit "${code:-0}"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: inventory
-          path: ${{ runner.temp }}/inventory
-```
-
-On Windows, use `shell: powershell` and the lines from the Windows step above, with
-`"$env:RUNNER_TEMP\inventory"` as the folder.
-
-In other systems it is the same: run the program, accept the [exit codes](docs/reference.md#exit-codes) 0 and 3, and
-keep the folder. For a complete report the agent or runner needs administrator rights, on Linux
-`sudo` without a password. The report then leaves the
-server and lies in your pipeline, so ask first if the server belongs to a customer. The tool makes the
-reports; it doesn't compare two of them.
+Ready steps for Azure DevOps and GitHub Actions, on Windows and Linux: [in a pipeline](docs/pipelines.md).
 
 ## What is in a report
 
@@ -311,7 +257,7 @@ reports; it doesn't compare two of them.
 
 | In the report | Not in the report |
 |---|---|
-| Names of applications, pods, images, variables, config maps and secrets | Values of variables, and what is in config maps and secrets. The tool does not ask the cluster for secrets |
+| Names of applications, pods, images and variables, and of the config maps and secrets that an application says it uses | Values of variables, and what is in config maps and secrets. The tool never asks the cluster for secrets |
 | Number, version and state of the machines | Names and addresses of the machines |
 | Routes and the last day of their certificates | Host names of the routes, unless you add `-host-names` |
 
@@ -340,6 +286,7 @@ report again with `-redact <word>`, and that word is removed.
 <tr><th align="left" colspan="4"><br>On a server</th></tr>
 <tr><td>Linux packages</td><td align="center">✅</td><td align="center">✅</td><td align="center">✅</td></tr>
 <tr><td>Services, scheduled tasks, installed Windows programs, IIS sites</td><td align="center">✅</td><td align="center">–</td><td align="center">–</td></tr>
+<tr><td>Old versions that a program still uses after an update</td><td align="center">✅</td><td align="center">–</td><td align="center">–</td></tr>
 <tr><td>Libraries that a running program has loaded</td><td align="center">✅</td><td align="center">–</td><td align="center">–</td></tr>
 <tr><td>Real version of a DLL that somebody replaced<br><sub>the others show the old version</sub></td><td align="center">✅</td><td align="center">–</td><td align="center">–</td></tr>
 <tr><td>Certificates, which site uses them, and their last day</td><td align="center">✅</td><td align="center">–</td><td align="center">–</td></tr>
@@ -368,6 +315,22 @@ Compared on 23 December 2026 with Syft 1.58.0 and Trivy 0.77.0. We ran both on a
 with a replaced DLL, and on a folder with a certificate; the other rows come from the documentation and the source code.
 Is something wrong or out of date? Open an issue.
 
+## Why the source code is not here
+
+Darkhunt Inspect is made by [Darkhunt](https://darkhunt.ai). It is free to use, but it is not open source.
+
+With AI, published code can be copied and rewritten in minutes, and it is not clear yet what an open
+source licence still protects. Until that is clearer, we publish only the ready program. The source code
+is in a private repository, and every [release](https://github.com/darkhunt-security/darkhunt-inspect-installer/releases)
+here is built from it automatically.
+
+We know that this asks for more trust. So you can check what the program does without its source code:
+
+- [what it reads, and what it never does](#what-it-does-on-your-server), and how to watch it yourself
+- [what it connects to](#what-it-connects-to)
+- [what is in a report, and what is not](#what-is-in-a-report)
+- every release is signed, and the install script checks the signature
+
 ## Help
 
 `darkhunt-inspect help` shows all commands and options. The [reference](docs/reference.md) explains them, and also
@@ -377,8 +340,10 @@ Something doesn't work? [Open an issue](https://github.com/darkhunt-security/dar
 with the output of `darkhunt-inspect version` and the message on the screen. Issues are public,
 so don't attach a report of your own server.
 
+Do you have a question that is not for everybody? [Write to us](https://darkhunt.ai/contact).
+
 Found a security problem? Please [report it by email](SECURITY.md) and not in an issue.
 
-Darkhunt Inspect is free to use, but it is not open source: see the [licence](LICENSE).
+What you may do with the program is in the [licence](LICENSE).
 The licences of the libraries inside the program are in `THIRD-PARTY-LICENSES.txt` of each
 [release](https://github.com/darkhunt-security/darkhunt-inspect-installer/releases/latest).

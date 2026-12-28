@@ -10,7 +10,7 @@ All commands and options. Start with the [README](../README.md).
 - [Options for a container image](#options-for-a-container-image)
 - [Exit codes](#exit-codes)
 - [The JSON file](#the-json-file)
-- [A server without internet](#a-server-without-internet)
+- [Install by hand](#install-by-hand)
 - [A shorter command](#a-shorter-command)
 - [Update](#update)
 - [Uninstall](#uninstall)
@@ -176,12 +176,14 @@ are all in this one file. The replaced file from the example in the README, shor
 }
 ```
 
-## A server without internet
+## Install by hand
 
-**The easy way:** run the install script from the [quick start](../README.md#quick-start) on another
+For a server without internet, or if you don't want to run our script.
+
+**With the script on another computer:** run the install script from the [quick start](../README.md#quick-start) on another
 computer with the same system and processor. It checks the signature. Then copy the program to the server.
 
-**By hand**, on any computer with internet: download the program, `SHA256SUMS` and `SHA256SUMS.sig` from
+**Without the script**, on any computer with internet: download the program, `SHA256SUMS` and `SHA256SUMS.sig` from
 [Releases](https://github.com/darkhunt-security/darkhunt-inspect-installer/releases), and our public key
 [`release-key.pem`](release-key.pem), all into one folder.
 
