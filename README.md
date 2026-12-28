@@ -326,6 +326,9 @@ Something doesn't work? [Open an issue](https://github.com/darkhunt-security/dar
 with the output of `darkhunt-inspect version` and the message on the screen. Issues are public,
 so don't attach a report of your own server.
 
+Found a security problem? Please [report it by email](SECURITY.md) and not in an issue.
+
+Darkhunt Inspect is free to use, but it is not open source: see the [licence](LICENSE).
 The licences of the libraries inside the program are in `THIRD-PARTY-LICENSES.txt` of each
 [release](https://github.com/darkhunt-security/darkhunt-inspect-installer/releases/latest).
 
