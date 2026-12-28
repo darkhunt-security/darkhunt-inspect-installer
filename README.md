@@ -26,7 +26,8 @@ looks at the server itself and writes down what is there:
 | **CBOM** | cryptography: certificates and TLS settings |
 | **KBOM** | Kubernetes, in a report on a cluster: nodes, applications, pods and images |
 
-**A Windows server**
+**A Windows server**. The first line of a report says how much could be read. Some files are closed even
+to an administrator, and the report names every gap.
 
 ![Report of a Windows Server 2025: how much could be read, version, memory and disks, a menu, and DLLs found in more than one version](docs/report.png)
 
@@ -112,7 +113,8 @@ Then open `inventory.html` in a browser. Its first line says how much could be r
 “Collection gaps” says what is missing and why. Without administrator rights or `sudo` you
 still get a report on a server, but the system hides some of the details.
 
-No internet on the server? See [A server without internet](docs/reference.md#a-server-without-internet).
+No internet on the server, or you don't want to run a script from the web? You can
+[download and check the program by hand](docs/reference.md#install-by-hand).
 
 ## Supported systems
 
@@ -122,8 +124,8 @@ No internet on the server? See [A server without internet](docs/reference.md#a-s
 | **Linux** 64-bit, Intel, AMD or ARM | yes | yes | yes | yes |
 | **Mac** with Apple silicon, macOS 12 or later | no | yes | yes | yes |
 
-Every change of the tool is tested on Windows Server 2022 and 2025 and on Ubuntu, and parts of it in
-containers with Debian, Alpine and Rocky Linux.
+Our automatic tests run on Windows Server 2022 and 2025 and on Ubuntu, and partly in containers with
+Debian, Alpine and Rocky Linux.
 
 ## Supported languages
 
@@ -169,8 +171,8 @@ Linux `systemctl`, `rpm`, `nft` and `iptables-save`.
    Microsoft, or with `strace` on Linux. They show every file it opens and writes.
 5. Read the report before you give it to somebody. It is a page and a text file, nothing is hidden in it.
 
-We check the same for every change of the tool, on Windows Server 2022 and 2025 and on Ubuntu: the
-application folders stay as they are, and a record of its connections shows none to another computer.
+Our automatic tests check the same on Windows Server 2022 and 2025 and on Ubuntu: the application
+folders stay as they are, and a record of its connections shows none to another computer.
 
 ### What it connects to
 
@@ -305,7 +307,7 @@ reports; it doesn't compare two of them.
 
 | In the report | Not in the report |
 |---|---|
-| Names of applications, pods, images, variables, config maps and secrets | Values of variables, and what is in config maps and secrets. The tool does not ask the cluster for secrets |
+| Names of applications, pods, images and variables, and of the config maps and secrets that an application says it uses | Values of variables, and what is in config maps and secrets. The tool never asks the cluster for secrets |
 | Number, version and state of the machines | Names and addresses of the machines |
 | Routes and the last day of their certificates | Host names of the routes, unless you add `-host-names` |
 
@@ -334,6 +336,7 @@ report again with `-redact <word>`, and that word is removed.
 <tr><th align="left" colspan="4"><br>On a server</th></tr>
 <tr><td>Linux packages</td><td align="center">✅</td><td align="center">✅</td><td align="center">✅</td></tr>
 <tr><td>Services, scheduled tasks, installed Windows programs, IIS sites</td><td align="center">✅</td><td align="center">–</td><td align="center">–</td></tr>
+<tr><td>Old versions that a program still uses after an update</td><td align="center">✅</td><td align="center">–</td><td align="center">–</td></tr>
 <tr><td>Libraries that a running program has loaded</td><td align="center">✅</td><td align="center">–</td><td align="center">–</td></tr>
 <tr><td>Real version of a DLL that somebody replaced<br><sub>the others show the old version</sub></td><td align="center">✅</td><td align="center">–</td><td align="center">–</td></tr>
 <tr><td>Certificates, which site uses them, and their last day</td><td align="center">✅</td><td align="center">–</td><td align="center">–</td></tr>
@@ -377,6 +380,8 @@ how to [update](docs/reference.md#update), [uninstall](docs/reference.md#uninsta
 Something doesn't work? [Open an issue](https://github.com/darkhunt-security/darkhunt-inspect-installer/issues)
 with the output of `darkhunt-inspect version` and the message on the screen. Issues are public,
 so don't attach a report of your own server.
+
+Do you have a question that is not for everybody? [Write to us](https://darkhunt.ai/contact).
 
 Found a security problem? Please [report it by email](SECURITY.md) and not in an issue.
 
