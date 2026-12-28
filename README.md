@@ -10,7 +10,9 @@ with their exact versions, services, certificates and open ports.
 
 It is one program file, free to use. It only reads: nothing is changed, and nothing is uploaded.
 
-[Quick start](#quick-start) · [Sample report](https://darkhunt-security.github.io/darkhunt-inspect-installer/examples/linux.html) · [What it does on your server](#what-it-does-on-your-server) · [What is in a report](#what-is-in-a-report) · [All options](docs/reference.md) · [Why not open source?](#why-the-source-code-is-not-here)
+The full documentation, with examples and all options, is in the [**wiki**](https://github.com/darkhunt-security/darkhunt-inspect-installer/wiki).
+
+[Quick start](#quick-start) · [Sample report](https://darkhunt-security.github.io/darkhunt-inspect-installer/examples/linux.html) · [What it does on your server](#what-it-does-on-your-server) · [Why not open source?](#why-the-source-code-is-not-here)
 
 ## Why
 
@@ -43,12 +45,12 @@ to an administrator, and the report names every gap.
 | Which version of a library does each application use? | Every library file with its version and checksum, and the running program that has loaded it |
 | Is an old version still running after an update? | The programs that still use a file that was replaced or deleted since they started, with its old version where that can be told |
 | Did somebody replace a file by hand? | The version that is really there next to the one in the package list of the application |
-| When do our certificates end? | The certificates of IIS, nginx, Apache and other programs that answer with TLS, in Kubernetes those of routes and cert-manager. The one that ends first is on top |
+| When do our certificates end? | The certificates of IIS, nginx, Apache and other programs that answer with TLS, also inside containers, and those of a cluster. [Certificates and TLS](https://github.com/darkhunt-security/darkhunt-inspect-installer/wiki/Certificates-and-TLS) |
 | Which ports can other computers reach? | Every open port with its program, and what the firewall of the server does with it. The rules that somebody added to the firewall |
-| Which servers belong together? | With the option `-connections`: the name and addresses of the server, and [which other servers](docs/reference.md#which-servers-belong-together) its applications use |
+| Which servers belong together? | With the option `-connections`: the name and addresses of the server, and [which other servers](https://github.com/darkhunt-security/darkhunt-inspect-installer/wiki/Which-servers-belong-together) its applications use |
 | What runs in our Kubernetes cluster? | The image of every pod, and what changed from one revision to the next |
 | What is inside a container image? | Its system and all its packages, before it runs anywhere |
-| What is inside the containers on this server? | On Linux: the system and the packages of every container that runs, without starting or entering it |
+| What is inside the containers on this server? | On Linux: the system and the packages of every container that runs, without starting anything in it |
 
 Use it before an upgrade, when support asks for versions, or to keep a record of a server.
 
@@ -114,7 +116,28 @@ Then open `inventory.html` in a browser. Its first line says how much could be r
 still get a report on a server, but the system hides some of the details.
 
 No internet on the server, or you don't want to run a script from the web? You can
-[download and check the program by hand](docs/reference.md#install-by-hand).
+[download and check the program by hand](https://github.com/darkhunt-security/darkhunt-inspect-installer/wiki/Install-and-update#install-by-hand).
+
+Already installed? `darkhunt-inspect update` gets the newest version. [More about updating](https://github.com/darkhunt-security/darkhunt-inspect-installer/wiki/Install-and-update#update).
+
+**A Kubernetes node.** Some certificates of a cluster are only on its nodes. [Run it on a node](https://github.com/darkhunt-security/darkhunt-inspect-installer/wiki/Report-on-a-cluster#run-it-on-a-node) to see them.
+
+## Documentation
+
+It is in the [wiki](https://github.com/darkhunt-security/darkhunt-inspect-installer/wiki):
+
+| Page | What it is about |
+|---|---|
+| [Install and update](https://github.com/darkhunt-security/darkhunt-inspect-installer/wiki/Install-and-update) | also by hand, without internet, and how to remove it |
+| [Report on a server](https://github.com/darkhunt-security/darkhunt-inspect-installer/wiki/Report-on-a-server) | how to read it, with examples: an old version still in use, a replaced file; supported languages |
+| [Report on a cluster](https://github.com/darkhunt-security/darkhunt-inspect-installer/wiki/Report-on-a-cluster) | with the access file and on a node, and the rights it needs |
+| [Images and application folders](https://github.com/darkhunt-security/darkhunt-inspect-installer/wiki/Images-and-application-folders) | before anything runs |
+| [Certificates and TLS](https://github.com/darkhunt-security/darkhunt-inspect-installer/wiki/Certificates-and-TLS) | where it looks, and why one can be missing |
+| [Ports and firewall](https://github.com/darkhunt-security/darkhunt-inspect-installer/wiki/Ports-and-firewall) | with an example: open although the firewall is on |
+| [In a pipeline](https://github.com/darkhunt-security/darkhunt-inspect-installer/wiki/In-a-pipeline) | ready steps for Azure DevOps and GitHub Actions |
+| [What is in a report](https://github.com/darkhunt-security/darkhunt-inspect-installer/wiki/What-is-in-a-report) | and what is not, before you share one |
+| [All options](https://github.com/darkhunt-security/darkhunt-inspect-installer/wiki/All-options) | with the exit codes for scripts |
+| [Compared with Syft and Trivy](https://github.com/darkhunt-security/darkhunt-inspect-installer/wiki/Compared-with-other-tools) | which one to take for what |
 
 ## Supported systems
 
@@ -127,27 +150,6 @@ No internet on the server, or you don't want to run a script from the web? You c
 Our automatic tests run on Windows Server 2022 and 2025 and on Ubuntu, and partly in containers with
 Debian, Alpine and Rocky Linux.
 
-## Supported languages
-
-In every application folder, on Windows and Linux, it finds the packages of:
-
-| Language | What is really there | What a package list asks for |
-|---|---|---|
-| .NET | `.deps.json`, also inside a single `.exe`; versions of the DLLs | `packages.lock.json`, `packages.config` |
-| Node.js | `node_modules` | `package-lock.json`, `yarn.lock`, `pnpm-lock.yaml` |
-| Python | `site-packages`, also in a virtual environment | `requirements.txt`, `poetry.lock`, `Pipfile.lock`, `uv.lock` |
-| Java | JAR and WAR files, also one inside another | `pom.xml`, `gradle.lockfile` |
-| Go | the compiled program | `go.mod` |
-| PHP | `vendor` of Composer | `composer.lock` |
-| Ruby | installed gems | `Gemfile.lock` |
-| Rust | a program built with `cargo auditable` | `Cargo.lock` |
-
-The two can differ: `package-lock.json` asks for lodash 4.17.21, and `node_modules` holds 4.17.20.
-The report shows such packages first. In a container image it lists only what is really there.
-
-These are the languages that we test. [Syft](https://github.com/anchore/syft), which reads the packages,
-knows more, and what it finds is in the report too.
-
 ## What it does on your server
 
 | It does | It does not |
@@ -156,7 +158,7 @@ knows more, and what it finds is in the report too.
 | Read the files in the application folders, for versions and checksums | Put what is written in them into the report |
 | On Linux, read the files of the containers that run on the server, and a folder mounted into one if a program in it runs from there | Read secrets that are mounted into a container |
 | Look into the settings files of applications for one question: is the database on this server or on another one | Keep anything else from them, such as passwords. Only with `-connections` it also keeps the name of the other server |
-| Connect to the open ports of the server itself, to see their certificates | Connect to any other computer |
+| Connect to the open ports of the server itself and of the containers on it, to see their certificates | Connect to any other computer |
 | Write the report into the folder that you name | Send it anywhere |
 
 It starts only programs of the system that show something: `appcmd list` on Windows with IIS, and on
@@ -174,146 +176,7 @@ Linux `systemctl`, `rpm`, `nft` and `iptables-save`.
 Our automatic tests check the same on Windows Server 2022 and 2025 and on Ubuntu: the application
 folders stay as they are, and a record of its connections shows none to another computer.
 
-### What it connects to
-
-| Command | Connects to |
-|---|---|
-| a report on a server | the open ports of the server itself. With `-no-port-check` to nothing |
-| `snapshot`, one application folder | nothing |
-| `cluster` | your cluster, and the host names of its routes to see their certificates (not with `-no-port-check`). With `-packages` also the registries of the images. It asks github.com for a newer version of the tool (not with `-no-update-check`) |
-| `image` | the registry of the image. With a saved file to nothing |
-| `update` | github.com |
-
-Nothing about you, the server or the cluster is sent to github.com.
-
-## Example: an old version still in use
-
-This is the Linux test server from above. Somebody updated a Java library of `billing` from 2.17.1 to
-2.17.2 and didn't restart it: the new file is in the folder, but the program still works with the old
-one. A system update also replaced Python under a program that was running.
-
-![Files that changed under a running program: python3.12 was replaced, and java still uses the deleted jackson-databind 2.17.1](docs/old-version.png)
-
-## Example: a replaced file
-
-This is a test server with made-up applications. The package list of `gateway`
-(`.deps.json`) says that `MadeUp.Shared.dll` is version 9.5.0. The file in the folder is
-9.5.3: somebody replaced it.
-
-![The gateway application: each DLL with its file version, the version in .deps.json, its signature and the program that uses it](docs/application.png)
-
-## Example: open although the firewall is on
-
-This is a test server with a made-up shop. Its firewall blocks every port without a rule, so
-`shop-admin` on port 8090 can't be reached. Port 8080 has no rule either, but everybody can reach
-it: it belongs to a container, and Docker lets connections to containers through by itself. And the
-rule for port 9000 is still there, although no program uses that port any more.
-
-![Open ports and firewall of the test server: three rules, one of them for a port without a program, and four open ports with what the firewall does with each](docs/firewall.png)
-
-This works with the Windows Firewall, and on Linux with ufw, firewalld, nftables and iptables. It is
-about the firewall of the server itself; one in front of it, for example in a cloud, is not seen.
-Linux shows the rules only with `sudo`.
-
-## Example: a Kubernetes application
-
-This is a test cluster with a made-up shop. The report says what each revision changed:
-first another image, then only a restart.
-
-![The stock application: its image, its pod, and what changed in each revision that the cluster keeps](docs/cluster.png)
-
-For every application the page also shows its Helm release, restarts, health checks, CPU and
-memory settings, its storage, and the services and routes that lead to it. An account with
-[these rights](docs/reference.md#rights-in-a-cluster) is enough.
-
-## In a pipeline
-
-Run it as a step of your deployment, and every deployment leaves a record of what is really on the
-server. This also shows when only some of the files were replaced.
-
-| When | What you get |
-|---|---|
-| After a deployment, on the server | what is installed and running there now |
-| In the build, on the finished application folder, with `snapshot` | what should be there |
-| On a schedule, for example every week | what somebody changed by hand in between |
-
-Ready steps for Azure DevOps and GitHub Actions, on Windows and Linux: [in a pipeline](docs/pipelines.md).
-
-## What is in a report
-
-**Of a server**
-
-| In the report | Not in the report |
-|---|---|
-| Names and versions of programs, services, tasks and IIS sites | Passwords, keys, connection strings, web addresses and program arguments |
-| On Linux: the system, packages and running programs of each container, as `container-1`, `container-2` | Name, ID and image of a container. The screen shows the start of the ID, so you can tell which is which |
-| Names, sizes and checksums of application files | What is written in those files, and the full path of their folder |
-| System version, processor, memory and disk space | Names of the users. Name and addresses of the server, unless you add `-connections` |
-| Open ports, and the rules of the firewall | Addresses in these rules, unless you add `-firewall-addresses` |
-| Last day and type of key of a certificate | Names in a certificate, its serial number and private key |
-| Which products the applications use, such as SQL Server, and whether they are on this server or on another one | Which other server that is, unless you add `-connections` |
-
-**Of a cluster**
-
-| In the report | Not in the report |
-|---|---|
-| Names of applications, pods, images and variables, and of the config maps and secrets that an application says it uses | Values of variables, and what is in config maps and secrets. The tool never asks the cluster for secrets |
-| Number, version and state of the machines | Names and addresses of the machines |
-| Routes and the last day of their certificates | Host names of the routes, unless you add `-host-names` |
-
-**Of a container image**
-
-| In the report | Not in the report |
-|---|---|
-| Name of the image, its system and packages, and where in the image they are | What is written in the files |
-
-A report on a server or a cluster also has a code that stays the same every time, so that you
-can tell them apart. It doesn't show the real ID.
-
-Look through the page before you send it to somebody. If a name in it says too much, make the
-report again with `-redact <word>`, and that word is removed.
-
-## Compared with other tools
-
-<table>
-<tr><th align="left">&nbsp;</th><th>Darkhunt&nbsp;Inspect</th><th><a href="https://github.com/anchore/syft">Syft</a></th><th><a href="https://github.com/aquasecurity/trivy">Trivy</a></th></tr>
-<tr><td><b>Made for</b></td><td align="center">what runs on a server or in a cluster</td><td align="center">SBOM of an image or a folder</td><td align="center">finding security problems</td></tr>
-<tr><th align="left" colspan="4"><br>What you get</th></tr>
-<tr><td>SBOM<br><sub>software: programs, packages, libraries</sub></td><td align="center">✅</td><td align="center">✅</td><td align="center">✅</td></tr>
-<tr><td>OBOM<br><sub>operations: services, tasks, sites, ports</sub></td><td align="center">✅</td><td align="center">–</td><td align="center">–</td></tr>
-<tr><td>CBOM<br><sub>cryptography: certificates and TLS, not encryption inside program code</sub></td><td align="center">✅</td><td align="center">–</td><td align="center">–</td></tr>
-<tr><td>KBOM<br><sub>Kubernetes: nodes, applications, images</sub></td><td align="center">✅</td><td align="center">–</td><td align="center">✅</td></tr>
-<tr><th align="left" colspan="4"><br>On a server</th></tr>
-<tr><td>Linux packages</td><td align="center">✅</td><td align="center">✅</td><td align="center">✅</td></tr>
-<tr><td>Services, scheduled tasks, installed Windows programs, IIS sites</td><td align="center">✅</td><td align="center">–</td><td align="center">–</td></tr>
-<tr><td>Old versions that a program still uses after an update</td><td align="center">✅</td><td align="center">–</td><td align="center">–</td></tr>
-<tr><td>Libraries that a running program has loaded</td><td align="center">✅</td><td align="center">–</td><td align="center">–</td></tr>
-<tr><td>Real version of a DLL that somebody replaced<br><sub>the others show the old version</sub></td><td align="center">✅</td><td align="center">–</td><td align="center">–</td></tr>
-<tr><td>Certificates, which site uses them, and their last day</td><td align="center">✅</td><td align="center">–</td><td align="center">–</td></tr>
-<tr><td>Open ports, and what the firewall does with them</td><td align="center">✅</td><td align="center">–</td><td align="center">–</td></tr>
-<tr><th align="left" colspan="4"><br>In a Kubernetes cluster</th></tr>
-<tr><td>Image of every pod</td><td align="center">✅</td><td align="center">–</td><td align="center">✅</td></tr>
-<tr><td>What changed from one revision to the next</td><td align="center">✅</td><td align="center">–</td><td align="center">–</td></tr>
-<tr><td>Works without the right to read secrets<br><sub>the role in Trivy’s documentation includes it</sub></td><td align="center">✅</td><td align="center">–</td><td align="center">–</td></tr>
-<tr><th align="left" colspan="4"><br>In your build</th></tr>
-<tr><td>Source code</td><td align="center">✅</td><td align="center">✅</td><td align="center">✅</td></tr>
-<tr><td>A container image</td><td align="center">✅</td><td align="center">✅</td><td align="center">✅</td></tr>
-<tr><td>Known vulnerabilities</td><td align="center">with Grype</td><td align="center">with Grype</td><td align="center">✅</td></tr>
-<tr><th align="left" colspan="4"><br>The result</th></tr>
-<tr><td>A page to read (HTML)</td><td align="center">✅</td><td align="center">with a template</td><td align="center">with a template</td></tr>
-<tr><td>CycloneDX and SPDX</td><td align="center">✅</td><td align="center">✅</td><td align="center">✅</td></tr>
-</table>
-
-✅ yes &nbsp; – no, or it doesn’t fit: Syft doesn’t connect to a cluster
-
-**Which one to take:** for vulnerabilities take Trivy, and for an SBOM in your build Syft.
-Take Darkhunt Inspect to see what one server or cluster really runs, and to hand that to
-somebody else. It uses Syft to read packages. Grype and Dependency-Track can look
-for vulnerabilities in its JSON file.
-
-Compared on 23 December 2026 with Syft 1.58.0 and Trivy 0.77.0. We ran both on an application
-with a replaced DLL, and on a folder with a certificate; the other rows come from the documentation and the source code.
-Is something wrong or out of date? Open an issue.
+All about this: [what it connects to](https://github.com/darkhunt-security/darkhunt-inspect-installer/wiki/What-it-does-on-your-server#what-it-connects-to), and [what is in a report and what is not](https://github.com/darkhunt-security/darkhunt-inspect-installer/wiki/What-is-in-a-report).
 
 ## Why the source code is not here
 
@@ -327,14 +190,13 @@ here is built from it automatically.
 We know that this asks for more trust. So you can check what the program does without its source code:
 
 - [what it reads, and what it never does](#what-it-does-on-your-server), and how to watch it yourself
-- [what it connects to](#what-it-connects-to)
-- [what is in a report, and what is not](#what-is-in-a-report)
+- [what it connects to](https://github.com/darkhunt-security/darkhunt-inspect-installer/wiki/What-it-does-on-your-server#what-it-connects-to)
+- [what is in a report, and what is not](https://github.com/darkhunt-security/darkhunt-inspect-installer/wiki/What-is-in-a-report)
 - every release is signed, and the install script checks the signature
 
 ## Help
 
-`darkhunt-inspect help` shows all commands and options. The [reference](docs/reference.md) explains them, and also
-how to [update](docs/reference.md#update), [uninstall](docs/reference.md#uninstall) and get [a shorter command](docs/reference.md#a-shorter-command).
+`darkhunt-inspect help` shows all commands and options. The [documentation](https://github.com/darkhunt-security/darkhunt-inspect-installer/wiki/Home) explains them, and answers [usual questions](https://github.com/darkhunt-security/darkhunt-inspect-installer/wiki/Questions-and-problems).
 
 Something doesn't work? [Open an issue](https://github.com/darkhunt-security/darkhunt-inspect-installer/issues)
 with the output of `darkhunt-inspect version` and the message on the screen. Issues are public,
