@@ -10,7 +10,7 @@ with their exact versions, services, certificates and open ports.
 
 It is one program file, free to use. It only reads: nothing is changed, and nothing is uploaded.
 
-[Quick start](#quick-start) · [Sample report](https://darkhunt-security.github.io/darkhunt-inspect-installer/examples/linux.html) · [What it does on your server](#what-it-does-on-your-server) · [What is in a report](#what-is-in-a-report) · [All options](docs/reference.md)
+[Quick start](#quick-start) · [Sample report](https://darkhunt-security.github.io/darkhunt-inspect-installer/examples/linux.html) · [What it does on your server](#what-it-does-on-your-server) · [What is in a report](#what-is-in-a-report) · [All options](docs/reference.md) · [Why not open source?](#why-the-source-code-is-not-here)
 
 ## Why
 
@@ -315,12 +315,21 @@ Compared on 23 December 2026 with Syft 1.58.0 and Trivy 0.77.0. We ran both on a
 with a replaced DLL, and on a folder with a certificate; the other rows come from the documentation and the source code.
 Is something wrong or out of date? Open an issue.
 
-## About this repository
+## Why the source code is not here
 
-Darkhunt Inspect is made by [Darkhunt](https://darkhunt.ai). Here you find the ready program for Windows,
-Linux and Mac, and the scripts that install it. The source code is in a separate, private repository.
-Every [release](https://github.com/darkhunt-security/darkhunt-inspect-installer/releases) here is built
-from it automatically.
+Darkhunt Inspect is made by [Darkhunt](https://darkhunt.ai). It is free to use, but it is not open source.
+
+With AI, published code can be copied and rewritten in minutes, and it is not clear yet what an open
+source licence still protects. Until that is clearer, we publish only the ready program. The source code
+is in a private repository, and every [release](https://github.com/darkhunt-security/darkhunt-inspect-installer/releases)
+here is built from it automatically.
+
+We know that this asks for more trust. So you can check what the program does without its source code:
+
+- [what it reads, and what it never does](#what-it-does-on-your-server), and how to watch it yourself
+- [what it connects to](#what-it-connects-to)
+- [what is in a report, and what is not](#what-is-in-a-report)
+- every release is signed, and the install script checks the signature
 
 ## Help
 
@@ -335,6 +344,6 @@ Do you have a question that is not for everybody? [Write to us](https://darkhunt
 
 Found a security problem? Please [report it by email](SECURITY.md) and not in an issue.
 
-Darkhunt Inspect is free to use, but it is not open source: see the [licence](LICENSE).
+What you may do with the program is in the [licence](LICENSE).
 The licences of the libraries inside the program are in `THIRD-PARTY-LICENSES.txt` of each
 [release](https://github.com/darkhunt-security/darkhunt-inspect-installer/releases/latest).
