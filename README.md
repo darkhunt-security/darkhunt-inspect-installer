@@ -252,7 +252,7 @@ server. This also shows when only some of the files were replaced.
 - bash: |
     sudo /opt/tools/darkhunt-inspect -out "$(Agent.TempDirectory)/inventory" || code=$?
     if [ "$code" = 3 ]; then exit 0; fi  # the report is written, some parts could not be read
-    exit ${code:-0}
+    exit "${code:-0}"
   displayName: Inventory of the server
 - publish: $(Agent.TempDirectory)/inventory
   artifact: inventory
@@ -270,7 +270,7 @@ jobs:
         run: |
           sudo /opt/tools/darkhunt-inspect -out "$RUNNER_TEMP/inventory" || code=$?
           if [ "$code" = 3 ]; then exit 0; fi  # the report is written, some parts could not be read
-          exit ${code:-0}
+          exit "${code:-0}"
       - uses: actions/upload-artifact@v4
         with:
           name: inventory
