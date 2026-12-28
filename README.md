@@ -40,7 +40,8 @@ looks at the server itself and writes down what is there.
 |---|---|
 | Which version is installed on this server? | Applications, services, installed programs and scheduled tasks, on Windows also IIS sites |
 | Which version of a library does each application use? | Every library file with its version and checksum, and the running program that has loaded it |
-| Did somebody replace a file by hand? | The version in the package list of a .NET application next to the version of the file |
+| Is an old version still running after an update? | The programs that still use a file that was replaced or deleted since they started, with its old version where that can be told |
+| Did somebody replace a file by hand? | The version that is really there next to the one in the package list of the application |
 | When do our certificates end? | The certificates of IIS, nginx, Apache and other programs that answer with TLS, in Kubernetes those of routes and cert-manager. The one that ends first is on top |
 | Which ports can other computers reach? | Every open port with its program, and what the firewall of the server does with it. The rules that somebody added to the firewall |
 | Which servers belong together? | With the option `-connections`: the name and addresses of the server, and [which other servers](#which-servers-belong-together) its applications use |
