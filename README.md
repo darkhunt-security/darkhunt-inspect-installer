@@ -50,7 +50,7 @@ to an administrator, and the report names every gap.
 | Which servers belong together? | With the option `-connections`: the name and addresses of the server, and [which other servers](https://github.com/darkhunt-security/darkhunt-inspect-installer/wiki/Which-servers-belong-together) its applications use |
 | What runs in our Kubernetes cluster? | The image of every pod, and what changed from one revision to the next |
 | What is inside a container image? | Its system and all its packages, before it runs anywhere |
-| What is inside the containers on this server? | On Linux: the system and the packages of every container that runs, without starting anything in it |
+| What is inside the containers on this server? | On Linux: the system and the packages of the containers that run, without starting anything in them |
 
 Use it before an upgrade, when support asks for versions, or to keep a record of a server.
 
@@ -157,18 +157,20 @@ Debian, Alpine and Rocky Linux.
 | Read which programs, services, tasks, IIS sites, certificates and firewall rules there are | Change, install or restart anything |
 | Read the files in the application folders, for versions and checksums | Put what is written in them into the report |
 | On Linux, read the files of the containers that run on the server, and a folder mounted into one if a program in it runs from there | Read secrets that are mounted into a container |
-| Look into the settings files of applications for one question: is the database on this server or on another one | Keep anything else from them, such as passwords. Only with `-connections` it also keeps the name of the other server |
+| Look into the settings files of .NET applications for one question: is the database on this server or on another one | Keep anything else from them, such as passwords. Only with `-connections` it also keeps the name of the other server |
 | Connect to the open ports of the server itself and of the containers on it, to see their certificates | Connect to any other computer |
 | Write the report into the folder that you name | Send it anywhere |
 
 It starts only programs of the system that show something: `appcmd list` on Windows with IIS, and on
-Linux `systemctl`, `rpm`, `nft` and `iptables-save`.
+Linux `systemctl`, `rpm`, `nft` and `iptables-save`, also in its older variants. This is about a report on a server;
+the [other commands](https://github.com/darkhunt-security/darkhunt-inspect-installer/wiki/What-it-does-on-your-server) can start a sign-in program.
 
 **Don't take our word for it.** You can check this yourself:
 
 1. Try it on a test server first.
 2. Block the network for the program, or the whole server. The report still works.
 3. Add `-no-port-check`. Then it makes no connection at all, not even to the server itself.
+   The report then has no list of open ports.
 4. Watch it with [Process Monitor](https://learn.microsoft.com/sysinternals/downloads/procmon) from
    Microsoft, or with `strace` on Linux. They show every file it opens and writes.
 5. Read the report before you give it to somebody. It is a page and a text file, nothing is hidden in it.
@@ -192,7 +194,7 @@ We know that this asks for more trust. So you can check what the program does wi
 - [what it reads, and what it never does](#what-it-does-on-your-server), and how to watch it yourself
 - [what it connects to](https://github.com/darkhunt-security/darkhunt-inspect-installer/wiki/What-it-does-on-your-server#what-it-connects-to)
 - [what is in a report, and what is not](https://github.com/darkhunt-security/darkhunt-inspect-installer/wiki/What-is-in-a-report)
-- every release is signed, and the install script checks the signature
+- every release since 0.16.0 is signed, and the install script checks the signature
 
 ## Help
 
