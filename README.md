@@ -190,6 +190,14 @@ application folders stay as they are, and a record of its connections shows none
 
 Nothing about you, the server or the cluster is sent to github.com.
 
+## Example: an old version still in use
+
+This is the Linux test server from above. Somebody updated a Java library of `billing` from 2.17.1 to
+2.17.2 and didn't restart it: the new file is in the folder, but the program still works with the old
+one. A system update also replaced Python under a program that was running.
+
+![Files that changed under a running program: python3.12 was replaced, and java still uses the deleted jackson-databind 2.17.1](docs/old-version.png)
+
 ## Example: a replaced file
 
 This is a test server with made-up applications. The package list of `gateway`
