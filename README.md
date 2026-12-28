@@ -38,7 +38,7 @@ looks at the server itself and writes down what is there.
 
 **A Linux server**
 
-![Report of an Ubuntu 24.04 server: how much could be read, version, memory and disk, a program that still runs with replaced files, a menu, and the applications](docs/report-linux.png)
+![Report of an Ubuntu 24.04 server: version, memory and disk, two running programs with replaced files, a menu, and the shop application, where lodash 4.17.20 is installed and its package list asks for 4.17.21](docs/report-linux.png)
 
 ## What it answers
 
