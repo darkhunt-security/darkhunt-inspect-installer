@@ -12,7 +12,7 @@ page to read and a file for other tools.
 
 | Works with | |
 |---|---|
-| **Systems** | [Windows Server, Linux and Kubernetes](#supported-systems) |
+| **Systems** | [Windows Server, Linux, Kubernetes and container images](#supported-systems) |
 | **Languages** | [.NET, Java, Node.js, Python, Go, PHP, Ruby and Rust](#supported-languages) |
 
 | One report lists | |
@@ -77,6 +77,9 @@ the top right and open it in a browser.
 | **Windows** Server 2016 or later, 64-bit | yes | yes | yes | yes |
 | **Linux** 64-bit, Intel, AMD or ARM | yes | yes | yes | yes |
 | **Mac** with Apple silicon, macOS 12 or later | no | yes | yes | yes |
+
+Every change of the tool is tested on Windows Server 2022 and 2025 and on Ubuntu, and parts of it in
+containers with Debian, Alpine and Rocky Linux.
 
 ## Supported languages
 
