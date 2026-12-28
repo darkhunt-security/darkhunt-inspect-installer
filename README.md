@@ -2,8 +2,8 @@
 
 [![Latest release](https://img.shields.io/github/v/release/darkhunt-security/darkhunt-inspect-installer?label=latest%20release)](https://github.com/darkhunt-security/darkhunt-inspect-installer/releases/latest)
 
-**See what is really installed and running on your servers and clusters:** programs, libraries,
-services, certificates and open ports, each with its exact version or date.
+**See what is really installed and running on your servers and clusters:** programs and libraries
+with their exact versions, services, certificates and open ports.
 
 It is one program file. It only reads: nothing is changed, and nothing is uploaded. You get a
 page to read and a file for other tools.
@@ -376,6 +376,19 @@ The licences of the libraries inside the program are in `THIRD-PARTY-LICENSES.tx
 | `-deployment <name>` | Your own name for the installation it belongs to, shown under the name of the server. |
 | `-redact <word>` | Removes this word from the report. |
 
+## Options for one application folder
+
+Used after the word `snapshot`.
+
+| Option | What it does |
+|---|---|
+| `-root <folder>` | The application folder. |
+| `-out <folder>` | Writes the report there, outside the application folder. |
+| `-component <name>` | Your own name for the application. |
+| `-deployment <name>`, `-node <name>` | Your own names for the installation and the server. |
+| `-redact <word>` | Removes this word from the report. |
+| `-spdx` | Also writes `inventory.spdx.json`: the software in the format SPDX 2.3. |
+
 ## Which servers belong together
 
 A report is about one server. If an application is spread over several, make a report on each of them with `-connections`:
@@ -508,9 +521,12 @@ are all in this one file. The replaced file from the example above, shortened:
 
 ## A server without internet
 
-On another computer, download two files from
-[Releases](https://github.com/darkhunt-security/darkhunt-inspect-installer/releases) and
-copy them to the server: `SHA256SUMS`, and the program.
+**The easy way:** run the install script from the [quick start](../README.md#quick-start) on another
+computer with the same system and processor. It checks the signature. Then copy the program to the server.
+
+**By hand**, on any computer with internet: download the program, `SHA256SUMS` and `SHA256SUMS.sig` from
+[Releases](https://github.com/darkhunt-security/darkhunt-inspect-installer/releases), and our public key
+[`release-key.pem`](release-key.pem), all into one folder.
 
 | Server | Program |
 |---|---|
@@ -518,7 +534,14 @@ copy them to the server: `SHA256SUMS`, and the program.
 | Linux, Intel or AMD | `darkhunt-inspect-linux-amd64` |
 | Linux, ARM | `darkhunt-inspect-linux-arm64` |
 
-Then open the folder with both files, check the download and run it.
+First check that the list of checksums comes from us. On Windows, `openssl` is part of Git for Windows:
+
+```bash
+openssl dgst -sha256 -verify release-key.pem -signature SHA256SUMS.sig SHA256SUMS
+```
+
+It must say `Verified OK`, and the first line of `SHA256SUMS` must name the release that you chose.
+Then copy the program and `SHA256SUMS` to the server, check the program there and run it.
 
 **Windows**
 
