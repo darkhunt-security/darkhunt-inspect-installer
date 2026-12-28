@@ -2,8 +2,12 @@
 
 [![Latest release](https://img.shields.io/github/v/release/darkhunt-security/darkhunt-inspect-installer?label=latest%20release)](https://github.com/darkhunt-security/darkhunt-inspect-installer/releases/latest)
 
-**SBOM, OBOM and CBOM of what is really installed and running**, on a Windows or Linux server
-or in a Kubernetes cluster.
+**SBOM, OBOM and CBOM of what is really installed and running** on your servers and clusters.
+
+| Works with | |
+|---|---|
+| **Systems** | [Windows Server, Linux and Kubernetes](#supported-systems) |
+| **Languages** | [.NET, Java, Node.js, Python, Go, PHP, Ruby and Rust](#supported-languages) |
 
 | One report lists | |
 |---|---|
@@ -22,7 +26,9 @@ the server it often looks different: somebody replaced a file, an old version is
 running, two applications use different versions of the same library. Darkhunt Inspect
 looks at the server itself and writes down what is there.
 
-![The first page of a report on a test server: how much could be read, Windows version, memory and disks, a menu with SBOM, OBOM and CBOM, and DLLs found in more than one version](docs/report.png)
+| The report of a Windows server | The report of a Linux server |
+|---|---|
+| <img src="docs/report.png" width="410" alt="Report of a Windows Server 2025: how much could be read, version, memory and disks, a menu, and DLLs found in more than one version"> | <img src="docs/report-linux.png" width="410" alt="Report of an Ubuntu 24.04 server: how much could be read, version, memory and disk, a program that still runs with replaced files, a menu, and the applications"> |
 
 ## What it answers
 
@@ -39,7 +45,6 @@ looks at the server itself and writes down what is there.
 | What is inside the containers on this server? | On Linux: the system and the packages of every container that runs, without starting or entering it |
 
 Use it before an upgrade, when support asks for versions, or to keep a record of a server.
-It finds the packages of [eight languages](#supported-languages), among them .NET, Java, Node.js and Python.
 
 ## What you get
 
@@ -49,9 +54,10 @@ It finds the packages of [eight languages](#supported-languages), among them .NE
 | `inventory.cdx.json` | other tools, such as Dependency-Track. The same data in the open format [CycloneDX](https://cyclonedx.org) 1.7 |
 | `inventory.spdx.json`, only with `-spdx` | tools that ask for SPDX 2.3. It has the software only |
 
-Look at a sample first, with made-up names: [a server](examples/server.html) (also as
-[JSON](examples/server.cdx.json)) and [a cluster](examples/cluster.html). GitHub shows a page as
-code, so download it with the button at the top right and open it in a browser.
+Look at a sample first, with made-up names: [a Windows server](examples/server.html) (also as
+[JSON](examples/server.cdx.json)), [a Linux server](examples/linux.html) and
+[a cluster](examples/cluster.html). GitHub shows a page as code, so download it with the button at
+the top right and open it in a browser.
 
 The tool is one program file, with nothing to set up. It only reads: nothing on the server or
 in the cluster is changed, and nothing is uploaded.
