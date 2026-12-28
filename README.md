@@ -22,10 +22,10 @@ page to read and a file for other tools.
 | **CBOM** | the certificates that servers and programs use, and their TLS settings |
 | **KBOM**, for a cluster | nodes, applications, pods and images |
 
-> **About this repository:** Darkhunt Inspect is made by [Darkhunt](https://darkhunt.ai). This repository holds the ready program for Windows, Linux and Mac, and the
-> scripts that install it. The source code is in a separate, private repository. Every
-> [release](https://github.com/darkhunt-security/darkhunt-inspect-installer/releases) here is
-> built from it automatically.
+> **About this repository:** Darkhunt Inspect is made by [Darkhunt](https://darkhunt.ai). Here you find
+> the ready program for Windows, Linux and Mac, and the scripts that install it. The source code is in a
+> separate, private repository. Every [release](https://github.com/darkhunt-security/darkhunt-inspect-installer/releases)
+> here is built from it automatically.
 
 An SBOM (software bill of materials) usually lists what an application was built from. On
 the server it often looks different: somebody replaced a file, an old version is still
@@ -68,38 +68,6 @@ Use it before an upgrade, when support asks for versions, or to keep a record of
 Look at a sample first, with made-up names: [a Windows server](https://darkhunt-security.github.io/darkhunt-inspect-installer/examples/server.html) (also as
 [JSON](examples/server.cdx.json)), [a Linux server](https://darkhunt-security.github.io/darkhunt-inspect-installer/examples/linux.html) or
 [a cluster](https://darkhunt-security.github.io/darkhunt-inspect-installer/examples/cluster.html). They open in the browser.
-
-## Supported systems
-
-| | A whole server | One application folder | Kubernetes cluster | Container image |
-|---|---|---|---|---|
-| **Windows** Server 2016 or later, 64-bit | yes | yes | yes | yes |
-| **Linux** 64-bit, Intel, AMD or ARM | yes | yes | yes | yes |
-| **Mac** with Apple silicon, macOS 12 or later | no | yes | yes | yes |
-
-Every change of the tool is tested on Windows Server 2022 and 2025 and on Ubuntu, and parts of it in
-containers with Debian, Alpine and Rocky Linux.
-
-## Supported languages
-
-In every application folder, on Windows and Linux, it finds the packages of:
-
-| Language | What is really there | What a package list asks for |
-|---|---|---|
-| .NET | `.deps.json`, also inside a single `.exe`; versions of the DLLs | `packages.lock.json`, `packages.config` |
-| Node.js | `node_modules` | `package-lock.json`, `yarn.lock`, `pnpm-lock.yaml` |
-| Python | `site-packages`, also in a virtual environment | `requirements.txt`, `poetry.lock`, `Pipfile.lock`, `uv.lock` |
-| Java | JAR and WAR files, also one inside another | `pom.xml`, `gradle.lockfile` |
-| Go | the compiled program | `go.mod` |
-| PHP | `vendor` of Composer | `composer.lock` |
-| Ruby | installed gems | `Gemfile.lock` |
-| Rust | a program built with `cargo auditable` | `Cargo.lock` |
-
-The two can differ: `package-lock.json` asks for lodash 4.17.21, and `node_modules` holds 4.17.20.
-The report shows such packages first. In a container image it lists only what is really there.
-
-These are the languages that we test. [Syft](https://github.com/anchore/syft), which reads the packages,
-knows more, and what it finds is in the report too.
 
 ## Quick start
 
@@ -151,6 +119,38 @@ Then open `inventory.html` in a browser. Its first line says how much could be r
 still get a report on a server, but the system hides some of the details.
 
 No internet on the server? See [A server without internet](docs/reference.md#a-server-without-internet).
+
+## Supported systems
+
+| | A whole server | One application folder | Kubernetes cluster | Container image |
+|---|---|---|---|---|
+| **Windows** Server 2016 or later, 64-bit | yes | yes | yes | yes |
+| **Linux** 64-bit, Intel, AMD or ARM | yes | yes | yes | yes |
+| **Mac** with Apple silicon, macOS 12 or later | no | yes | yes | yes |
+
+Every change of the tool is tested on Windows Server 2022 and 2025 and on Ubuntu, and parts of it in
+containers with Debian, Alpine and Rocky Linux.
+
+## Supported languages
+
+In every application folder, on Windows and Linux, it finds the packages of:
+
+| Language | What is really there | What a package list asks for |
+|---|---|---|
+| .NET | `.deps.json`, also inside a single `.exe`; versions of the DLLs | `packages.lock.json`, `packages.config` |
+| Node.js | `node_modules` | `package-lock.json`, `yarn.lock`, `pnpm-lock.yaml` |
+| Python | `site-packages`, also in a virtual environment | `requirements.txt`, `poetry.lock`, `Pipfile.lock`, `uv.lock` |
+| Java | JAR and WAR files, also one inside another | `pom.xml`, `gradle.lockfile` |
+| Go | the compiled program | `go.mod` |
+| PHP | `vendor` of Composer | `composer.lock` |
+| Ruby | installed gems | `Gemfile.lock` |
+| Rust | a program built with `cargo auditable` | `Cargo.lock` |
+
+The two can differ: `package-lock.json` asks for lodash 4.17.21, and `node_modules` holds 4.17.20.
+The report shows such packages first. In a container image it lists only what is really there.
+
+These are the languages that we test. [Syft](https://github.com/anchore/syft), which reads the packages,
+knows more, and what it finds is in the report too.
 
 ## What it does on your server
 
