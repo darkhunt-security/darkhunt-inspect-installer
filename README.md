@@ -2,8 +2,18 @@
 
 [![Latest release](https://img.shields.io/github/v/release/darkhunt-security/darkhunt-inspect-installer?label=latest%20release)](https://github.com/darkhunt-security/darkhunt-inspect-installer/releases/latest)
 
-**SBOM, OBOM and CBOM of what is really installed and running**, on a Windows or Linux server
-or in a Kubernetes cluster.
+**See what is really installed and running on your servers and clusters:** programs and libraries
+with their exact versions, services, certificates and open ports.
+
+It is one program file. It only reads: nothing is changed, and nothing is uploaded. You get a
+page to read and a file for other tools.
+
+**[Quick start](#quick-start)** · [Sample report](https://darkhunt-security.github.io/darkhunt-inspect-installer/examples/linux.html) · [What it does on your server](#what-it-does-on-your-server) · [What is in a report](#what-is-in-a-report) · [All options](docs/reference.md)
+
+| Works with | |
+|---|---|
+| **Systems** | [Windows Server, Linux, Kubernetes and container images](#supported-systems) |
+| **Languages** | [.NET, Java, Node.js, Python, Go, PHP, Ruby and Rust](#supported-languages) |
 
 | One report lists | |
 |---|---|
@@ -12,17 +22,23 @@ or in a Kubernetes cluster.
 | **CBOM** | the certificates that servers and programs use, and their TLS settings |
 | **KBOM**, for a cluster | nodes, applications, pods and images |
 
-> **About this repository:** it holds the ready program for Windows, Linux and Mac, and the
-> scripts that install it. The source code is in a separate, private repository. Every
-> [release](https://github.com/darkhunt-security/darkhunt-inspect-installer/releases) here is
-> built from it automatically.
+> **About this repository:** Darkhunt Inspect is made by [Darkhunt](https://darkhunt.ai). Here you find
+> the ready program for Windows, Linux and Mac, and the scripts that install it. The source code is in a
+> separate, private repository. Every [release](https://github.com/darkhunt-security/darkhunt-inspect-installer/releases)
+> here is built from it automatically.
 
 An SBOM (software bill of materials) usually lists what an application was built from. On
 the server it often looks different: somebody replaced a file, an old version is still
 running, two applications use different versions of the same library. Darkhunt Inspect
 looks at the server itself and writes down what is there.
 
-![The first page of a report on a test server: how much could be read, Windows version, memory and disks, a menu with SBOM, OBOM and CBOM, and DLLs found in more than one version](docs/report.png)
+**A Windows server**
+
+![Report of a Windows Server 2025: how much could be read, version, memory and disks, a menu, and DLLs found in more than one version](docs/report.png)
+
+**A Linux server**
+
+![Report of an Ubuntu 24.04 server: version, memory and disk, two running programs with replaced files, a menu, and the shop application, where lodash 4.17.20 is installed and its package list asks for 4.17.21](docs/report-linux.png)
 
 ## What it answers
 
@@ -30,16 +46,16 @@ looks at the server itself and writes down what is there.
 |---|---|
 | Which version is installed on this server? | Applications, services, installed programs and scheduled tasks, on Windows also IIS sites |
 | Which version of a library does each application use? | Every library file with its version and checksum, and the running program that has loaded it |
-| Did somebody replace a file by hand? | The version in the package list of a .NET application next to the version of the file |
+| Is an old version still running after an update? | The programs that still use a file that was replaced or deleted since they started, with its old version where that can be told |
+| Did somebody replace a file by hand? | The version that is really there next to the one in the package list of the application |
 | When do our certificates end? | The certificates of IIS, nginx, Apache and other programs that answer with TLS, in Kubernetes those of routes and cert-manager. The one that ends first is on top |
 | Which ports can other computers reach? | Every open port with its program, and what the firewall of the server does with it. The rules that somebody added to the firewall |
-| Which servers belong together? | With the option `-connections`: the name and addresses of the server, and [which other servers](#which-servers-belong-together) its applications use |
+| Which servers belong together? | With the option `-connections`: the name and addresses of the server, and [which other servers](docs/reference.md#which-servers-belong-together) its applications use |
 | What runs in our Kubernetes cluster? | The image of every pod, and what changed from one revision to the next |
 | What is inside a container image? | Its system and all its packages, before it runs anywhere |
 | What is inside the containers on this server? | On Linux: the system and the packages of every container that runs, without starting or entering it |
 
 Use it before an upgrade, when support asks for versions, or to keep a record of a server.
-It finds the packages of [eight languages](#supported-languages), among them .NET, Java, Node.js and Python.
 
 ## What you get
 
@@ -49,41 +65,9 @@ It finds the packages of [eight languages](#supported-languages), among them .NE
 | `inventory.cdx.json` | other tools, such as Dependency-Track. The same data in the open format [CycloneDX](https://cyclonedx.org) 1.7 |
 | `inventory.spdx.json`, only with `-spdx` | tools that ask for SPDX 2.3. It has the software only |
 
-Look at a sample first, with made-up names: [a server](examples/server.html) (also as
-[JSON](examples/server.cdx.json)) and [a cluster](examples/cluster.html). GitHub shows a page as
-code, so download it with the button at the top right and open it in a browser.
-
-The tool is one program file, with nothing to set up. It only reads: nothing on the server or
-in the cluster is changed, and nothing is uploaded.
-
-## Supported systems
-
-| | A whole server | One application folder | Kubernetes cluster | Container image |
-|---|---|---|---|---|
-| **Windows** Server 2016 or later, 64-bit | yes | yes | yes | yes |
-| **Linux** 64-bit, Intel, AMD or ARM | yes | yes | yes | yes |
-| **Mac** with Apple silicon, macOS 12 or later | no | yes | yes | yes |
-
-## Supported languages
-
-In every application folder, on Windows and Linux, it finds the packages of:
-
-| Language | What is really there | What a package list asks for |
-|---|---|---|
-| .NET | `.deps.json`, also inside a single `.exe`; versions of the DLLs | `packages.lock.json`, `packages.config` |
-| Node.js | `node_modules` | `package-lock.json`, `yarn.lock`, `pnpm-lock.yaml` |
-| Python | `site-packages`, also in a virtual environment | `requirements.txt`, `poetry.lock`, `Pipfile.lock`, `uv.lock` |
-| Java | JAR and WAR files, also one inside another | `pom.xml`, `gradle.lockfile` |
-| Go | the compiled program | `go.mod` |
-| PHP | `vendor` of Composer | `composer.lock` |
-| Ruby | installed gems | `Gemfile.lock` |
-| Rust | a program built with `cargo auditable` | `Cargo.lock` |
-
-The two can differ: `package-lock.json` asks for lodash 4.17.21, and `node_modules` holds 4.17.20.
-The report shows such packages first. In a container image it lists only what is really there.
-
-These are the languages that we test. [Syft](https://github.com/anchore/syft), which reads the packages,
-knows more, and what it finds is in the report too.
+Look at a sample first, with made-up names: [a Windows server](https://darkhunt-security.github.io/darkhunt-inspect-installer/examples/server.html) (also as
+[JSON](examples/server.cdx.json)), [a Linux server](https://darkhunt-security.github.io/darkhunt-inspect-installer/examples/linux.html) or
+[a cluster](https://darkhunt-security.github.io/darkhunt-inspect-installer/examples/cluster.html). They open in the browser.
 
 ## Quick start
 
@@ -134,7 +118,39 @@ Then open `inventory.html` in a browser. Its first line says how much could be r
 “Collection gaps” says what is missing and why. Without administrator rights or `sudo` you
 still get a report on a server, but the system hides some of the details.
 
-No internet on the server? See [A server without internet](#a-server-without-internet).
+No internet on the server? See [A server without internet](docs/reference.md#a-server-without-internet).
+
+## Supported systems
+
+| | A whole server | One application folder | Kubernetes cluster | Container image |
+|---|---|---|---|---|
+| **Windows** Server 2016 or later, 64-bit | yes | yes | yes | yes |
+| **Linux** 64-bit, Intel, AMD or ARM | yes | yes | yes | yes |
+| **Mac** with Apple silicon, macOS 12 or later | no | yes | yes | yes |
+
+Every change of the tool is tested on Windows Server 2022 and 2025 and on Ubuntu, and parts of it in
+containers with Debian, Alpine and Rocky Linux.
+
+## Supported languages
+
+In every application folder, on Windows and Linux, it finds the packages of:
+
+| Language | What is really there | What a package list asks for |
+|---|---|---|
+| .NET | `.deps.json`, also inside a single `.exe`; versions of the DLLs | `packages.lock.json`, `packages.config` |
+| Node.js | `node_modules` | `package-lock.json`, `yarn.lock`, `pnpm-lock.yaml` |
+| Python | `site-packages`, also in a virtual environment | `requirements.txt`, `poetry.lock`, `Pipfile.lock`, `uv.lock` |
+| Java | JAR and WAR files, also one inside another | `pom.xml`, `gradle.lockfile` |
+| Go | the compiled program | `go.mod` |
+| PHP | `vendor` of Composer | `composer.lock` |
+| Ruby | installed gems | `Gemfile.lock` |
+| Rust | a program built with `cargo auditable` | `Cargo.lock` |
+
+The two can differ: `package-lock.json` asks for lodash 4.17.21, and `node_modules` holds 4.17.20.
+The report shows such packages first. In a container image it lists only what is really there.
+
+These are the languages that we test. [Syft](https://github.com/anchore/syft), which reads the packages,
+knows more, and what it finds is in the report too.
 
 ## What it does on your server
 
@@ -150,9 +166,6 @@ No internet on the server? See [A server without internet](#a-server-without-int
 It starts only programs of the system that show something: `appcmd list` on Windows with IIS, and on
 Linux `systemctl`, `rpm`, `nft` and `iptables-save`.
 
-> **Please [update](#update) if your version is older than 0.19.** Those versions could also start `go`,
-> if it was on the server, in a folder with a `go.mod`, and `go` could download packages.
-
 **Don't take our word for it.** You can check this yourself:
 
 1. Try it on a test server first.
@@ -165,8 +178,25 @@ Linux `systemctl`, `rpm`, `nft` and `iptables-save`.
 We check the same for every change of the tool, on Windows Server 2022 and 2025 and on Ubuntu: the
 application folders stay as they are, and a record of its connections shows none to another computer.
 
-All this is about a report on a server. `cluster`, `image` and `update` do use the network, as described
-under [Update](#update).
+### What it connects to
+
+| Command | Connects to |
+|---|---|
+| a report on a server | the open ports of the server itself. With `-no-port-check` to nothing |
+| `snapshot`, one application folder | nothing |
+| `cluster` | your cluster, and the host names of its routes to see their certificates (not with `-no-port-check`). With `-packages` also the registries of the images. It asks github.com for a newer version of the tool (not with `-no-update-check`) |
+| `image` | the registry of the image. With a saved file to nothing |
+| `update` | github.com |
+
+Nothing about you, the server or the cluster is sent to github.com.
+
+## Example: an old version still in use
+
+This is the Linux test server from above. Somebody updated a Java library of `billing` from 2.17.1 to
+2.17.2 and didn't restart it: the new file is in the folder, but the program still works with the old
+one. A system update also replaced Python under a program that was running.
+
+![Files that changed under a running program: python3.12 was replaced, and java still uses the deleted jackson-databind 2.17.1](docs/old-version.png)
 
 ## Example: a replaced file
 
@@ -198,7 +228,7 @@ first another image, then only a restart.
 
 For every application the page also shows its Helm release, restarts, health checks, CPU and
 memory settings, its storage, and the services and routes that lead to it. An account with
-[these rights](#rights-in-a-cluster) is enough.
+[these rights](docs/reference.md#rights-in-a-cluster) is enough.
 
 ## In a pipeline
 
@@ -211,9 +241,7 @@ server. This also shows when only some of the files were replaced.
 | In the build, on the finished application folder, with `snapshot` | what should be there |
 | On a schedule, for example every week | what somebody changed by hand in between |
 
-These are steps for **Azure DevOps**, with an agent on the server.
-
-**Windows**, with the program in `C:\Tools`:
+**Azure DevOps on Windows**, with an agent on the server and the program in `C:\Tools`:
 
 ```yaml
 - powershell: |
@@ -225,20 +253,42 @@ These are steps for **Azure DevOps**, with an agent on the server.
   artifact: inventory
 ```
 
-**Ubuntu** or another Linux, with the program in `/opt/tools`:
+**Azure DevOps on Linux**, with the program in `/opt/tools`:
 
 ```yaml
 - bash: |
     sudo /opt/tools/darkhunt-inspect -out "$(Agent.TempDirectory)/inventory" || code=$?
     if [ "$code" = 3 ]; then exit 0; fi  # the report is written, some parts could not be read
-    exit ${code:-0}
+    exit "${code:-0}"
   displayName: Inventory of the server
 - publish: $(Agent.TempDirectory)/inventory
   artifact: inventory
 ```
 
-In other systems it is the same: run the program, accept the [exit codes](#exit-codes) 0 and 3, and
-keep the folder. For a complete report the agent needs administrator rights, on Linux
+**GitHub Actions**, with a runner on the server:
+
+```yaml
+jobs:
+  inventory:
+    runs-on: self-hosted
+    steps:
+      - name: Inventory of the server
+        shell: bash
+        run: |
+          sudo /opt/tools/darkhunt-inspect -out "$RUNNER_TEMP/inventory" || code=$?
+          if [ "$code" = 3 ]; then exit 0; fi  # the report is written, some parts could not be read
+          exit "${code:-0}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: inventory
+          path: ${{ runner.temp }}/inventory
+```
+
+On Windows, use `shell: powershell` and the lines from the Windows step above, with
+`"$env:RUNNER_TEMP\inventory"` as the folder.
+
+In other systems it is the same: run the program, accept the [exit codes](docs/reference.md#exit-codes) 0 and 3, and
+keep the folder. For a complete report the agent or runner needs administrator rights, on Linux
 `sudo` without a password. The report then leaves the
 server and lies in your pipeline, so ask first if the server belongs to a customer. The tool makes the
 reports; it doesn't compare two of them.
@@ -320,7 +370,8 @@ Is something wrong or out of date? Open an issue.
 
 ## Help
 
-`darkhunt-inspect help` shows all commands and options.
+`darkhunt-inspect help` shows all commands and options. The [reference](docs/reference.md) explains them, and also
+how to [update](docs/reference.md#update), [uninstall](docs/reference.md#uninstall) and get [a shorter command](docs/reference.md#a-shorter-command).
 
 Something doesn't work? [Open an issue](https://github.com/darkhunt-security/darkhunt-inspect-installer/issues)
 with the output of `darkhunt-inspect version` and the message on the screen. Issues are public,
@@ -331,284 +382,3 @@ Found a security problem? Please [report it by email](SECURITY.md) and not in an
 Darkhunt Inspect is free to use, but it is not open source: see the [licence](LICENSE).
 The licences of the libraries inside the program are in `THIRD-PARTY-LICENSES.txt` of each
 [release](https://github.com/darkhunt-security/darkhunt-inspect-installer/releases/latest).
-
----
-
-# Reference
-
-## Options for a server
-
-| Option | What it does |
-|---|---|
-| none | Shows which application folders it finds. Writes nothing. |
-| `-out <folder>` | Writes the report there, outside the application folders. The tool creates the folder. If it already has a report, the new one goes into a folder beside it, with the time in its name. |
-| `-root cms=<folder>` | Adds an application folder it missed, under the name `cms`. |
-| `-only` | Inspects just the folders you name with `-root`. |
-| `-spdx` | Also writes `inventory.spdx.json`: the software in the format SPDX 2.3. |
-| `-no-containers` | Leaves out what is in the containers on a Linux server. |
-| `-no-port-check` | Does not connect to the ports of this server. Without this option it starts TLS with them, as a browser does, to see the certificate and the encryption. It asks for no page and signs in nowhere. |
-| `-firewall-addresses` | Puts the addresses in the rules of the firewall into the report. Without it the report only says “certain addresses”. Think of it before you send the report to somebody. |
-| `-connections` | Puts the name and addresses of this server into the report, and the other servers that its applications use. With it you can see [which servers belong together](#which-servers-belong-together). It takes no value. Think of it before you send the report to somebody. |
-| `-node <name>` | Your own name for this server, shown at the top of the page. The tool refuses the real name of the computer. |
-| `-deployment <name>` | Your own name for the installation it belongs to, shown under the name of the server. |
-| `-redact <word>` | Removes this word from the report. |
-
-## Which servers belong together
-
-A report is about one server. If an application is spread over several, make a report on each of them with `-connections`:
-
-```powershell
-& "$env:LOCALAPPDATA\Programs\darkhunt-inspect\darkhunt-inspect.exe" -out C:\Reports\app-1 -connections
-```
-
-It takes no value, because the tool finds the names and addresses itself. This is new in the report of `app-1`, with made-up names:
-
-| In the report | Example |
-|---|---|
-| the name of the server and the addresses of its network cards | `app-1.madeup.example`, `10.77.1.4` |
-| what its programs are connected to at that moment | application `claims` to `10.77.1.5:1433` |
-| the names of its databases and message brokers, from the settings of .NET applications | `db-1` for SQL Server |
-
-If the report of another server says that it is `db-1` or `10.77.1.5`, the two belong together. The tool makes
-the reports; it doesn't compare them, and it asks no other computer.
-
-| What is in between | How you find the other server |
-|---|---|
-| nothing, or another network card of it | by its address |
-| a router, or a public address of Azure or AWS | by its name in the settings. The server itself doesn't know that address |
-| a load balancer on a server | in two steps: the report of that server says where it leads |
-| a router or a load balancer of a cloud, and the settings have another name for the server | not at all: somebody who knows it must tell you |
-
-- What a person does on the server is left out. Of a browser or a remote shell the report has only the name of the program.
-- Who uses the server is left out too. Only connections that its own programs opened are listed.
-- A connection that is open only for a moment can be missing: the tool looks at the start and at the end.
-- Without administrator rights or `sudo` a part is missing, and the report says how much.
-
-## Options for a cluster
-
-Used after the word `cluster`. On Windows the command is the same, with the path of the
-`.exe` from above.
-
-| Option | What it does |
-|---|---|
-| `-out <folder>` | Writes the report there. Without it you see only a summary. |
-| `-kubeconfig <file>` | The access file. Without it the tool uses the same one as `kubectl`. |
-| `-trust-access-file` | Lets the access file start a program on your computer to sign in, or send another file, such as a client certificate. Amazon and Google clusters often need that. Without it the tool stops and shows what the file would start. Use it only if you know who made the file. |
-| `-context <name>` | Which cluster, if the access file has more than one. |
-| `-name <name>` | Your own name for the cluster, shown at the top of the page. |
-| `-redact <word>` | Removes this word from the report. |
-| `-anonymous` | Replaces the names in the report with aliases such as `workload-…`. The screen shows which alias is which application; keep that list. Names of official Docker images and of Kubernetes itself stay. |
-| `-packages` | Also lists the packages inside the images. It downloads the images for that, so it takes minutes. Not together with `-anonymous`. |
-| `-spdx` | Also writes `inventory.spdx.json`: the software in the format SPDX 2.3. |
-| `-no-port-check` | Does not connect to the addresses of the applications to see their certificates. |
-| `-host-names` | Puts the host names of the routes into the report, for example to match them with your DNS records. Without it the report only says how many there are. Think of it before you send the report to somebody. Not together with `-anonymous`. |
-| `-config-codes` | Reads the config maps and gives each one a code, its version and the time of its last change. The same content has the same code, so you can compare two clusters. |
-| `-no-update-check` | Does not ask github.com for a newer version of the tool. |
-
-## Rights in a cluster
-
-The access file of an administrator works. For an account of its own, this role is enough. The
-tool only sends list requests. A part that the account may not read is named in the report. For
-`-config-codes`, add `configmaps` to the first rule.
-
-```yaml
-apiVersion: rbac.authorization.k8s.io/v1
-kind: ClusterRole
-metadata:
-  name: darkhunt-inspect
-rules:
-  - {apiGroups: [""], resources: [nodes, namespaces, pods, services, persistentvolumeclaims, events], verbs: [list]}
-  - {apiGroups: [apps], resources: [deployments, statefulsets, daemonsets, replicasets, controllerrevisions], verbs: [list]}
-  - {apiGroups: [batch], resources: [jobs, cronjobs], verbs: [list]}
-  - {apiGroups: [discovery.k8s.io], resources: [endpointslices], verbs: [list]}
-  - {apiGroups: [networking.k8s.io], resources: [ingresses, networkpolicies], verbs: [list]}
-  - {apiGroups: [storage.k8s.io], resources: [storageclasses], verbs: [list]}
-  - {apiGroups: [autoscaling], resources: [horizontalpodautoscalers], verbs: [list]}
-  - {apiGroups: [policy], resources: [poddisruptionbudgets], verbs: [list]}
-  - {apiGroups: [rbac.authorization.k8s.io], resources: [rolebindings, clusterrolebindings], verbs: [list]}
-  - {apiGroups: [apiextensions.k8s.io], resources: [customresourcedefinitions], verbs: [list]}
-  - {apiGroups: [gateway.networking.k8s.io], resources: [httproutes], verbs: [list]}
-  - {apiGroups: [traefik.io], resources: [ingressroutes, ingressroutetcps, ingressrouteudps], verbs: [list]}
-  - {apiGroups: [catalog.cattle.io], resources: [apps], verbs: [list]}
-  - {apiGroups: [cert-manager.io], resources: [certificates], verbs: [list]}
-```
-
-## Options for a container image
-
-Used after the word `image` and the name of the image. The tool downloads the image, reads it
-and deletes it. It does not start it. For a private image sign in first, with `docker login`.
-
-| Option | What it does |
-|---|---|
-| `-out <folder>` | Writes the report there. Without it you see only a summary. |
-| `-platform <system>` | Which one, if the image exists for several: `linux/arm64`. |
-| `-redact <word>` | Removes this word from the report. |
-| `-spdx` | Also writes `inventory.spdx.json`: the software in the format SPDX 2.3. |
-
-An image that is only on your computer must be saved to a file first. Then no connection is made:
-
-```bash
-docker save -o api.tar api:2.1
-~/.local/bin/darkhunt-inspect image api.tar -out ~/reports/api
-```
-
-## Exit codes
-
-For scripts that start the tool.
-
-| Code | Means |
-|---|---|
-| 0 | the report is complete |
-| 1 | it failed, there is no report |
-| 2 | the command is wrong |
-| 3 | the report is written, but something could not be read |
-
-## The JSON file
-
-`inventory.cdx.json` is in CycloneDX 1.7 format. The software, what runs and the certificates
-are all in this one file. The replaced file from the example above, shortened:
-
-```json
-{
-  "type": "file",
-  "name": "gateway/MadeUp.Shared.dll",
-  "version": "9.5.3.0",
-  "hashes": [
-    { "alg": "SHA-256", "content": "f25f8825b30f1ffe3702a8fe46d6215e3f2141d81427e2b41e462c6efe457994" }
-  ],
-  "properties": [
-    { "name": "darkhunt:inspect:assembly:version", "value": "9.5.0.0" },
-    { "name": "darkhunt:inspect:signature:state", "value": "not-signed" }
-  ]
-}
-```
-
-## A server without internet
-
-On another computer, download two files from
-[Releases](https://github.com/darkhunt-security/darkhunt-inspect-installer/releases) and
-copy them to the server: `SHA256SUMS`, and the program.
-
-| Server | Program |
-|---|---|
-| Windows | `darkhunt-inspect-windows-amd64.exe` |
-| Linux, Intel or AMD | `darkhunt-inspect-linux-amd64` |
-| Linux, ARM | `darkhunt-inspect-linux-arm64` |
-
-Then open the folder with both files, check the download and run it.
-
-**Windows**
-
-```powershell
-(Get-FileHash .\darkhunt-inspect-windows-amd64.exe).Hash
-Select-String windows-amd64 .\SHA256SUMS
-```
-
-Both lines must show the same code. Capital letters make no difference.
-
-```powershell
-.\darkhunt-inspect-windows-amd64.exe -out C:\Reports\app-1
-```
-
-**Linux**
-
-```bash
-sha256sum --check --ignore-missing SHA256SUMS
-```
-
-It must say `OK`. On ARM, use the name ending in `arm64` below.
-
-```bash
-chmod +x darkhunt-inspect-linux-amd64
-sudo ./darkhunt-inspect-linux-amd64 -out ~/reports/app-1
-```
-
-## A shorter command
-
-To type `darkhunt-inspect` instead of the whole path, enter the line for your shell once.
-Then open a new terminal.
-
-| Shell | Line |
-|---|---|
-| zsh, the usual one on a Mac | `echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc` |
-| bash on Linux | `echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc` |
-| bash on a Mac | `echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bash_profile` |
-| sh | `echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.profile` |
-| fish | `fish_add_path ~/.local/bin` |
-
-To see which shell you have: `echo $SHELL`
-
-**Windows** (PowerShell)
-
-```powershell
-[Environment]::SetEnvironmentVariable('Path', [Environment]::GetEnvironmentVariable('Path', 'User') + ";$env:LOCALAPPDATA\Programs\darkhunt-inspect", 'User')
-```
-
-Now this is enough:
-
-```bash
-darkhunt-inspect version
-```
-
-`sudo` often doesn't know the short command. On Linux, use this for a whole server:
-
-```bash
-sudo "$(command -v darkhunt-inspect)" -out ~/reports/app-1
-```
-
-## Update
-
-Gets the newest release from GitHub and replaces the program. If something goes wrong,
-the old version stays. A report on a server connects only to the ports of the server itself, and
-with `-no-port-check` to nothing, so it can't tell you about a newer release. `update -check` only looks for one. `cluster` connects to your cluster, to the addresses of its applications (not with `-no-port-check`), and with `-packages` also to the
-registries of its images. It also asks github.com for the newest release and tells you if
-there is one. Nothing about you or the cluster is sent there. `image` connects only to the
-registry of the image.
-
-**Windows**
-
-```powershell
-& "$env:LOCALAPPDATA\Programs\darkhunt-inspect\darkhunt-inspect.exe" update
-```
-
-**Linux and Mac**
-
-```bash
-~/.local/bin/darkhunt-inspect update
-```
-
-## Uninstall
-
-This deletes the program. Your reports stay.
-
-**Windows**
-
-```powershell
-Remove-Item "$env:LOCALAPPDATA\Programs\darkhunt-inspect\darkhunt-inspect.exe*"
-```
-
-**Linux and Mac**
-
-```bash
-rm ~/.local/bin/darkhunt-inspect*
-```
-
-## Install a certain release, or into another folder
-
-**Windows**
-
-```powershell
-$env:DARKHUNT_INSPECT_VERSION = "<release>"
-$env:INSTALL_DIR = "D:\Tools"
-irm https://raw.githubusercontent.com/darkhunt-security/darkhunt-inspect-installer/main/install.ps1 | iex
-```
-
-**Linux and Mac**
-
-```bash
-export DARKHUNT_INSPECT_VERSION="<release>"
-export INSTALL_DIR="$HOME/tools"
-curl -fsSL https://raw.githubusercontent.com/darkhunt-security/darkhunt-inspect-installer/main/install.sh | bash
-```
-
-You need only the line for what you want to change.
