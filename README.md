@@ -60,8 +60,8 @@ Use it before an upgrade, when support asks for versions, or to keep a record of
 | `inventory.cdx.json` | other tools, such as Dependency-Track. The same data in the open format [CycloneDX](https://cyclonedx.org) 1.7 |
 | `inventory.spdx.json`, only with `-spdx` | tools that ask for SPDX 2.3. It has the software only |
 
-Look at a sample first, with made-up names: [a Windows server](https://darkhunt-security.github.io/darkhunt-inspect-installer/examples/server.html) (also as
-[JSON](examples/server.cdx.json)), [a Linux server](https://darkhunt-security.github.io/darkhunt-inspect-installer/examples/linux.html) or
+Look at a sample from one of our test servers first, with made-up applications: [a Linux server](https://darkhunt-security.github.io/darkhunt-inspect-installer/examples/linux.html)
+(also as [JSON](examples/linux.cdx.json)), [a Windows server](https://darkhunt-security.github.io/darkhunt-inspect-installer/examples/server.html) or
 [a cluster](https://darkhunt-security.github.io/darkhunt-inspect-installer/examples/cluster.html). They open in the browser.
 
 ## Quick start
