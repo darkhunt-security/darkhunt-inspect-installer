@@ -2,7 +2,13 @@
 
 [![Latest release](https://img.shields.io/github/v/release/darkhunt-security/darkhunt-inspect-installer?label=latest%20release)](https://github.com/darkhunt-security/darkhunt-inspect-installer/releases/latest)
 
-**SBOM, OBOM and CBOM of what is really installed and running** on your servers and clusters.
+**See what is really installed and running on your servers and clusters:** programs, libraries,
+services, certificates and open ports, each with its exact version or date.
+
+It is one program file. It only reads: nothing is changed, and nothing is uploaded. You get a
+page to read and a file for other tools.
+
+**[Quick start](#quick-start)** · [What it does on your server](#what-it-does-on-your-server) · [What is in a report](#what-is-in-a-report) · [All options](#reference)
 
 | Works with | |
 |---|---|
@@ -63,9 +69,6 @@ Look at a sample first, with made-up names: [a Windows server](examples/server.h
 [JSON](examples/server.cdx.json)), [a Linux server](examples/linux.html) and
 [a cluster](examples/cluster.html). GitHub shows a page as code, so download it with the button at
 the top right and open it in a browser.
-
-The tool is one program file, with nothing to set up. It only reads: nothing on the server or
-in the cluster is changed, and nothing is uploaded.
 
 ## Supported systems
 
