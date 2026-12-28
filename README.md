@@ -22,7 +22,7 @@ page to read and a file for other tools.
 | **CBOM** | the certificates that servers and programs use, and their TLS settings |
 | **KBOM**, for a cluster | nodes, applications, pods and images |
 
-> **About this repository:** it holds the ready program for Windows, Linux and Mac, and the
+> **About this repository:** Darkhunt Inspect is made by [Darkhunt](https://darkhunt.ai). This repository holds the ready program for Windows, Linux and Mac, and the
 > scripts that install it. The source code is in a separate, private repository. Every
 > [release](https://github.com/darkhunt-security/darkhunt-inspect-installer/releases) here is
 > built from it automatically.
