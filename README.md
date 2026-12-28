@@ -5,32 +5,26 @@
 **See what is really installed and running on your servers and clusters:** programs and libraries
 with their exact versions, services, certificates and open ports.
 
-It is one program file. It only reads: nothing is changed, and nothing is uploaded. You get a
-page to read and a file for other tools.
+**Systems:** Windows Server, Linux, Kubernetes and container images<br>
+**Languages:** .NET, Java, Node.js, Python, Go, PHP, Ruby and Rust
 
-**[Quick start](#quick-start)** · [Sample report](https://darkhunt-security.github.io/darkhunt-inspect-installer/examples/linux.html) · [What it does on your server](#what-it-does-on-your-server) · [What is in a report](#what-is-in-a-report) · [All options](docs/reference.md)
+It is one program file, free to use. It only reads: nothing is changed, and nothing is uploaded.
 
-| Works with | |
-|---|---|
-| **Systems** | [Windows Server, Linux, Kubernetes and container images](#supported-systems) |
-| **Languages** | [.NET, Java, Node.js, Python, Go, PHP, Ruby and Rust](#supported-languages) |
+[Quick start](#quick-start) · [Sample report](https://darkhunt-security.github.io/darkhunt-inspect-installer/examples/linux.html) · [What it does on your server](#what-it-does-on-your-server) · [What is in a report](#what-is-in-a-report) · [All options](docs/reference.md)
 
-| One report lists | |
-|---|---|
-| **SBOM** | the software: programs, packages and libraries with their versions |
-| **OBOM** | what is set up and running: services, scheduled tasks, IIS sites, programs, open ports and the firewall |
-| **CBOM** | the certificates that servers and programs use, and their TLS settings |
-| **KBOM**, for a cluster | nodes, applications, pods and images |
-
-> **About this repository:** Darkhunt Inspect is made by [Darkhunt](https://darkhunt.ai). Here you find
-> the ready program for Windows, Linux and Mac, and the scripts that install it. The source code is in a
-> separate, private repository. Every [release](https://github.com/darkhunt-security/darkhunt-inspect-installer/releases)
-> here is built from it automatically.
+## Why
 
 An SBOM (software bill of materials) usually lists what an application was built from. On
 the server it often looks different: somebody replaced a file, an old version is still
 running, two applications use different versions of the same library. Darkhunt Inspect
-looks at the server itself and writes down what is there.
+looks at the server itself and writes down what is there:
+
+| Part | What it lists |
+|---|---|
+| **SBOM** | software: programs, packages and libraries with their versions |
+| **OBOM** | operations: services, scheduled tasks, IIS sites, open ports and the firewall |
+| **CBOM** | cryptography: certificates and TLS settings |
+| **KBOM** | Kubernetes, in a report on a cluster: nodes, applications, pods and images |
 
 **A Windows server**
 
@@ -367,6 +361,13 @@ for vulnerabilities in its JSON file.
 Compared on 23 December 2026 with Syft 1.58.0 and Trivy 0.77.0. We ran both on an application
 with a replaced DLL, and on a folder with a certificate; the other rows come from the documentation and the source code.
 Is something wrong or out of date? Open an issue.
+
+## About this repository
+
+Darkhunt Inspect is made by [Darkhunt](https://darkhunt.ai). Here you find the ready program for Windows,
+Linux and Mac, and the scripts that install it. The source code is in a separate, private repository.
+Every [release](https://github.com/darkhunt-security/darkhunt-inspect-installer/releases) here is built
+from it automatically.
 
 ## Help
 
