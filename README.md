@@ -8,7 +8,7 @@ with their exact versions, services, certificates and open ports.
 It is one program file. It only reads: nothing is changed, and nothing is uploaded. You get a
 page to read and a file for other tools.
 
-**[Quick start](#quick-start)** · [What it does on your server](#what-it-does-on-your-server) · [What is in a report](#what-is-in-a-report) · [All options](docs/reference.md)
+**[Quick start](#quick-start)** · [Sample report](https://darkhunt-security.github.io/darkhunt-inspect-installer/examples/linux.html) · [What it does on your server](#what-it-does-on-your-server) · [What is in a report](#what-is-in-a-report) · [All options](docs/reference.md)
 
 | Works with | |
 |---|---|
@@ -65,10 +65,9 @@ Use it before an upgrade, when support asks for versions, or to keep a record of
 | `inventory.cdx.json` | other tools, such as Dependency-Track. The same data in the open format [CycloneDX](https://cyclonedx.org) 1.7 |
 | `inventory.spdx.json`, only with `-spdx` | tools that ask for SPDX 2.3. It has the software only |
 
-Look at a sample first, with made-up names: [a Windows server](examples/server.html) (also as
-[JSON](examples/server.cdx.json)), [a Linux server](examples/linux.html) and
-[a cluster](examples/cluster.html). GitHub shows a page as code, so download it with the button at
-the top right and open it in a browser.
+Look at a sample first, with made-up names: [a Windows server](https://darkhunt-security.github.io/darkhunt-inspect-installer/examples/server.html) (also as
+[JSON](examples/server.cdx.json)), [a Linux server](https://darkhunt-security.github.io/darkhunt-inspect-installer/examples/linux.html) or
+[a cluster](https://darkhunt-security.github.io/darkhunt-inspect-installer/examples/cluster.html). They open in the browser.
 
 ## Supported systems
 
