@@ -167,9 +167,6 @@ No internet on the server? See [A server without internet](#a-server-without-int
 It starts only programs of the system that show something: `appcmd list` on Windows with IIS, and on
 Linux `systemctl`, `rpm`, `nft` and `iptables-save`.
 
-> **Please [update](#update) if your version is older than 0.19.** Those versions could also start `go`,
-> if it was on the server, in a folder with a `go.mod`, and `go` could download packages.
-
 **Don't take our word for it.** You can check this yourself:
 
 1. Try it on a test server first.
@@ -182,8 +179,17 @@ Linux `systemctl`, `rpm`, `nft` and `iptables-save`.
 We check the same for every change of the tool, on Windows Server 2022 and 2025 and on Ubuntu: the
 application folders stay as they are, and a record of its connections shows none to another computer.
 
-All this is about a report on a server. `cluster`, `image` and `update` do use the network, as described
-under [Update](#update).
+### What it connects to
+
+| Command | Connects to |
+|---|---|
+| a report on a server | the open ports of the server itself. With `-no-port-check` to nothing |
+| `snapshot`, one application folder | nothing |
+| `cluster` | your cluster, and the host names of its routes to see their certificates (not with `-no-port-check`). With `-packages` also the registries of the images. It asks github.com for a newer version of the tool (not with `-no-update-check`) |
+| `image` | the registry of the image. With a saved file to nothing |
+| `update` | github.com |
+
+Nothing about you, the server or the cluster is sent to github.com.
 
 ## Example: a replaced file
 
@@ -575,12 +581,12 @@ sudo "$(command -v darkhunt-inspect)" -out ~/reports/app-1
 
 ## Update
 
-Gets the newest release from GitHub and replaces the program. If something goes wrong,
-the old version stays. A report on a server connects only to the ports of the server itself, and
-with `-no-port-check` to nothing, so it can't tell you about a newer release. `update -check` only looks for one. `cluster` connects to your cluster, to the addresses of its applications (not with `-no-port-check`), and with `-packages` also to the
-registries of its images. It also asks github.com for the newest release and tells you if
-there is one. Nothing about you or the cluster is sent there. `image` connects only to the
-registry of the image.
+Gets the newest release from GitHub and replaces the program. If something goes wrong, the old
+version stays. `update -check` only looks for one. A report on a server doesn't tell you about a
+newer release, because it doesn't use the internet.
+
+Please update if your version is older than 0.19. Those versions could also start `go`, if it was on
+the server, in a folder with a `go.mod`, and `go` could download packages.
 
 **Windows**
 
