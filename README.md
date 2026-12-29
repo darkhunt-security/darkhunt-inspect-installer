@@ -25,7 +25,7 @@ looks at the server itself and writes down what is there:
 |---|---|
 | **SBOM** | software: programs, packages and libraries with their versions |
 | **OBOM** | operations: services, scheduled tasks, IIS sites, open ports and the firewall |
-| **CBOM** | cryptography: certificates and TLS settings |
+| **CBOM** | cryptography: certificates, algorithms, and the TLS versions and ciphers that ports accept |
 | **KBOM** | Kubernetes, in a report on a cluster: nodes, applications, pods and images |
 
 **A Windows server**. The first line of a report says how much could be read. Some files are closed even
@@ -46,9 +46,11 @@ to an administrator, and the report names every gap.
 | Is an old version still running after an update? | The programs that still use a file that was replaced or deleted since they started, with its old version where that can be told |
 | Did somebody replace a file by hand? | The version that is really there next to the one in the package list of the application |
 | When do our certificates end? | The certificates of IIS, nginx, Apache and other programs that answer with TLS, also inside containers, and those of a cluster. [Certificates and TLS](https://github.com/darkhunt-security/darkhunt-inspect-installer/wiki/Certificates-and-TLS) |
+| Does anything still accept old TLS or weak ciphers? | For every port that speaks TLS: whether it accepts SSL 3.0, TLS 1.0 or 1.1, and ciphers such as RC4 or 3DES. Whether the server runs in FIPS mode |
 | Which ports can other computers reach? | Every open port with its program, and what the firewall of the server does with it. The rules that somebody added to the firewall |
 | Which servers belong together? | With the option `-connections`: the name and addresses of the server, and [which other servers](https://github.com/darkhunt-security/darkhunt-inspect-installer/wiki/Which-servers-belong-together) its applications use |
 | What runs in our Kubernetes cluster? | The image of every pod, and what changed from one revision to the next |
+| Which applications in the cluster have wide access? | Those that reach beyond their own pods: privileged containers, folders or the network of a node, and the role `cluster-admin` |
 | What is inside a container image? | Its system and all its packages, before it runs anywhere |
 | What is inside the containers on this server? | On Linux: the system and the packages of the containers that run, without starting anything in them. On a Kubernetes node also the pod and the image of each |
 
@@ -61,6 +63,10 @@ Use it before an upgrade, when support asks for versions, or to keep a record of
 | `inventory.html` | reading. It works without internet and has a search |
 | `inventory.cdx.json` | other tools, such as Dependency-Track. The same data in the open format [CycloneDX](https://cyclonedx.org) 1.7 |
 | `inventory.spdx.json`, only with `-spdx` | tools that ask for SPDX 2.3. It has the software only |
+
+**Only one part.** `-cbom` writes only the certificates, algorithms and TLS, of a server or a cluster. `-kbom` writes only what runs in a
+cluster. Before you share a report, `-anonymous` puts other names in place of yours: in a report on a cluster, and on a server together
+with `-cbom`.
 
 Look at a sample from one of our test servers first, with made-up applications: [a Linux server](https://darkhunt-security.github.io/darkhunt-inspect-installer/examples/linux.html)
 (also as [JSON](examples/linux.cdx.json)), [a Windows server](https://darkhunt-security.github.io/darkhunt-inspect-installer/examples/server.html) or
@@ -158,7 +164,7 @@ Debian, Alpine and Rocky Linux.
 | Read the files in the application folders, for versions and checksums | Put what is written in them into the report |
 | On Linux, read the files of the containers that run on the server, and a folder mounted into one if a program in it runs from there | Read secrets that are mounted into a container |
 | Look into the settings files of .NET applications for one question: is the database on this server or on another one | Keep anything else from them, such as passwords. Only with `-connections` it also keeps the name of the other server |
-| Connect to the open ports of the server itself and of the containers on it, to see their certificates | Connect to any other computer |
+| Connect to the open ports of the server itself and of the containers on it, to see their certificates and which TLS they accept: about six short connections to each port that speaks TLS | Connect to any other computer |
 | Write the report into the folder that you name | Send it anywhere |
 
 It starts only programs of the system that show something: `appcmd list` on Windows with IIS, and on
