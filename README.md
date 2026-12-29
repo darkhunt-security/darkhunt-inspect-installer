@@ -95,6 +95,16 @@ sudo ~/.local/bin/darkhunt-inspect -out ~/reports/app-1
 
 The script checks the signature of the release with `openssl`. Without `openssl` it installs nothing.
 
+**Mac** with Apple silicon, with [Homebrew](https://brew.sh). A Mac reports on a cluster, a container image or an application
+folder, not on itself.
+
+```bash
+brew install darkhunt-security/tap/darkhunt-inspect
+darkhunt-inspect image nginx:1.27 -out ~/reports/nginx
+```
+
+Homebrew checks the checksum of the program. In the examples below, leave out `~/.local/bin/`.
+
 **Kubernetes**, from your own computer with the access file of the cluster (kubeconfig).
 This is for a Mac or Linux; on Windows, use the path of the `.exe` from above.
 
@@ -126,7 +136,7 @@ still get a report on a server, but the system hides some of the details.
 No internet on the server, or you don't want to run a script from the web? You can
 [download and check the program by hand](https://github.com/darkhunt-security/darkhunt-inspect-installer/wiki/Install-and-update#install-by-hand).
 
-Already installed? `darkhunt-inspect update` gets the newest version. [More about updating](https://github.com/darkhunt-security/darkhunt-inspect-installer/wiki/Install-and-update#update).
+Already installed? `darkhunt-inspect update` gets the newest version. With Homebrew: `brew upgrade darkhunt-inspect`. [More about updating](https://github.com/darkhunt-security/darkhunt-inspect-installer/wiki/Install-and-update#update).
 
 **A Kubernetes node.** Some certificates of a cluster are only on its nodes. [Run it on a node](https://github.com/darkhunt-security/darkhunt-inspect-installer/wiki/Report-on-a-cluster#run-it-on-a-node) to see them.
 
