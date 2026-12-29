@@ -46,7 +46,9 @@ to an administrator, and the report names every gap.
 | Is an old version still running after an update? | The programs that still use a file that was replaced or deleted since they started, with its old version where that can be told |
 | Did somebody replace a file by hand? | The version that is really there next to the one in the package list of the application |
 | When do our certificates end? | The certificates of IIS, nginx, Apache and other programs that answer with TLS, also inside containers, and those of a cluster. [Certificates and TLS](https://github.com/darkhunt-security/darkhunt-inspect-installer/wiki/Certificates-and-TLS) |
-| Does anything still accept old TLS or weak ciphers? | For every port that speaks TLS: whether it accepts SSL 3.0, TLS 1.0 or 1.1, and ciphers such as RC4 or 3DES. Whether the server runs in FIPS mode |
+| Which encryption does each port accept? | Every TLS version, cipher suite and key exchange, also of SSH, databases, mail servers and message brokers such as RabbitMQ and Kafka. [What a port accepts](https://github.com/darkhunt-security/darkhunt-inspect-installer/wiki/What-a-port-accepts) |
+| Does anything still accept old TLS or weak ciphers? | The ports that accept SSL 3.0, TLS 1.0 or 1.1, or ciphers such as RC4 or 3DES. Whether the server runs in FIPS mode |
+| Are we ready for post-quantum encryption? | For every port with TLS 1.3 and for SSH: whether it accepts a post-quantum key exchange |
 | Which ports can other computers reach? | Every open port with its program, and what the firewall of the server does with it. The rules that somebody added to the firewall |
 | Which servers belong together? | With the option `-connections`: the name and addresses of the server, and [which other servers](https://github.com/darkhunt-security/darkhunt-inspect-installer/wiki/Which-servers-belong-together) its applications use |
 | What runs in our Kubernetes cluster? | The image of every pod, and what changed from one revision to the next |
@@ -139,6 +141,7 @@ It is in the [wiki](https://github.com/darkhunt-security/darkhunt-inspect-instal
 | [Report on a cluster](https://github.com/darkhunt-security/darkhunt-inspect-installer/wiki/Report-on-a-cluster) | with the access file and on a node, and the rights it needs |
 | [Images and application folders](https://github.com/darkhunt-security/darkhunt-inspect-installer/wiki/Images-and-application-folders) | before anything runs |
 | [Certificates and TLS](https://github.com/darkhunt-security/darkhunt-inspect-installer/wiki/Certificates-and-TLS) | where it looks, and why one can be missing |
+| [What a port accepts](https://github.com/darkhunt-security/darkhunt-inspect-installer/wiki/What-a-port-accepts) | every cipher, SSH, databases and mail, and what your server notices |
 | [Ports and firewall](https://github.com/darkhunt-security/darkhunt-inspect-installer/wiki/Ports-and-firewall) | with an example: open although the firewall is on |
 | [In a pipeline](https://github.com/darkhunt-security/darkhunt-inspect-installer/wiki/In-a-pipeline) | ready steps for Azure DevOps and GitHub Actions |
 | [What is in a report](https://github.com/darkhunt-security/darkhunt-inspect-installer/wiki/What-is-in-a-report) | and what is not, before you share one |
@@ -164,7 +167,7 @@ Debian, Alpine and Rocky Linux.
 | Read the files in the application folders, for versions and checksums | Put what is written in them into the report |
 | On Linux, read the files of the containers that run on the server, and a folder mounted into one if a program in it runs from there | Read secrets that are mounted into a container |
 | Look into the settings files of .NET applications for one question: is the database on this server or on another one | Keep anything else from them, such as passwords. Only with `-connections` it also keeps the name of the other server |
-| Connect to the open ports of the server itself and of the containers on it, to see their certificates and which TLS they accept: about six short connections to each port that speaks TLS | Connect to any other computer |
+| Connect to the open ports of the server itself and of the containers on it, to see their certificates and which encryption they accept: usually 10 to 50 short connections to each port that speaks TLS, and more if it accepts very much. Their logs may show them. `-no-all-ciphers` asks less | Sign in anywhere, or connect to any other computer |
 | Write the report into the folder that you name | Send it anywhere |
 
 It starts only programs of the system that show something: `appcmd list` on Windows with IIS, and on
