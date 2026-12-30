@@ -86,39 +86,15 @@ irm https://raw.githubusercontent.com/darkhunt-security/darkhunt-inspect-install
 The `.exe` is not signed yet, so Windows may warn about an unknown publisher. The script checks the
 signature of the release instead, and installs nothing if it is wrong.
 
-**Ubuntu and Debian**
+**Linux** (Ubuntu, Debian, SUSE, Red Hat and similar systems)
 
 ```bash
-sudo mkdir -p /etc/apt/keyrings
-curl -fsSL https://packages.darkhunt.ai/key.asc | sudo tee /etc/apt/keyrings/darkhunt.asc > /dev/null
-echo "deb [signed-by=/etc/apt/keyrings/darkhunt.asc] https://packages.darkhunt.ai/apt stable main" | sudo tee /etc/apt/sources.list.d/darkhunt.list
-sudo apt-get update
-sudo apt-get install darkhunt-inspect
-```
-
-**SUSE and openSUSE**
-
-```bash
-sudo rpm --import https://packages.darkhunt.ai/key.asc
-sudo zypper addrepo https://packages.darkhunt.ai/rpm/darkhunt.repo
-sudo zypper install darkhunt-inspect
-```
-
-**Red Hat, Rocky Linux, AlmaLinux and Fedora**
-
-```bash
-sudo curl -fsSL -o /etc/yum.repos.d/darkhunt.repo https://packages.darkhunt.ai/rpm/darkhunt.repo
-sudo dnf install darkhunt-inspect
-```
-
-Then, on any Linux server:
-
-```bash
+curl -fsSL https://packages.darkhunt.ai/install.sh | sudo sh
 sudo darkhunt-inspect -out ~/reports/app-1
 ```
 
-The packages are signed, and new versions come with the updates of your system. `dnf` asks once whether it may trust our key. Its
-fingerprint is `2F8C 8D3A 239F C0CC AEDA 1F5A 4AF8 43ED 37B3 BC2D`.
+It adds our signed packages to `apt-get`, `zypper` or `dnf`, so new versions come with the updates of your system.
+Rather step by step? The commands are on [packages.darkhunt.ai](https://packages.darkhunt.ai).
 
 **Mac** with Apple silicon, with [Homebrew](https://brew.sh). A Mac reports on a cluster, a container image or an application
 folder, not on itself.
