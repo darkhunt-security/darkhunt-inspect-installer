@@ -86,43 +86,74 @@ irm https://raw.githubusercontent.com/darkhunt-security/darkhunt-inspect-install
 The `.exe` is not signed yet, so Windows may warn about an unknown publisher. The script checks the
 signature of the release instead, and installs nothing if it is wrong.
 
-**Linux**
+**Ubuntu and Debian**
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/darkhunt-security/darkhunt-inspect-installer/main/install.sh | bash
-sudo ~/.local/bin/darkhunt-inspect -out ~/reports/app-1
+sudo mkdir -p /etc/apt/keyrings
+curl -fsSL https://packages.darkhunt.ai/key.asc | sudo tee /etc/apt/keyrings/darkhunt.asc > /dev/null
+echo "deb [signed-by=/etc/apt/keyrings/darkhunt.asc] https://packages.darkhunt.ai/apt stable main" | sudo tee /etc/apt/sources.list.d/darkhunt.list
+sudo apt-get update
+sudo apt-get install darkhunt-inspect
 ```
 
-The script checks the signature of the release with `openssl`. Without `openssl` it installs nothing.
+**SUSE and openSUSE**
+
+```bash
+sudo rpm --import https://packages.darkhunt.ai/key.asc
+sudo zypper addrepo https://packages.darkhunt.ai/rpm/darkhunt.repo
+sudo zypper install darkhunt-inspect
+```
+
+**Red Hat, Rocky Linux, AlmaLinux and Fedora**
+
+```bash
+sudo curl -fsSL -o /etc/yum.repos.d/darkhunt.repo https://packages.darkhunt.ai/rpm/darkhunt.repo
+sudo dnf install darkhunt-inspect
+```
+
+Then, on any Linux server:
+
+```bash
+sudo darkhunt-inspect -out ~/reports/app-1
+```
+
+The packages are signed, and new versions come with the updates of your system. `dnf` asks once whether it may trust our key. Its
+fingerprint is `2F8C 8D3A 239F C0CC AEDA 1F5A 4AF8 43ED 37B3 BC2D`.
 
 **Mac** with Apple silicon, with [Homebrew](https://brew.sh). A Mac reports on a cluster, a container image or an application
 folder, not on itself.
 
 ```bash
 brew install darkhunt-security/tap/darkhunt-inspect
-darkhunt-inspect image nginx:1.27 -out ~/reports/nginx
 ```
 
-Homebrew checks the checksum of the program. In the examples below, leave out `~/.local/bin/`.
-
-**Kubernetes**, from your own computer with the access file of the cluster (kubeconfig).
-This is for a Mac or Linux; on Windows, use the path of the `.exe` from above.
+**Linux or Mac without a package manager.** The script puts the program into `~/.local/bin`, so write `~/.local/bin/darkhunt-inspect`
+in the commands here. It checks the signature of the release with `openssl`, and installs nothing if it is wrong or `openssl` is missing.
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/darkhunt-security/darkhunt-inspect-installer/main/install.sh | bash
-~/.local/bin/darkhunt-inspect cluster -kubeconfig ~/access.yaml -out ~/reports/staging
+```
+
+### Other reports
+
+On Windows, use the path of the `.exe` from above.
+
+**Kubernetes**, from your own computer with the access file of the cluster (kubeconfig)
+
+```bash
+darkhunt-inspect cluster -kubeconfig ~/access.yaml -out ~/reports/staging
 ```
 
 **One container image**
 
 ```bash
-~/.local/bin/darkhunt-inspect image nginx:1.27 -out ~/reports/nginx
+darkhunt-inspect image nginx:1.27 -out ~/reports/nginx
 ```
 
 **One application folder**
 
 ```bash
-~/.local/bin/darkhunt-inspect snapshot -root ~/apps/shop -out ~/reports/shop
+darkhunt-inspect snapshot -root ~/apps/shop -out ~/reports/shop
 ```
 
 A report on a server took about two minutes on our Windows test servers, with IIS and more than
@@ -136,7 +167,8 @@ still get a report on a server, but the system hides some of the details.
 No internet on the server, or you don't want to run a script from the web? You can
 [download and check the program by hand](https://github.com/darkhunt-security/darkhunt-inspect-installer/wiki/Install-and-update#install-by-hand).
 
-Already installed? `darkhunt-inspect update` gets the newest version. With Homebrew: `brew upgrade darkhunt-inspect`. [More about updating](https://github.com/darkhunt-security/darkhunt-inspect-installer/wiki/Install-and-update#update).
+Already installed? `darkhunt-inspect update` gets the newest version, or names the command of your package manager, such as
+`brew upgrade darkhunt-inspect`. [More about updating](https://github.com/darkhunt-security/darkhunt-inspect-installer/wiki/Install-and-update#update).
 
 **A Kubernetes node.** Some certificates of a cluster are only on its nodes. [Run it on a node](https://github.com/darkhunt-security/darkhunt-inspect-installer/wiki/Report-on-a-cluster#run-it-on-a-node) to see them.
 
