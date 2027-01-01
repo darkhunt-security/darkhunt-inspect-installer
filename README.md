@@ -67,9 +67,9 @@ What do you have? **[Get started](https://docs.darkhunt.ai/inspect/get-started/)
 
 | You have | You run it on | You get |
 |---|---|---|
-| [**A managed cluster**](https://docs.darkhunt.ai/inspect/get-started/#a-managed-cluster): EKS, AKS, GKE or similar | your computer | one report on the cluster |
-| [**Your own Kubernetes on your own servers**](https://docs.darkhunt.ai/inspect/get-started/#your-own-kubernetes-on-your-own-servers) | your computer, and the nodes | one report on the cluster, and one on each node |
-| [**Servers without Kubernetes**](https://docs.darkhunt.ai/inspect/get-started/#servers-without-kubernetes), Windows or Linux | each server | one report on each server |
+| [**A managed cluster**](https://docs.darkhunt.ai/inspect/get-started/#a-managed-cluster): EKS, AKS, GKE or similar | your computer | one report on the cluster. All applications are in it |
+| [**Your own Kubernetes on your own servers**](https://docs.darkhunt.ai/inspect/get-started/#your-own-kubernetes-on-your-own-servers) | your computer, and the nodes | one report on the cluster for the applications, and one on each node for its ports, firewall and system |
+| [**Servers without Kubernetes**](https://docs.darkhunt.ai/inspect/get-started/#servers-without-kubernetes), Windows or Linux | each server | one report on each server, with everything that runs there |
 
 ### 1. Install it
 
@@ -127,7 +127,8 @@ darkhunt-inspect snapshot -root ~/apps/shop -out ~/reports/shop
 ```
 
 **More than one report for one installation?** Add the same name to each command, for example `-deployment shop-prod`: for a
-cluster and its nodes, or for several servers. That name joins them.
+cluster and its nodes, or for several servers. That name joins them. With `-packages` the report on the cluster has the packages
+of all applications, so the nodes can leave them out with `-no-packages`.
 [Reports that belong together](https://docs.darkhunt.ai/inspect/get-started/#reports-that-belong-together)
 
 ### 3. Open it
