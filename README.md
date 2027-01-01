@@ -63,24 +63,22 @@ Before you share a report of your own, read [what is in it](https://docs.darkhun
 
 ## Quick start
 
-**Windows** (PowerShell, started as administrator)
+What do you have? **[Get started](https://docs.darkhunt.ai/inspect/get-started/)** goes through each way step by step.
 
-```powershell
-irm https://raw.githubusercontent.com/darkhunt-security/darkhunt-inspect-installer/main/install.ps1 | iex
-& "$env:LOCALAPPDATA\Programs\darkhunt-inspect\darkhunt-inspect.exe" -out C:\Reports\app-1
-```
+| You have | You run it on | You get |
+|---|---|---|
+| [**A managed cluster**](https://docs.darkhunt.ai/inspect/get-started/#a-managed-cluster): EKS, AKS, GKE or similar | your computer | one report on the cluster |
+| [**Your own Kubernetes on your own servers**](https://docs.darkhunt.ai/inspect/get-started/#your-own-kubernetes-on-your-own-servers) | your computer, and the nodes | one report on the cluster, and one on each node |
+| [**Servers without Kubernetes**](https://docs.darkhunt.ai/inspect/get-started/#servers-without-kubernetes), Windows or Linux | each server | one report on each server |
 
-The `.exe` is not signed yet, so Windows may warn about an unknown publisher. The script checks the
-signature of the release instead, and installs nothing if it is wrong.
+### 1. Install it
 
-**Linux** (Ubuntu, Debian, SUSE, Red Hat and similar systems)
+**Linux** (Ubuntu, Debian, SUSE, Red Hat and similar systems). It adds our signed packages to `apt-get`, `zypper` or `dnf`,
+so new versions come with the updates of your system.
 
 ```bash
 curl -fsSL https://packages.darkhunt.ai/install.sh | sudo sh
-sudo darkhunt-inspect -out ~/reports/app-1
 ```
-
-It adds our signed packages to `apt-get`, `zypper` or `dnf`, so new versions come with the updates of your system.
 
 **Mac** with Apple silicon, with [Homebrew](https://brew.sh). A Mac reports on a cluster, a container image or an application
 folder, not on itself.
@@ -89,33 +87,53 @@ folder, not on itself.
 brew install darkhunt-security/tap/darkhunt-inspect
 ```
 
+**Windows** (PowerShell, started as administrator)
+
+```powershell
+irm https://raw.githubusercontent.com/darkhunt-security/darkhunt-inspect-installer/main/install.ps1 | iex
+```
+
+The `.exe` is not signed yet, so Windows may warn about an unknown publisher. The script checks the
+signature of the release instead, and installs nothing if it is wrong.
+
 No package manager, no internet on the server, or no script from the web?
 [Other ways to install, update and remove it](https://docs.darkhunt.ai/inspect/install-and-update/).
 
-Then open `inventory.html` in a browser. Its first line says how much could be read, and
-“Collection gaps” says what is missing and why.
+### 2. Make a report
 
-### Other reports
-
-On Windows, use the path of the `.exe` from above.
-
-**Kubernetes**, from your own computer with the access file of the cluster (kubeconfig)
+**A cluster**, from your computer. It reads the cluster that `kubectl` uses at the moment.
 
 ```bash
-darkhunt-inspect cluster -kubeconfig ~/access.yaml -out ~/reports/staging
+darkhunt-inspect cluster -out ~/reports/my-cluster
 ```
 
-**One container image**
+**A Linux server, or a node of your own Kubernetes**
+
+```bash
+sudo darkhunt-inspect -out ~/reports/app-1
+```
+
+**A Windows server.** On Windows, use this path in the other commands too.
+
+```powershell
+& "$env:LOCALAPPDATA\Programs\darkhunt-inspect\darkhunt-inspect.exe" -out C:\Reports\app-1
+```
+
+**One container image, or one application folder**
 
 ```bash
 darkhunt-inspect image nginx:1.27 -out ~/reports/nginx
-```
-
-**One application folder**
-
-```bash
 darkhunt-inspect snapshot -root ~/apps/shop -out ~/reports/shop
 ```
+
+**More than one report for one installation?** Add the same name to each command, for example `-deployment shop-prod`: for a
+cluster and its nodes, or for several servers. That name joins them.
+[Reports that belong together](https://docs.darkhunt.ai/inspect/get-started/#reports-that-belong-together)
+
+### 3. Open it
+
+Open `inventory.html` in a browser. Its first line says how much could be read, and
+“Collection gaps” says what is missing and why.
 
 ## Documentation
 
@@ -123,6 +141,7 @@ It is on [docs.darkhunt.ai/inspect](https://docs.darkhunt.ai/inspect/):
 
 | Page | What it is about |
 |---|---|
+| [Get started](https://docs.darkhunt.ai/inspect/get-started/) | your first report, step by step: managed cluster, own Kubernetes, or servers |
 | [Install and update](https://docs.darkhunt.ai/inspect/install-and-update/) | also by hand, without internet, and how to remove it |
 | [Report on a server](https://docs.darkhunt.ai/inspect/report-on-a-server/) | how to read it, with examples |
 | [Report on a cluster](https://docs.darkhunt.ai/inspect/report-on-a-cluster/) | with the access file or on a node, and the rights it needs |
