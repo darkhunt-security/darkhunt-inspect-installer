@@ -135,13 +135,13 @@ footer{background:#111;color:#e9e6dd;padding:56px 0 64px}footer h2{color:#fff}fo
 </div></div>
 
 <header class="wide">
-<div class="tag">1 January 2027, 23:29:18 UTC</div>
+<div class="tag">2 January 2027, 15:24:08 UTC</div>
 <h1>made-up-cluster</h1>
 <p>Kubernetes v1.35.7&#43;k3s1</p>
 <dl class="facts">
 <div><dt>Nodes</dt><dd>1<span>1 ready</span></dd></div>
 <div><dt>Workloads</dt><dd>15<span>in 6 namespaces</span></dd></div>
-<div><dt>Not ready</dt><dd>1<span>0 containers with restarts</span></dd></div>
+<div><dt>Not ready</dt><dd>1<span>1 container with restarts</span></dd></div>
 <div><dt>Images</dt><dd>12<span>8 running, 1 ran before, 3 declared only</span></dd></div>
 <div><dt>Images with observed digest</dt><dd>9 of 12<span>why the others have none stands under Collection gaps</span></dd></div>
 <div><dt>Images whose packages were read</dt><dd>9 of 12<span>why the others were not stands under <a href="#not-collected">Collection gaps</a></span></dd></div>
@@ -189,13 +189,16 @@ footer{background:#111;color:#e9e6dd;padding:56px 0 64px}footer h2{color:#fff}fo
 <h3 class="part-head">The same tag with different content</h3>
 <p>None was found.</p>
 <h3 class="part-head">Containers that were restarted</h3>
-<p>None.</p>
+<div class="card few"><table><thead><tr><th>Container</th><th class="r">Restarts</th><th>Last stop (UTC)</th><th>Reason</th></tr></thead><tbody>
+<tr><td><a href="#w-kube-system-job-helm-install-traefik">helm-install-traefik</a><small>kube-system, container helm</small></td><td class="r v">1</td><td class="v nw">2027-01-02 15:23:34</td><td>Completed<small>exit code 0</small></td></tr>
+</tbody></table></div>
 <h3 class="part-head">Recent Kubernetes warnings</h3>
 <div class="card few"><table><thead><tr><th>Workload</th><th>Warning</th><th class="r">Times</th><th>Last (UTC)</th></tr></thead><tbody>
-<tr><td><a href="#w-made-up-shop-deployment-broken">broken</a><small>made-up-shop</small></td><td>Failed<small>about the Pod</small></td><td class="r v">8</td><td class="v nw">2027-01-01 23:29:09</td></tr>
-<tr><td><a href="#w-kube-system-job-helm-install-traefik">helm-install-traefik</a><small>kube-system</small></td><td>FailedCreatePodSandBox<small>about the Pod</small></td><td class="r v">1</td><td class="v nw">2027-01-01 23:28:18</td></tr>
-<tr><td><a href="#w-kube-system-deployment-coredns">coredns</a><small>kube-system</small></td><td>FailedCreatePodSandBox<small>about the Pod</small></td><td class="r v">1</td><td class="v nw">2027-01-01 23:28:17</td></tr>
-<tr><td><a href="#w-kube-system-deployment-local-path-provisioner">local-path-provisioner</a><small>kube-system</small></td><td>FailedCreatePodSandBox<small>about the Pod</small></td><td class="r v">1</td><td class="v nw">2027-01-01 23:28:17</td></tr>
+<tr><td><a href="#w-made-up-shop-deployment-broken">broken</a><small>made-up-shop</small></td><td>Failed<small>about the Pod</small></td><td class="r v">8</td><td class="v nw">2027-01-02 15:23:56</td></tr>
+<tr><td><a href="#w-kube-system-deployment-coredns">coredns</a><small>kube-system</small></td><td>FailedCreatePodSandBox<small>about the Pod</small></td><td class="r v">1</td><td class="v nw">2027-01-02 15:23:12</td></tr>
+<tr><td><a href="#w-kube-system-deployment-local-path-provisioner">local-path-provisioner</a><small>kube-system</small></td><td>FailedCreatePodSandBox<small>about the Pod</small></td><td class="r v">1</td><td class="v nw">2027-01-02 15:23:12</td></tr>
+<tr><td><a href="#w-kube-system-job-helm-install-traefik">helm-install-traefik</a><small>kube-system</small></td><td>FailedCreatePodSandBox<small>about the Pod</small></td><td class="r v">1</td><td class="v nw">2027-01-02 15:23:12</td></tr>
+<tr><td><a href="#w-kube-system-job-helm-install-traefik-crd">helm-install-traefik-crd</a><small>kube-system</small></td><td>FailedCreatePodSandBox<small>about the Pod</small></td><td class="r v">1</td><td class="v nw">2027-01-02 15:23:12</td></tr>
 </tbody></table></div>
 </section>
 
@@ -220,9 +223,9 @@ footer{background:#111;color:#e9e6dd;padding:56px 0 64px}footer h2{color:#fff}fo
 <dt>State</dt><dd>Running</dd>
 
 <dt>Version it declares</dt><dd>v1.21.4</dd>
-<dt>Workload revision</dt><dd>1, created 2027-01-01 23:28:20</dd>
+<dt>Workload revision</dt><dd>1, created 2027-01-02 15:23:13</dd>
 <dt>Running now</dt><dd><div><span class="v">quay.io/<wbr>jetstack/<wbr>cert-manager-controller<wbr><span class="nw">:v1.21.4</span></span> <span class="v soft nw" title="sha256:797e6681925f16de9db1661c1aa59404ee47588e0a0a2ab2223a5747bc81a287">797e6681925f</span></div></dd>
-<dt>First created</dt><dd>2027-01-01 23:28:20</dd>
+<dt>First created</dt><dd>2027-01-02 15:23:13</dd>
 <dt>Nodes</dt><dd><a href="#node-1">node-1</a></dd>
 
 
@@ -234,12 +237,12 @@ footer{background:#111;color:#e9e6dd;padding:56px 0 64px}footer h2{color:#fff}fo
 
 <h4>Pods</h4>
 <div class="card few"><table><thead><tr><th>Pod</th><th>Node</th><th>Container, content and state</th></tr></thead><tbody>
-<tr><td>cert-manager-ffbf48d94-gngv7<small>Running, ready</small></td><td class="nw">node-1</td><td><div class="src">cert-manager-controller <span class="v soft nw" title="sha256:797e6681925f16de9db1661c1aa59404ee47588e0a0a2ab2223a5747bc81a287">797e6681925f</span><small>quay.io/<wbr>jetstack/<wbr>cert-manager-controller<wbr><span class="nw">:v1.21.4</span></small><small>running, started 2027-01-01 23:28:27</small></div></td></tr>
+<tr><td>cert-manager-ffbf48d94-vn25v<small>Running, ready</small></td><td class="nw">node-1</td><td><div class="src">cert-manager-controller <span class="v soft nw" title="sha256:797e6681925f16de9db1661c1aa59404ee47588e0a0a2ab2223a5747bc81a287">797e6681925f</span><small>quay.io/<wbr>jetstack/<wbr>cert-manager-controller<wbr><span class="nw">:v1.21.4</span></small><small>running, started 2027-01-02 15:23:18</small></div></td></tr>
 </tbody></table></div>
 
 <h4>Revisions the cluster keeps</h4>
 <div class="card few"><table><thead><tr><th>Revision</th><th>Image and content</th><th>What is different</th><th class="r">Pods now</th></tr></thead><tbody>
-<tr><td>1<small>current</small><small class="nw">2027-01-01 23:28:20</small></td><td><div class="src"><span class="v">quay.io/<wbr>jetstack/<wbr>cert-manager-controller<wbr><span class="nw">:v1.21.4</span></span> <span class="v soft nw" title="sha256:797e6681925f16de9db1661c1aa59404ee47588e0a0a2ab2223a5747bc81a287">797e6681925f</span> <small>cert-manager-controller</small></div></td><td><span class="unk">no older one is kept</span></td><td class="r v">1</td></tr>
+<tr><td>1<small>current</small><small class="nw">2027-01-02 15:23:13</small></td><td><div class="src"><span class="v">quay.io/<wbr>jetstack/<wbr>cert-manager-controller<wbr><span class="nw">:v1.21.4</span></span> <span class="v soft nw" title="sha256:797e6681925f16de9db1661c1aa59404ee47588e0a0a2ab2223a5747bc81a287">797e6681925f</span> <small>cert-manager-controller</small></div></td><td><span class="unk">no older one is kept</span></td><td class="r v">1</td></tr>
 </tbody></table></div>
 
 <h4>Containers</h4>
@@ -270,9 +273,9 @@ footer{background:#111;color:#e9e6dd;padding:56px 0 64px}footer h2{color:#fff}fo
 <dt>State</dt><dd>Running</dd>
 
 <dt>Version it declares</dt><dd>v1.21.4</dd>
-<dt>Workload revision</dt><dd>1, created 2027-01-01 23:28:20</dd>
+<dt>Workload revision</dt><dd>1, created 2027-01-02 15:23:13</dd>
 <dt>Running now</dt><dd><div><span class="v">quay.io/<wbr>jetstack/<wbr>cert-manager-cainjector<wbr><span class="nw">:v1.21.4</span></span> <span class="v soft nw" title="sha256:453ca3e493397081a3331ae22109eda02c37cda0f6798d6117c2645f3127f520">453ca3e49339</span></div></dd>
-<dt>First created</dt><dd>2027-01-01 23:28:20</dd>
+<dt>First created</dt><dd>2027-01-02 15:23:13</dd>
 <dt>Nodes</dt><dd><a href="#node-1">node-1</a></dd>
 
 
@@ -284,12 +287,12 @@ footer{background:#111;color:#e9e6dd;padding:56px 0 64px}footer h2{color:#fff}fo
 
 <h4>Pods</h4>
 <div class="card few"><table><thead><tr><th>Pod</th><th>Node</th><th>Container, content and state</th></tr></thead><tbody>
-<tr><td>cert-manager-cainjector-5ddf9bcd6d-5qlc5<small>Running, ready</small></td><td class="nw">node-1</td><td><div class="src">cert-manager-cainjector <span class="v soft nw" title="sha256:453ca3e493397081a3331ae22109eda02c37cda0f6798d6117c2645f3127f520">453ca3e49339</span><small>quay.io/<wbr>jetstack/<wbr>cert-manager-cainjector<wbr><span class="nw">:v1.21.4</span></small><small>running, started 2027-01-01 23:28:26</small></div></td></tr>
+<tr><td>cert-manager-cainjector-5ddf9bcd6d-p4flm<small>Running, ready</small></td><td class="nw">node-1</td><td><div class="src">cert-manager-cainjector <span class="v soft nw" title="sha256:453ca3e493397081a3331ae22109eda02c37cda0f6798d6117c2645f3127f520">453ca3e49339</span><small>quay.io/<wbr>jetstack/<wbr>cert-manager-cainjector<wbr><span class="nw">:v1.21.4</span></small><small>running, started 2027-01-02 15:23:18</small></div></td></tr>
 </tbody></table></div>
 
 <h4>Revisions the cluster keeps</h4>
 <div class="card few"><table><thead><tr><th>Revision</th><th>Image and content</th><th>What is different</th><th class="r">Pods now</th></tr></thead><tbody>
-<tr><td>1<small>current</small><small class="nw">2027-01-01 23:28:20</small></td><td><div class="src"><span class="v">quay.io/<wbr>jetstack/<wbr>cert-manager-cainjector<wbr><span class="nw">:v1.21.4</span></span> <span class="v soft nw" title="sha256:453ca3e493397081a3331ae22109eda02c37cda0f6798d6117c2645f3127f520">453ca3e49339</span> <small>cert-manager-cainjector</small></div></td><td><span class="unk">no older one is kept</span></td><td class="r v">1</td></tr>
+<tr><td>1<small>current</small><small class="nw">2027-01-02 15:23:13</small></td><td><div class="src"><span class="v">quay.io/<wbr>jetstack/<wbr>cert-manager-cainjector<wbr><span class="nw">:v1.21.4</span></span> <span class="v soft nw" title="sha256:453ca3e493397081a3331ae22109eda02c37cda0f6798d6117c2645f3127f520">453ca3e49339</span> <small>cert-manager-cainjector</small></div></td><td><span class="unk">no older one is kept</span></td><td class="r v">1</td></tr>
 </tbody></table></div>
 
 <h4>Containers</h4>
@@ -320,9 +323,9 @@ footer{background:#111;color:#e9e6dd;padding:56px 0 64px}footer h2{color:#fff}fo
 <dt>State</dt><dd>Running</dd>
 
 <dt>Version it declares</dt><dd>v1.21.4</dd>
-<dt>Workload revision</dt><dd>1, created 2027-01-01 23:28:20</dd>
+<dt>Workload revision</dt><dd>1, created 2027-01-02 15:23:13</dd>
 <dt>Running now</dt><dd><div><span class="v">quay.io/<wbr>jetstack/<wbr>cert-manager-webhook<wbr><span class="nw">:v1.21.4</span></span> <span class="v soft nw" title="sha256:28d1af89de94754473c10924624a9089cf6eaaf5881e119ec2ea89a53ce71924">28d1af89de94</span></div></dd>
-<dt>First created</dt><dd>2027-01-01 23:28:20</dd>
+<dt>First created</dt><dd>2027-01-02 15:23:13</dd>
 <dt>Nodes</dt><dd><a href="#node-1">node-1</a></dd>
 
 
@@ -334,12 +337,12 @@ footer{background:#111;color:#e9e6dd;padding:56px 0 64px}footer h2{color:#fff}fo
 
 <h4>Pods</h4>
 <div class="card few"><table><thead><tr><th>Pod</th><th>Node</th><th>Container, content and state</th></tr></thead><tbody>
-<tr><td>cert-manager-webhook-9d9f4557f-8pwkg<small>Running, ready</small></td><td class="nw">node-1</td><td><div class="src">cert-manager-webhook <span class="v soft nw" title="sha256:28d1af89de94754473c10924624a9089cf6eaaf5881e119ec2ea89a53ce71924">28d1af89de94</span><small>quay.io/<wbr>jetstack/<wbr>cert-manager-webhook<wbr><span class="nw">:v1.21.4</span></small><small>running, started 2027-01-01 23:28:26</small></div></td></tr>
+<tr><td>cert-manager-webhook-9d9f4557f-f8m27<small>Running, ready</small></td><td class="nw">node-1</td><td><div class="src">cert-manager-webhook <span class="v soft nw" title="sha256:28d1af89de94754473c10924624a9089cf6eaaf5881e119ec2ea89a53ce71924">28d1af89de94</span><small>quay.io/<wbr>jetstack/<wbr>cert-manager-webhook<wbr><span class="nw">:v1.21.4</span></small><small>running, started 2027-01-02 15:23:17</small></div></td></tr>
 </tbody></table></div>
 
 <h4>Revisions the cluster keeps</h4>
 <div class="card few"><table><thead><tr><th>Revision</th><th>Image and content</th><th>What is different</th><th class="r">Pods now</th></tr></thead><tbody>
-<tr><td>1<small>current</small><small class="nw">2027-01-01 23:28:20</small></td><td><div class="src"><span class="v">quay.io/<wbr>jetstack/<wbr>cert-manager-webhook<wbr><span class="nw">:v1.21.4</span></span> <span class="v soft nw" title="sha256:28d1af89de94754473c10924624a9089cf6eaaf5881e119ec2ea89a53ce71924">28d1af89de94</span> <small>cert-manager-webhook</small></div></td><td><span class="unk">no older one is kept</span></td><td class="r v">1</td></tr>
+<tr><td>1<small>current</small><small class="nw">2027-01-02 15:23:13</small></td><td><div class="src"><span class="v">quay.io/<wbr>jetstack/<wbr>cert-manager-webhook<wbr><span class="nw">:v1.21.4</span></span> <span class="v soft nw" title="sha256:28d1af89de94754473c10924624a9089cf6eaaf5881e119ec2ea89a53ce71924">28d1af89de94</span> <small>cert-manager-webhook</small></div></td><td><span class="unk">no older one is kept</span></td><td class="r v">1</td></tr>
 </tbody></table></div>
 
 <h4>Containers</h4>
@@ -365,16 +368,16 @@ footer{background:#111;color:#e9e6dd;padding:56px 0 64px}footer h2{color:#fff}fo
 </div></details>
 </div>
 <h3 class="space part-head">kube-system <span class="soft">6</span></h3>
-<div class="apps"><details class="app" id="w-kube-system-daemonset-svclb-traefik-10325896" data-namespace="kube-system" data-group="Kubernetes and Rancher" data-state="Running" data-release="No Helm release" data-node="node-1" data-registry="docker.io">
-<summary><div><h3>svclb-traefik-10325896<span class="id">kube-system</span></h3><div class="by">DaemonSet, v0.4.17</div></div>
+<div class="apps"><details class="app" id="w-kube-system-daemonset-svclb-traefik-12b7e890" data-namespace="kube-system" data-group="Kubernetes and Rancher" data-state="Running" data-release="No Helm release" data-node="node-1" data-registry="docker.io">
+<summary><div><h3>svclb-traefik-12b7e890<span class="id">kube-system</span></h3><div class="by">DaemonSet, v0.4.17</div></div>
 <div class="num">1 of 1 ready</div></summary>
 <div class="in"><dl class="kv">
 <dt>State</dt><dd>Running</dd>
 
 
-<dt>Workload revision</dt><dd>1, created 2027-01-01 23:28:36</dd>
+<dt>Workload revision</dt><dd>1, created 2027-01-02 15:23:34</dd>
 <dt>Running now</dt><dd><div><span class="v">docker.io/<wbr>rancher/<wbr>klipper-lb<wbr><span class="nw">:v0.4.17</span></span> <span class="v soft nw" title="sha256:910944bb0bd94f060a82a56ca1ea1c577d3e49b3473a093a47a985f32e92d94a">910944bb0bd9</span></div></dd>
-<dt>First created</dt><dd>2027-01-01 23:28:36</dd>
+<dt>First created</dt><dd>2027-01-02 15:23:34</dd>
 <dt>Nodes</dt><dd><a href="#node-1">node-1</a></dd>
 
 
@@ -386,12 +389,12 @@ footer{background:#111;color:#e9e6dd;padding:56px 0 64px}footer h2{color:#fff}fo
 
 <h4>Pods</h4>
 <div class="card few"><table><thead><tr><th>Pod</th><th>Node</th><th>Container, content and state</th></tr></thead><tbody>
-<tr><td>svclb-traefik-10325896-68xlp<small>Running, ready</small></td><td class="nw">node-1</td><td><div class="src">lb-tcp-80 <span class="v soft nw" title="sha256:910944bb0bd94f060a82a56ca1ea1c577d3e49b3473a093a47a985f32e92d94a">910944bb0bd9</span><small>docker.io/<wbr>rancher/<wbr>klipper-lb<wbr><span class="nw">:v0.4.17</span></small><small>running, started 2027-01-01 23:28:38</small></div><div class="src">lb-tcp-443 <span class="v soft nw" title="sha256:910944bb0bd94f060a82a56ca1ea1c577d3e49b3473a093a47a985f32e92d94a">910944bb0bd9</span><small>docker.io/<wbr>rancher/<wbr>klipper-lb<wbr><span class="nw">:v0.4.17</span></small><small>running, started 2027-01-01 23:28:38</small></div></td></tr>
+<tr><td>svclb-traefik-12b7e890-kgm7f<small>Running, ready</small></td><td class="nw">node-1</td><td><div class="src">lb-tcp-80 <span class="v soft nw" title="sha256:910944bb0bd94f060a82a56ca1ea1c577d3e49b3473a093a47a985f32e92d94a">910944bb0bd9</span><small>docker.io/<wbr>rancher/<wbr>klipper-lb<wbr><span class="nw">:v0.4.17</span></small><small>running, started 2027-01-02 15:23:36</small></div><div class="src">lb-tcp-443 <span class="v soft nw" title="sha256:910944bb0bd94f060a82a56ca1ea1c577d3e49b3473a093a47a985f32e92d94a">910944bb0bd9</span><small>docker.io/<wbr>rancher/<wbr>klipper-lb<wbr><span class="nw">:v0.4.17</span></small><small>running, started 2027-01-02 15:23:36</small></div></td></tr>
 </tbody></table></div>
 
 <h4>Revisions the cluster keeps</h4>
 <div class="card few"><table><thead><tr><th>Revision</th><th>Image and content</th><th>What is different</th><th class="r">Pods now</th></tr></thead><tbody>
-<tr><td>1<small>current</small><small class="nw">2027-01-01 23:28:36</small></td><td><div class="src"><span class="v">docker.io/<wbr>rancher/<wbr>klipper-lb<wbr><span class="nw">:v0.4.17</span></span> <span class="v soft nw" title="sha256:910944bb0bd94f060a82a56ca1ea1c577d3e49b3473a093a47a985f32e92d94a">910944bb0bd9</span> <small>lb-tcp-80</small></div><div class="src"><span class="v">docker.io/<wbr>rancher/<wbr>klipper-lb<wbr><span class="nw">:v0.4.17</span></span> <span class="v soft nw" title="sha256:910944bb0bd94f060a82a56ca1ea1c577d3e49b3473a093a47a985f32e92d94a">910944bb0bd9</span> <small>lb-tcp-443</small></div></td><td><span class="unk">no older one is kept</span></td><td class="r v">1</td></tr>
+<tr><td>1<small>current</small><small class="nw">2027-01-02 15:23:34</small></td><td><div class="src"><span class="v">docker.io/<wbr>rancher/<wbr>klipper-lb<wbr><span class="nw">:v0.4.17</span></span> <span class="v soft nw" title="sha256:910944bb0bd94f060a82a56ca1ea1c577d3e49b3473a093a47a985f32e92d94a">910944bb0bd9</span> <small>lb-tcp-80</small></div><div class="src"><span class="v">docker.io/<wbr>rancher/<wbr>klipper-lb<wbr><span class="nw">:v0.4.17</span></span> <span class="v soft nw" title="sha256:910944bb0bd94f060a82a56ca1ea1c577d3e49b3473a093a47a985f32e92d94a">910944bb0bd9</span> <small>lb-tcp-443</small></div></td><td><span class="unk">no older one is kept</span></td><td class="r v">1</td></tr>
 </tbody></table></div>
 
 <h4>Containers</h4>
@@ -427,9 +430,9 @@ footer{background:#111;color:#e9e6dd;padding:56px 0 64px}footer h2{color:#fff}fo
 <dt>State</dt><dd>Running</dd>
 
 
-<dt>Workload revision</dt><dd>1, created 2027-01-01 23:28:16</dd>
+<dt>Workload revision</dt><dd>1, created 2027-01-02 15:23:11</dd>
 <dt>Running now</dt><dd><div><span class="v">docker.io/<wbr>rancher/<wbr>mirrored-coredns-coredns<wbr><span class="nw">:1.14.6</span></span> <span class="v soft nw" title="sha256:900f9c109f7a33545d3c811516e8376df9019147b750f5ce3e254468769176ea">900f9c109f7a</span></div></dd>
-<dt>First created</dt><dd>2027-01-01 23:28:14</dd>
+<dt>First created</dt><dd>2027-01-02 15:23:09</dd>
 <dt>Nodes</dt><dd><a href="#node-1">node-1</a></dd>
 
 
@@ -441,12 +444,12 @@ footer{background:#111;color:#e9e6dd;padding:56px 0 64px}footer h2{color:#fff}fo
 
 <h4>Pods</h4>
 <div class="card few"><table><thead><tr><th>Pod</th><th>Node</th><th>Container, content and state</th></tr></thead><tbody>
-<tr><td>coredns-c5fdd76cf-vpsdm<small>Running, ready</small></td><td class="nw">node-1</td><td><div class="src">coredns <span class="v soft nw" title="sha256:900f9c109f7a33545d3c811516e8376df9019147b750f5ce3e254468769176ea">900f9c109f7a</span><small>docker.io/<wbr>rancher/<wbr>mirrored-coredns-coredns<wbr><span class="nw">:1.14.6</span></small><small>running, started 2027-01-01 23:28:33</small></div></td></tr>
+<tr><td>coredns-c5fdd76cf-bhgns<small>Running, ready</small></td><td class="nw">node-1</td><td><div class="src">coredns <span class="v soft nw" title="sha256:900f9c109f7a33545d3c811516e8376df9019147b750f5ce3e254468769176ea">900f9c109f7a</span><small>docker.io/<wbr>rancher/<wbr>mirrored-coredns-coredns<wbr><span class="nw">:1.14.6</span></small><small>running, started 2027-01-02 15:23:25</small></div></td></tr>
 </tbody></table></div>
 
 <h4>Revisions the cluster keeps</h4>
 <div class="card few"><table><thead><tr><th>Revision</th><th>Image and content</th><th>What is different</th><th class="r">Pods now</th></tr></thead><tbody>
-<tr><td>1<small>current</small><small class="nw">2027-01-01 23:28:16</small></td><td><div class="src"><span class="v">docker.io/<wbr>rancher/<wbr>mirrored-coredns-coredns<wbr><span class="nw">:1.14.6</span></span> <span class="v soft nw" title="sha256:900f9c109f7a33545d3c811516e8376df9019147b750f5ce3e254468769176ea">900f9c109f7a</span> <small>coredns</small></div></td><td><span class="unk">no older one is kept</span></td><td class="r v">1</td></tr>
+<tr><td>1<small>current</small><small class="nw">2027-01-02 15:23:11</small></td><td><div class="src"><span class="v">docker.io/<wbr>rancher/<wbr>mirrored-coredns-coredns<wbr><span class="nw">:1.14.6</span></span> <span class="v soft nw" title="sha256:900f9c109f7a33545d3c811516e8376df9019147b750f5ce3e254468769176ea">900f9c109f7a</span> <small>coredns</small></div></td><td><span class="unk">no older one is kept</span></td><td class="r v">1</td></tr>
 </tbody></table></div>
 
 <h4>Containers</h4>
@@ -469,7 +472,7 @@ footer{background:#111;color:#e9e6dd;padding:56px 0 64px}footer h2{color:#fff}fo
 <dl class="kv"><dt>Reached through</dt><dd>kube-system/kube-dns</dd>
 <dt>Named in its settings</dt><dd>no service of this cluster. What config maps and secrets hold is not seen.</dd>
 <dt>Network policies</dt><dd>none</dd></dl>
-<h4>Warnings</h4><dl class="kv"><dt>FailedCreatePodSandBox</dt><dd>1 time, last 2027-01-01 23:28:17</dd></dl>
+<h4>Warnings</h4><dl class="kv"><dt>FailedCreatePodSandBox</dt><dd>1 time, last 2027-01-02 15:23:12</dd></dl>
 </div></details>
 <details class="app" id="w-kube-system-deployment-local-path-provisioner" data-namespace="kube-system" data-group="Kubernetes and Rancher" data-state="Running" data-release="No Helm release" data-node="node-1" data-registry="docker.io">
 <summary><div><h3>local-path-provisioner<span class="id">kube-system</span></h3><div class="by">Deployment, v0.0.36</div></div>
@@ -478,9 +481,9 @@ footer{background:#111;color:#e9e6dd;padding:56px 0 64px}footer h2{color:#fff}fo
 <dt>State</dt><dd>Running</dd>
 
 
-<dt>Workload revision</dt><dd>1, created 2027-01-01 23:28:16</dd>
+<dt>Workload revision</dt><dd>1, created 2027-01-02 15:23:11</dd>
 <dt>Running now</dt><dd><div><span class="v">docker.io/<wbr>rancher/<wbr>local-path-provisioner<wbr><span class="nw">:v0.0.36</span></span> <span class="v soft nw" title="sha256:1eba82e9c386038b4af6d69cca7519fac738c28c42735ed48ce70c882ad0d80f">1eba82e9c386</span></div></dd>
-<dt>First created</dt><dd>2027-01-01 23:28:15</dd>
+<dt>First created</dt><dd>2027-01-02 15:23:10</dd>
 <dt>Nodes</dt><dd><a href="#node-1">node-1</a></dd>
 
 
@@ -492,12 +495,12 @@ footer{background:#111;color:#e9e6dd;padding:56px 0 64px}footer h2{color:#fff}fo
 
 <h4>Pods</h4>
 <div class="card few"><table><thead><tr><th>Pod</th><th>Node</th><th>Container, content and state</th></tr></thead><tbody>
-<tr><td>local-path-provisioner-5d9d9885bc-4sgwj<small>Running, ready</small></td><td class="nw">node-1</td><td><div class="src">local-path-provisioner <span class="v soft nw" title="sha256:1eba82e9c386038b4af6d69cca7519fac738c28c42735ed48ce70c882ad0d80f">1eba82e9c386</span><small>docker.io/<wbr>rancher/<wbr>local-path-provisioner<wbr><span class="nw">:v0.0.36</span></small><small>running, started 2027-01-01 23:28:40</small></div></td></tr>
+<tr><td>local-path-provisioner-5d9d9885bc-bv8m9<small>Running, ready</small></td><td class="nw">node-1</td><td><div class="src">local-path-provisioner <span class="v soft nw" title="sha256:1eba82e9c386038b4af6d69cca7519fac738c28c42735ed48ce70c882ad0d80f">1eba82e9c386</span><small>docker.io/<wbr>rancher/<wbr>local-path-provisioner<wbr><span class="nw">:v0.0.36</span></small><small>running, started 2027-01-02 15:23:28</small></div></td></tr>
 </tbody></table></div>
 
 <h4>Revisions the cluster keeps</h4>
 <div class="card few"><table><thead><tr><th>Revision</th><th>Image and content</th><th>What is different</th><th class="r">Pods now</th></tr></thead><tbody>
-<tr><td>1<small>current</small><small class="nw">2027-01-01 23:28:16</small></td><td><div class="src"><span class="v">docker.io/<wbr>rancher/<wbr>local-path-provisioner<wbr><span class="nw">:v0.0.36</span></span> <span class="v soft nw" title="sha256:1eba82e9c386038b4af6d69cca7519fac738c28c42735ed48ce70c882ad0d80f">1eba82e9c386</span> <small>local-path-provisioner</small></div></td><td><span class="unk">no older one is kept</span></td><td class="r v">1</td></tr>
+<tr><td>1<small>current</small><small class="nw">2027-01-02 15:23:11</small></td><td><div class="src"><span class="v">docker.io/<wbr>rancher/<wbr>local-path-provisioner<wbr><span class="nw">:v0.0.36</span></span> <span class="v soft nw" title="sha256:1eba82e9c386038b4af6d69cca7519fac738c28c42735ed48ce70c882ad0d80f">1eba82e9c386</span> <small>local-path-provisioner</small></div></td><td><span class="unk">no older one is kept</span></td><td class="r v">1</td></tr>
 </tbody></table></div>
 
 <h4>Containers</h4>
@@ -522,7 +525,7 @@ footer{background:#111;color:#e9e6dd;padding:56px 0 64px}footer h2{color:#fff}fo
 <dl class="kv"><dt>Reached through</dt><dd>no service</dd>
 <dt>Named in its settings</dt><dd>no service of this cluster. What config maps and secrets hold is not seen.</dd>
 <dt>Network policies</dt><dd>none</dd></dl>
-<h4>Warnings</h4><dl class="kv"><dt>FailedCreatePodSandBox</dt><dd>1 time, last 2027-01-01 23:28:17</dd></dl>
+<h4>Warnings</h4><dl class="kv"><dt>FailedCreatePodSandBox</dt><dd>1 time, last 2027-01-02 15:23:12</dd></dl>
 </div></details>
 <details class="app" id="w-kube-system-deployment-traefik" data-namespace="kube-system" data-group="Kubernetes and Rancher" data-state="Running" data-release="traefik" data-node="node-1" data-registry="docker.io">
 <summary><div><h3>traefik<span class="id">kube-system</span></h3><div class="by">Deployment, 3.7.8</div></div>
@@ -530,12 +533,12 @@ footer{background:#111;color:#e9e6dd;padding:56px 0 64px}footer h2{color:#fff}fo
 <div class="in"><dl class="kv">
 <dt>State</dt><dd>Running</dd>
 <dt>Helm release</dt><dd>traefik, now at revision 7 with chart traefik-7.7.7, deployed 2026-12-01 00:00:00</dd>
-<dt>Changed by Helm</dt><dd>2027-01-01 23:28:36, by revision 7</dd>
+<dt>Changed by Helm</dt><dd>2027-01-02 15:23:34, by revision 7</dd>
 <dt>Chart on its label</dt><dd>traefik-40.1.4_up40.1.0</dd>
 
-<dt>Workload revision</dt><dd>1, created 2027-01-01 23:28:36</dd>
+<dt>Workload revision</dt><dd>1, created 2027-01-02 15:23:34</dd>
 <dt>Running now</dt><dd><div><span class="v">docker.io/<wbr>rancher/<wbr>mirrored-library-traefik<wbr><span class="nw">:3.7.8</span></span> <span class="v soft nw" title="sha256:4299bbed850421258fc5448c2e0e6ad350981d4d335a68de11b92448aedbefe5">4299bbed8504</span></div></dd>
-<dt>First created</dt><dd>2027-01-01 23:28:36</dd>
+<dt>First created</dt><dd>2027-01-02 15:23:34</dd>
 <dt>Nodes</dt><dd><a href="#node-1">node-1</a></dd>
 
 
@@ -547,12 +550,12 @@ footer{background:#111;color:#e9e6dd;padding:56px 0 64px}footer h2{color:#fff}fo
 
 <h4>Pods</h4>
 <div class="card few"><table><thead><tr><th>Pod</th><th>Node</th><th>Container, content and state</th></tr></thead><tbody>
-<tr><td>traefik-697644c477-nbcqz<small>Running, ready</small></td><td class="nw">node-1</td><td><div class="src">traefik <span class="v soft nw" title="sha256:4299bbed850421258fc5448c2e0e6ad350981d4d335a68de11b92448aedbefe5">4299bbed8504</span><small>docker.io/<wbr>rancher/<wbr>mirrored-library-traefik<wbr><span class="nw">:3.7.8</span></small><small>running, started 2027-01-01 23:28:40</small></div></td></tr>
+<tr><td>traefik-697644c477-8qpkd<small>Running, ready</small></td><td class="nw">node-1</td><td><div class="src">traefik <span class="v soft nw" title="sha256:4299bbed850421258fc5448c2e0e6ad350981d4d335a68de11b92448aedbefe5">4299bbed8504</span><small>docker.io/<wbr>rancher/<wbr>mirrored-library-traefik<wbr><span class="nw">:3.7.8</span></small><small>running, started 2027-01-02 15:23:37</small></div></td></tr>
 </tbody></table></div>
 
 <h4>Revisions the cluster keeps</h4>
 <div class="card few"><table><thead><tr><th>Revision</th><th>Image and content</th><th>What is different</th><th class="r">Pods now</th></tr></thead><tbody>
-<tr><td>1<small>current</small><small class="nw">2027-01-01 23:28:36</small></td><td><div class="src"><span class="v">docker.io/<wbr>rancher/<wbr>mirrored-library-traefik<wbr><span class="nw">:3.7.8</span></span> <span class="v soft nw" title="sha256:4299bbed850421258fc5448c2e0e6ad350981d4d335a68de11b92448aedbefe5">4299bbed8504</span> <small>traefik</small></div></td><td><span class="unk">no older one is kept</span></td><td class="r v">1</td></tr>
+<tr><td>1<small>current</small><small class="nw">2027-01-02 15:23:34</small></td><td><div class="src"><span class="v">docker.io/<wbr>rancher/<wbr>mirrored-library-traefik<wbr><span class="nw">:3.7.8</span></span> <span class="v soft nw" title="sha256:4299bbed850421258fc5448c2e0e6ad350981d4d335a68de11b92448aedbefe5">4299bbed8504</span> <small>traefik</small></div></td><td><span class="unk">no older one is kept</span></td><td class="r v">1</td></tr>
 </tbody></table></div>
 
 <h4>Containers</h4>
@@ -582,14 +585,14 @@ footer{background:#111;color:#e9e6dd;padding:56px 0 64px}footer h2{color:#fff}fo
 </div></details>
 <details class="app" id="w-kube-system-job-helm-install-traefik" data-namespace="kube-system" data-group="Kubernetes and Rancher" data-state="Completed" data-release="No Helm release" data-node="" data-registry="docker.io">
 <summary><div><h3>helm-install-traefik<span class="id">kube-system</span></h3><div class="by">Job, v0.13.3-build20260727</div></div>
-<div class="num">complete</div></summary>
+<div class="num">complete<br>1 restart</div></summary>
 <div class="in"><dl class="kv">
 <dt>State</dt><dd>Completed</dd>
 
 
 
 <dt>Running now</dt><dd>no container</dd>
-<dt>First created</dt><dd>2027-01-01 23:28:17</dd>
+<dt>First created</dt><dd>2027-01-02 15:23:11</dd>
 <dt>Nodes</dt><dd>no running pod</dd>
 
 
@@ -601,7 +604,7 @@ footer{background:#111;color:#e9e6dd;padding:56px 0 64px}footer h2{color:#fff}fo
 
 <h4>Pods</h4>
 <div class="card few"><table><thead><tr><th>Pod</th><th>Node</th><th>Container, content and state</th></tr></thead><tbody>
-<tr><td>helm-install-traefik-fwdtk<small>Succeeded</small></td><td class="nw">node-1</td><td><div class="src">helm <span class="v soft nw" title="sha256:5425a2b4613d2458dbdff99218e8d487ebb59c20e7a941f061c0777070f0aac1">5425a2b4613d</span><small>docker.io/<wbr>rancher/<wbr>klipper-helm<wbr><span class="nw">:v0.13.3-build20260727</span></small><small>finished, started 2027-01-01 23:28:34</small></div></td></tr>
+<tr><td>helm-install-traefik-5q4zt<small>Succeeded</small></td><td class="nw">node-1</td><td><div class="src">helm <span class="v soft nw" title="sha256:5425a2b4613d2458dbdff99218e8d487ebb59c20e7a941f061c0777070f0aac1">5425a2b4613d</span><small>docker.io/<wbr>rancher/<wbr>klipper-helm<wbr><span class="nw">:v0.13.3-build20260727</span></small><small>finished, started 2027-01-02 15:23:33, 1 restart; last stop: Completed, exit code 0, 2027-01-02 15:23:34</small></div></td></tr>
 </tbody></table></div>
 
 
@@ -633,7 +636,7 @@ footer{background:#111;color:#e9e6dd;padding:56px 0 64px}footer h2{color:#fff}fo
 <dl class="kv"><dt>Reached through</dt><dd>no service</dd>
 <dt>Named in its settings</dt><dd>no service of this cluster. What config maps and secrets hold is not seen.</dd>
 <dt>Network policies</dt><dd>none</dd></dl>
-<h4>Warnings</h4><dl class="kv"><dt>FailedCreatePodSandBox</dt><dd>1 time, last 2027-01-01 23:28:18</dd></dl>
+<h4>Warnings</h4><dl class="kv"><dt>FailedCreatePodSandBox</dt><dd>1 time, last 2027-01-02 15:23:12</dd></dl>
 </div></details>
 <details class="app" id="w-kube-system-job-helm-install-traefik-crd" data-namespace="kube-system" data-group="Kubernetes and Rancher" data-state="Completed" data-release="No Helm release" data-node="" data-registry="docker.io">
 <summary><div><h3>helm-install-traefik-crd<span class="id">kube-system</span></h3><div class="by">Job, v0.13.3-build20260727</div></div>
@@ -644,7 +647,7 @@ footer{background:#111;color:#e9e6dd;padding:56px 0 64px}footer h2{color:#fff}fo
 
 
 <dt>Running now</dt><dd>no container</dd>
-<dt>First created</dt><dd>2027-01-01 23:28:17</dd>
+<dt>First created</dt><dd>2027-01-02 15:23:11</dd>
 <dt>Nodes</dt><dd>no running pod</dd>
 
 
@@ -656,7 +659,7 @@ footer{background:#111;color:#e9e6dd;padding:56px 0 64px}footer h2{color:#fff}fo
 
 <h4>Pods</h4>
 <div class="card few"><table><thead><tr><th>Pod</th><th>Node</th><th>Container, content and state</th></tr></thead><tbody>
-<tr><td>helm-install-traefik-crd-l28qd<small>Succeeded</small></td><td class="nw">node-1</td><td><div class="src">helm <span class="v soft nw" title="sha256:5425a2b4613d2458dbdff99218e8d487ebb59c20e7a941f061c0777070f0aac1">5425a2b4613d</span><small>docker.io/<wbr>rancher/<wbr>klipper-helm<wbr><span class="nw">:v0.13.3-build20260727</span></small><small>finished, started 2027-01-01 23:28:27</small></div></td></tr>
+<tr><td>helm-install-traefik-crd-trd4n<small>Succeeded</small></td><td class="nw">node-1</td><td><div class="src">helm <span class="v soft nw" title="sha256:5425a2b4613d2458dbdff99218e8d487ebb59c20e7a941f061c0777070f0aac1">5425a2b4613d</span><small>docker.io/<wbr>rancher/<wbr>klipper-helm<wbr><span class="nw">:v0.13.3-build20260727</span></small><small>finished, started 2027-01-02 15:23:28</small></div></td></tr>
 </tbody></table></div>
 
 
@@ -688,7 +691,7 @@ footer{background:#111;color:#e9e6dd;padding:56px 0 64px}footer h2{color:#fff}fo
 <dl class="kv"><dt>Reached through</dt><dd>no service</dd>
 <dt>Named in its settings</dt><dd>no service of this cluster. What config maps and secrets hold is not seen.</dd>
 <dt>Network policies</dt><dd>none</dd></dl>
-
+<h4>Warnings</h4><dl class="kv"><dt>FailedCreatePodSandBox</dt><dd>1 time, last 2027-01-02 15:23:12</dd></dl>
 </div></details>
 </div>
 <h3 class="space part-head">made-up-shop <span class="soft">6</span></h3>
@@ -701,7 +704,7 @@ footer{background:#111;color:#e9e6dd;padding:56px 0 64px}footer h2{color:#fff}fo
 
 
 <dt>Running now</dt><dd>no container</dd>
-<dt>First created</dt><dd>2027-01-01 23:28:24</dd>
+<dt>First created</dt><dd>2027-01-02 15:23:13</dd>
 <dt>Nodes</dt><dd>no running pod</dd>
 <dt>Schedule</dt><dd>15 3 * * *</dd>
 
@@ -741,9 +744,9 @@ footer{background:#111;color:#e9e6dd;padding:56px 0 64px}footer h2{color:#fff}fo
 <dt>State</dt><dd>Scaled to zero</dd>
 
 
-<dt>Workload revision</dt><dd>1, created 2027-01-01 23:28:24</dd>
+<dt>Workload revision</dt><dd>1, created 2027-01-02 15:23:13</dd>
 <dt>Running now</dt><dd>no container</dd>
-<dt>First created</dt><dd>2027-01-01 23:28:24</dd>
+<dt>First created</dt><dd>2027-01-02 15:23:13</dd>
 <dt>Nodes</dt><dd>no running pod</dd>
 
 
@@ -758,7 +761,7 @@ footer{background:#111;color:#e9e6dd;padding:56px 0 64px}footer h2{color:#fff}fo
 
 <h4>Revisions the cluster keeps</h4>
 <div class="card few"><table><thead><tr><th>Revision</th><th>Image and content</th><th>What is different</th><th class="r">Pods now</th></tr></thead><tbody>
-<tr><td>1<small>current</small><small class="nw">2027-01-01 23:28:24</small></td><td><div class="src"><span class="v">docker.io/<wbr>rancher/<wbr>mirrored-pause<wbr><span class="nw">:3.7</span></span> <span class="unk">content unknown</span><small>web</small></div></td><td><span class="unk">no older one is kept</span></td><td class="r v">0</td></tr>
+<tr><td>1<small>current</small><small class="nw">2027-01-02 15:23:13</small></td><td><div class="src"><span class="v">docker.io/<wbr>rancher/<wbr>mirrored-pause<wbr><span class="nw">:3.7</span></span> <span class="unk">content unknown</span><small>web</small></div></td><td><span class="unk">no older one is kept</span></td><td class="r v">0</td></tr>
 </tbody></table></div>
 
 <h4>Containers</h4>
@@ -786,9 +789,9 @@ footer{background:#111;color:#e9e6dd;padding:56px 0 64px}footer h2{color:#fff}fo
 <dt>State</dt><dd>Failed</dd>
 
 
-<dt>Workload revision</dt><dd>1, created 2027-01-01 23:28:23</dd>
+<dt>Workload revision</dt><dd>1, created 2027-01-02 15:23:13</dd>
 <dt>Running now</dt><dd>no container</dd>
-<dt>First created</dt><dd>2027-01-01 23:28:23</dd>
+<dt>First created</dt><dd>2027-01-02 15:23:13</dd>
 <dt>Nodes</dt><dd>no running pod</dd>
 
 
@@ -800,12 +803,12 @@ footer{background:#111;color:#e9e6dd;padding:56px 0 64px}footer h2{color:#fff}fo
 
 <h4>Pods</h4>
 <div class="card few"><table><thead><tr><th>Pod</th><th>Node</th><th>Container, content and state</th></tr></thead><tbody>
-<tr><td>broken-5fcfdc9b5f-jtj8v<small>Pending</small></td><td class="nw">node-1</td><td><div class="src">web <span class="unk">content unknown</span><small>localhost:1/<wbr>made-up/<wbr>no-such-image<wbr><span class="nw">:1</span></small><small>waiting: ImagePullBackOff</small></div></td></tr>
+<tr><td>broken-5fcfdc9b5f-sn6f5<small>Pending</small></td><td class="nw">node-1</td><td><div class="src">web <span class="unk">content unknown</span><small>localhost:1/<wbr>made-up/<wbr>no-such-image<wbr><span class="nw">:1</span></small><small>waiting: ImagePullBackOff</small></div></td></tr>
 </tbody></table></div>
 
 <h4>Revisions the cluster keeps</h4>
 <div class="card few"><table><thead><tr><th>Revision</th><th>Image and content</th><th>What is different</th><th class="r">Pods now</th></tr></thead><tbody>
-<tr><td>1<small>current</small><small class="nw">2027-01-01 23:28:23</small></td><td><div class="src"><span class="v">localhost:1/<wbr>made-up/<wbr>no-such-image<wbr><span class="nw">:1</span></span> <span class="unk">content unknown</span><small>web</small></div></td><td><span class="unk">no older one is kept</span></td><td class="r v">1</td></tr>
+<tr><td>1<small>current</small><small class="nw">2027-01-02 15:23:13</small></td><td><div class="src"><span class="v">localhost:1/<wbr>made-up/<wbr>no-such-image<wbr><span class="nw">:1</span></span> <span class="unk">content unknown</span><small>web</small></div></td><td><span class="unk">no older one is kept</span></td><td class="r v">1</td></tr>
 </tbody></table></div>
 
 <h4>Containers</h4>
@@ -824,7 +827,7 @@ footer{background:#111;color:#e9e6dd;padding:56px 0 64px}footer h2{color:#fff}fo
 <dl class="kv"><dt>Reached through</dt><dd>no service</dd>
 <dt>Named in its settings</dt><dd>no service of this cluster. What config maps and secrets hold is not seen.</dd>
 <dt>Network policies</dt><dd>none</dd></dl>
-<h4>Warnings</h4><dl class="kv"><dt>Failed</dt><dd>8 times, last 2027-01-01 23:29:09</dd></dl>
+<h4>Warnings</h4><dl class="kv"><dt>Failed</dt><dd>8 times, last 2027-01-02 15:23:56</dd></dl>
 </div></details>
 <details class="app" id="w-made-up-shop-deployment-shop" data-namespace="made-up-shop" data-group="Other workloads" data-state="Running" data-release="No Helm release" data-node="node-1" data-registry="docker.io">
 <summary><div><h3>shop<span class="id">made-up-shop</span></h3><div class="by">Deployment, 3.6</div></div>
@@ -833,9 +836,9 @@ footer{background:#111;color:#e9e6dd;padding:56px 0 64px}footer h2{color:#fff}fo
 <dt>State</dt><dd>Running</dd>
 
 <dt>Version it declares</dt><dd>7.7.7</dd>
-<dt>Workload revision</dt><dd>1, created 2027-01-01 23:28:23</dd>
+<dt>Workload revision</dt><dd>1, created 2027-01-02 15:23:13</dd>
 <dt>Running now</dt><dd><div><span class="v">docker.io/<wbr>rancher/<wbr>mirrored-pause<wbr><span class="nw">:3.6</span></span> <span class="v soft nw" title="sha256:74c4244427b7312c5b901fe0f67cbc53683d06f4f24c6faee65d4182bf0fa893">74c4244427b7</span></div></dd>
-<dt>First created</dt><dd>2027-01-01 23:28:23</dd>
+<dt>First created</dt><dd>2027-01-02 15:23:13</dd>
 <dt>Nodes</dt><dd><a href="#node-1">node-1</a></dd>
 
 
@@ -847,13 +850,13 @@ footer{background:#111;color:#e9e6dd;padding:56px 0 64px}footer h2{color:#fff}fo
 
 <h4>Pods</h4>
 <div class="card few"><table><thead><tr><th>Pod</th><th>Node</th><th>Container, content and state</th></tr></thead><tbody>
-<tr><td>shop-77655547bf-55m4d<small>Running, ready</small></td><td class="nw">node-1</td><td><div class="src">web <span class="v soft nw" title="sha256:74c4244427b7312c5b901fe0f67cbc53683d06f4f24c6faee65d4182bf0fa893">74c4244427b7</span><small>docker.io/<wbr>rancher/<wbr>mirrored-pause<wbr><span class="nw">:3.6</span></small><small>running, started 2027-01-01 23:28:26</small></div></td></tr>
-<tr><td>shop-77655547bf-phfvd<small>Running, ready</small></td><td class="nw">node-1</td><td><div class="src">web <span class="v soft nw" title="sha256:74c4244427b7312c5b901fe0f67cbc53683d06f4f24c6faee65d4182bf0fa893">74c4244427b7</span><small>docker.io/<wbr>rancher/<wbr>mirrored-pause<wbr><span class="nw">:3.6</span></small><small>running, started 2027-01-01 23:28:26</small></div></td></tr>
+<tr><td>shop-77655547bf-phcj6<small>Running, ready</small></td><td class="nw">node-1</td><td><div class="src">web <span class="v soft nw" title="sha256:74c4244427b7312c5b901fe0f67cbc53683d06f4f24c6faee65d4182bf0fa893">74c4244427b7</span><small>docker.io/<wbr>rancher/<wbr>mirrored-pause<wbr><span class="nw">:3.6</span></small><small>running, started 2027-01-02 15:23:17</small></div></td></tr>
+<tr><td>shop-77655547bf-qpmp6<small>Running, ready</small></td><td class="nw">node-1</td><td><div class="src">web <span class="v soft nw" title="sha256:74c4244427b7312c5b901fe0f67cbc53683d06f4f24c6faee65d4182bf0fa893">74c4244427b7</span><small>docker.io/<wbr>rancher/<wbr>mirrored-pause<wbr><span class="nw">:3.6</span></small><small>running, started 2027-01-02 15:23:17</small></div></td></tr>
 </tbody></table></div>
 
 <h4>Revisions the cluster keeps</h4>
 <div class="card few"><table><thead><tr><th>Revision</th><th>Image and content</th><th>What is different</th><th class="r">Pods now</th></tr></thead><tbody>
-<tr><td>1<small>current</small><small class="nw">2027-01-01 23:28:23</small></td><td><div class="src"><span class="v">docker.io/<wbr>rancher/<wbr>mirrored-pause<wbr><span class="nw">:3.6</span></span> <span class="v soft nw" title="sha256:74c4244427b7312c5b901fe0f67cbc53683d06f4f24c6faee65d4182bf0fa893">74c4244427b7</span> <small>web</small></div></td><td><span class="unk">no older one is kept</span></td><td class="r v">2</td></tr>
+<tr><td>1<small>current</small><small class="nw">2027-01-02 15:23:13</small></td><td><div class="src"><span class="v">docker.io/<wbr>rancher/<wbr>mirrored-pause<wbr><span class="nw">:3.6</span></span> <span class="v soft nw" title="sha256:74c4244427b7312c5b901fe0f67cbc53683d06f4f24c6faee65d4182bf0fa893">74c4244427b7</span> <small>web</small></div></td><td><span class="unk">no older one is kept</span></td><td class="r v">2</td></tr>
 </tbody></table></div>
 
 <h4>Containers</h4>
@@ -875,7 +878,7 @@ footer{background:#111;color:#e9e6dd;padding:56px 0 64px}footer h2{color:#fff}fo
 
 <h4>Network</h4>
 <dl class="kv"><dt>Reached through</dt><dd>made-up-shop/shop<br>Ingress made-up-shop/shop-tls<br>Ingress made-up-shop/shop<br>Port on every node made-up-shop/shop</dd>
-<dt>Named in its settings</dt><dd><div class="src">made-up-shop/stock <span class="soft">variable STOCK_URL</span><div class="way"><div class="src"><a href="#w-made-up-shop-deployment-stock">stock-68cb96f98-fq7kb</a><small><a href="#node-1">node-1</a></small></div></div></div></dd>
+<dt>Named in its settings</dt><dd><div class="src">made-up-shop/stock <span class="soft">variable STOCK_URL</span><div class="way"><div class="src"><a href="#w-made-up-shop-deployment-stock">stock-5dd9c669b7-w8qxk</a><small><a href="#node-1">node-1</a></small></div></div></div></dd>
 <dt>Network policies</dt><dd>shop (ingress)</dd></dl>
 
 </div></details>
@@ -886,9 +889,9 @@ footer{background:#111;color:#e9e6dd;padding:56px 0 64px}footer h2{color:#fff}fo
 <dt>State</dt><dd>Running</dd>
 
 
-<dt>Workload revision</dt><dd>3, created 2027-01-01 23:28:31</dd>
+<dt>Workload revision</dt><dd>3, created 2027-01-02 15:23:20</dd>
 <dt>Running now</dt><dd><div><span class="v">docker.io/<wbr>rancher/<wbr>mirrored-pause<wbr><span class="nw">:3.6</span></span> <span class="v soft nw" title="sha256:74c4244427b7312c5b901fe0f67cbc53683d06f4f24c6faee65d4182bf0fa893">74c4244427b7</span></div></dd>
-<dt>First created</dt><dd>2027-01-01 23:28:23</dd>
+<dt>First created</dt><dd>2027-01-02 15:23:13</dd>
 <dt>Nodes</dt><dd><a href="#node-1">node-1</a></dd>
 
 
@@ -900,14 +903,14 @@ footer{background:#111;color:#e9e6dd;padding:56px 0 64px}footer h2{color:#fff}fo
 
 <h4>Pods</h4>
 <div class="card few"><table><thead><tr><th>Pod</th><th>Node</th><th>Container, content and state</th></tr></thead><tbody>
-<tr><td>stock-68cb96f98-fq7kb<small>Running, ready</small></td><td class="nw">node-1</td><td><div class="src">web <span class="v soft nw" title="sha256:74c4244427b7312c5b901fe0f67cbc53683d06f4f24c6faee65d4182bf0fa893">74c4244427b7</span><small>docker.io/<wbr>rancher/<wbr>mirrored-pause<wbr><span class="nw">:3.6</span></small><small>running, started 2027-01-01 23:28:34</small></div></td></tr>
+<tr><td>stock-5dd9c669b7-w8qxk<small>Running, ready</small></td><td class="nw">node-1</td><td><div class="src">web <span class="v soft nw" title="sha256:74c4244427b7312c5b901fe0f67cbc53683d06f4f24c6faee65d4182bf0fa893">74c4244427b7</span><small>docker.io/<wbr>rancher/<wbr>mirrored-pause<wbr><span class="nw">:3.6</span></small><small>running, started 2027-01-02 15:23:21</small></div></td></tr>
 </tbody></table></div>
 
 <h4>Revisions the cluster keeps</h4>
 <div class="card few"><table><thead><tr><th>Revision</th><th>Image and content</th><th>What is different</th><th class="r">Pods now</th></tr></thead><tbody>
-<tr><td>3<small>current</small><small class="nw">2027-01-01 23:28:31</small></td><td><div class="src"><span class="v">docker.io/<wbr>rancher/<wbr>mirrored-pause<wbr><span class="nw">:3.6</span></span> <span class="v soft nw" title="sha256:74c4244427b7312c5b901fe0f67cbc53683d06f4f24c6faee65d4182bf0fa893">74c4244427b7</span> <small>web</small></div></td><td><div>restart asked for, 2027-01-01 23:28:31 UTC</div><small>against revision 2</small></td><td class="r v">1</td></tr>
-<tr><td>2<small class="nw">2027-01-01 23:28:28</small></td><td><div class="src"><span class="v">docker.io/<wbr>rancher/<wbr>mirrored-pause<wbr><span class="nw">:3.6</span></span> <span class="unk">content unknown</span><small>web</small></div></td><td><div>image</div><small>against revision 1</small></td><td class="r v">0</td></tr>
-<tr><td>1<small class="nw">2027-01-01 23:28:23</small></td><td><div class="src"><span class="v">docker.io/<wbr>rancher/<wbr>mirrored-pause<wbr><span class="nw">:3.7</span></span> <span class="unk">content unknown</span><small>web</small></div></td><td><span class="unk">no older one is kept</span></td><td class="r v">0</td></tr>
+<tr><td>3<small>current</small><small class="nw">2027-01-02 15:23:20</small></td><td><div class="src"><span class="v">docker.io/<wbr>rancher/<wbr>mirrored-pause<wbr><span class="nw">:3.6</span></span> <span class="v soft nw" title="sha256:74c4244427b7312c5b901fe0f67cbc53683d06f4f24c6faee65d4182bf0fa893">74c4244427b7</span> <small>web</small></div></td><td><div>restart asked for, 2027-01-02 15:23:20 UTC</div><small>against revision 2</small></td><td class="r v">1</td></tr>
+<tr><td>2<small class="nw">2027-01-02 15:23:19</small></td><td><div class="src"><span class="v">docker.io/<wbr>rancher/<wbr>mirrored-pause<wbr><span class="nw">:3.6</span></span> <span class="unk">content unknown</span><small>web</small></div></td><td><div>image</div><small>against revision 1</small></td><td class="r v">0</td></tr>
+<tr><td>1<small class="nw">2027-01-02 15:23:13</small></td><td><div class="src"><span class="v">docker.io/<wbr>rancher/<wbr>mirrored-pause<wbr><span class="nw">:3.7</span></span> <span class="unk">content unknown</span><small>web</small></div></td><td><span class="unk">no older one is kept</span></td><td class="r v">0</td></tr>
 </tbody></table></div>
 
 <h4>Containers</h4>
@@ -935,9 +938,9 @@ footer{background:#111;color:#e9e6dd;padding:56px 0 64px}footer h2{color:#fff}fo
 <dt>State</dt><dd>Running</dd>
 
 
-<dt>Workload revision</dt><dd>1, created 2027-01-01 23:28:24</dd>
+<dt>Workload revision</dt><dd>1, created 2027-01-02 15:23:13</dd>
 <dt>Running now</dt><dd><div><span class="v">docker.io/<wbr>rancher/<wbr>mirrored-pause<wbr><span class="nw">:3.6</span></span> <span class="v soft nw" title="sha256:74c4244427b7312c5b901fe0f67cbc53683d06f4f24c6faee65d4182bf0fa893">74c4244427b7</span></div></dd>
-<dt>First created</dt><dd>2027-01-01 23:28:24</dd>
+<dt>First created</dt><dd>2027-01-02 15:23:13</dd>
 <dt>Nodes</dt><dd><a href="#node-1">node-1</a></dd>
 
 
@@ -949,13 +952,13 @@ footer{background:#111;color:#e9e6dd;padding:56px 0 64px}footer h2{color:#fff}fo
 
 <h4>Pods</h4>
 <div class="card few"><table><thead><tr><th>Pod</th><th>Node</th><th>Container, content and state</th></tr></thead><tbody>
-<tr><td>queue-0<small>Running, ready</small></td><td class="nw">node-1</td><td><div class="src">web <span class="v soft nw" title="sha256:74c4244427b7312c5b901fe0f67cbc53683d06f4f24c6faee65d4182bf0fa893">74c4244427b7</span><small>docker.io/<wbr>rancher/<wbr>mirrored-pause<wbr><span class="nw">:3.6</span></small><small>running, started 2027-01-01 23:28:45</small></div></td></tr>
-<tr><td>queue-1<small>Running, ready</small></td><td class="nw">node-1</td><td><div class="src">web <span class="v soft nw" title="sha256:74c4244427b7312c5b901fe0f67cbc53683d06f4f24c6faee65d4182bf0fa893">74c4244427b7</span><small>docker.io/<wbr>rancher/<wbr>mirrored-pause<wbr><span class="nw">:3.6</span></small><small>running, started 2027-01-01 23:28:50</small></div></td></tr>
+<tr><td>queue-0<small>Running, ready</small></td><td class="nw">node-1</td><td><div class="src">web <span class="v soft nw" title="sha256:74c4244427b7312c5b901fe0f67cbc53683d06f4f24c6faee65d4182bf0fa893">74c4244427b7</span><small>docker.io/<wbr>rancher/<wbr>mirrored-pause<wbr><span class="nw">:3.6</span></small><small>running, started 2027-01-02 15:23:36</small></div></td></tr>
+<tr><td>queue-1<small>Running, ready</small></td><td class="nw">node-1</td><td><div class="src">web <span class="v soft nw" title="sha256:74c4244427b7312c5b901fe0f67cbc53683d06f4f24c6faee65d4182bf0fa893">74c4244427b7</span><small>docker.io/<wbr>rancher/<wbr>mirrored-pause<wbr><span class="nw">:3.6</span></small><small>running, started 2027-01-02 15:23:42</small></div></td></tr>
 </tbody></table></div>
 
 <h4>Revisions the cluster keeps</h4>
 <div class="card few"><table><thead><tr><th>Revision</th><th>Image and content</th><th>What is different</th><th class="r">Pods now</th></tr></thead><tbody>
-<tr><td>1<small>current</small><small class="nw">2027-01-01 23:28:24</small></td><td><div class="src"><span class="v">docker.io/<wbr>rancher/<wbr>mirrored-pause<wbr><span class="nw">:3.6</span></span> <span class="v soft nw" title="sha256:74c4244427b7312c5b901fe0f67cbc53683d06f4f24c6faee65d4182bf0fa893">74c4244427b7</span> <small>web</small></div></td><td><span class="unk">no older one is kept</span></td><td class="r v">2</td></tr>
+<tr><td>1<small>current</small><small class="nw">2027-01-02 15:23:13</small></td><td><div class="src"><span class="v">docker.io/<wbr>rancher/<wbr>mirrored-pause<wbr><span class="nw">:3.6</span></span> <span class="v soft nw" title="sha256:74c4244427b7312c5b901fe0f67cbc53683d06f4f24c6faee65d4182bf0fa893">74c4244427b7</span> <small>web</small></div></td><td><span class="unk">no older one is kept</span></td><td class="r v">2</td></tr>
 </tbody></table></div>
 
 <h4>Containers</h4>
@@ -995,7 +998,7 @@ footer{background:#111;color:#e9e6dd;padding:56px 0 64px}footer h2{color:#fff}fo
 <h2>Wide access</h2>
 <p>Workloads whose settings reach beyond their own pods: to the node, or to everything in a namespace or in the cluster. Many parts of Kubernetes need this. Those that run now come first.</p>
 <div class="card"><table><thead><tr><th>Workload</th><th>State</th><th>On the node</th><th>In the cluster</th></tr></thead><tbody>
-<tr><td><a href="#w-kube-system-daemonset-svclb-traefik-10325896">svclb-traefik-10325896</a><small>kube-system, DaemonSet</small></td><td class="nw">running</td><td><div>gets NET_ADMIN (containers lb-tcp-80, lb-tcp-443)</div></td><td></td></tr>
+<tr><td><a href="#w-kube-system-daemonset-svclb-traefik-12b7e890">svclb-traefik-12b7e890</a><small>kube-system, DaemonSet</small></td><td class="nw">running</td><td><div>gets NET_ADMIN (containers lb-tcp-80, lb-tcp-443)</div></td><td></td></tr>
 <tr><td><a href="#w-kube-system-job-helm-install-traefik">helm-install-traefik</a><small>kube-system, Job</small></td><td class="nw">completed</td><td></td><td><div>cluster-admin, in all namespaces</div></td></tr>
 <tr><td><a href="#w-kube-system-job-helm-install-traefik-crd">helm-install-traefik-crd</a><small>kube-system, Job</small></td><td class="nw">completed</td><td></td><td><div>cluster-admin, in all namespaces</div></td></tr>
 </tbody></table></div>
@@ -1006,11 +1009,11 @@ footer{background:#111;color:#e9e6dd;padding:56px 0 64px}footer h2{color:#fff}fo
 <h2>Configured ingress routes</h2>
 <p>Ingress: 2 routes, IngressRoute: 1 route, Load balancer: 1 route, Port on every node: 1 route. Several may lead to the same workload. Whether they can be reached from outside is not known. Host names are counted, not shown.</p>
 <div class="card"><table><thead><tr><th>Name</th><th>Kind</th><th>Ports</th><th class="r">Host names</th><th>Leads to</th></tr></thead><tbody>
-<tr><td>traefik<small>kube-system</small></td><td>Load balancer</td><td class="v"><div>80, on every node 31772</div><div>443, on every node 30264</div><small>without a host name: a visitor gets one until 2028-01-01, RSA 2048, self-signed, TLS 1.3, TLS_AES_128_GCM_SHA256, key exchange X25519MLKEM768 (post-quantum)</small><small>accepts TLS 1.3, TLS 1.2; no old cipher suite; post-quantum key exchange accepted, not required</small></td><td class="r v">0</td><td><a href="#w-kube-system-deployment-traefik">traefik</a></td></tr>
-<tr><td>shop-tls<small>made-up-shop</small></td><td>Ingress<small>traefik</small></td><td class="v"><small>TLS set here</small><small>certificate until 2027-03-02</small><small>1 certificate that cert-manager does not list, end not known</small><small>a visitor gets one until 2027-02-03, RSA 2048, self-signed, TLS 1.3, TLS_AES_128_GCM_SHA256, key exchange X25519MLKEM768 (post-quantum)</small><small>accepts TLS 1.3, TLS 1.2; no old cipher suite; post-quantum key exchange accepted, not required</small><small>a visitor gets one until 2027-03-02, RSA 3072, not a public issuer this tool knows, TLS 1.3, TLS_AES_128_GCM_SHA256, key exchange X25519MLKEM768 (post-quantum)</small><small>accepts TLS 1.3, TLS 1.2; no old cipher suite; post-quantum key exchange accepted, not required</small></td><td class="r v">2</td><td><a href="#w-made-up-shop-deployment-shop">shop</a></td></tr>
-<tr><td>shop<small>made-up-shop</small></td><td>Ingress</td><td class="v"><small>a visitor gets one until 2028-01-01, RSA 2048, self-signed, TLS 1.3, TLS_AES_128_GCM_SHA256, key exchange X25519MLKEM768 (post-quantum)</small><small>accepts TLS 1.3, TLS 1.2; no old cipher suite; post-quantum key exchange accepted, not required</small></td><td class="r v">1</td><td><a href="#w-made-up-shop-deployment-shop">shop</a></td></tr>
+<tr><td>traefik<small>kube-system</small></td><td>Load balancer</td><td class="v"><div>80, on every node 31553</div><div>443, on every node 31385</div><small>without a host name: a visitor gets one until 2028-01-02, RSA 2048, self-signed, TLS 1.3, TLS_AES_128_GCM_SHA256, key exchange X25519MLKEM768 (post-quantum)</small><small>accepts TLS 1.3, TLS 1.2; no old cipher suite; post-quantum key exchange accepted, not required</small></td><td class="r v">0</td><td><a href="#w-kube-system-deployment-traefik">traefik</a></td></tr>
+<tr><td>shop-tls<small>made-up-shop</small></td><td>Ingress<small>traefik</small></td><td class="v"><small>TLS set here</small><small>certificate until 2027-03-03</small><small>1 certificate that cert-manager does not list, end not known</small><small>a visitor gets one until 2027-02-04, RSA 2048, self-signed, TLS 1.3, TLS_AES_128_GCM_SHA256, key exchange X25519MLKEM768 (post-quantum)</small><small>accepts TLS 1.3, TLS 1.2; no old cipher suite; post-quantum key exchange accepted, not required</small><small>a visitor gets one until 2027-03-03, RSA 3072, not a public issuer this tool knows, TLS 1.3, TLS_AES_128_GCM_SHA256, key exchange X25519MLKEM768 (post-quantum)</small><small>accepts TLS 1.3, TLS 1.2; no old cipher suite; post-quantum key exchange accepted, not required</small></td><td class="r v">2</td><td><a href="#w-made-up-shop-deployment-shop">shop</a></td></tr>
+<tr><td>shop<small>made-up-shop</small></td><td>Ingress</td><td class="v"><small>a visitor gets one until 2028-01-02, RSA 2048, self-signed, TLS 1.3, TLS_AES_128_GCM_SHA256, key exchange X25519MLKEM768 (post-quantum)</small><small>accepts TLS 1.3, TLS 1.2; no old cipher suite; post-quantum key exchange accepted, not required</small></td><td class="r v">1</td><td><a href="#w-made-up-shop-deployment-shop">shop</a></td></tr>
 <tr><td>shop<small>made-up-shop</small></td><td>Port on every node</td><td class="v"><div>80, on every node 30123</div></td><td class="r v">0</td><td><a href="#w-made-up-shop-deployment-shop">shop</a></td></tr>
-<tr><td>stock-route<small>made-up-shop</small></td><td>IngressRoute<small>traefik</small></td><td class="v"><div>websecure</div><small>TLS set here</small><small>certificate until 2027-01-21</small><small>the name leads nowhere from the computer that made this report</small></td><td class="r v">1</td><td><a href="#w-made-up-shop-deployment-stock">stock</a></td></tr>
+<tr><td>stock-route<small>made-up-shop</small></td><td>IngressRoute<small>traefik</small></td><td class="v"><div>websecure</div><small>TLS set here</small><small>certificate until 2027-01-22</small><small>the name leads nowhere from the computer that made this report</small></td><td class="r v">1</td><td><a href="#w-made-up-shop-deployment-stock">stock</a></td></tr>
 </tbody></table></div>
 </section>
 
@@ -1018,14 +1021,14 @@ footer{background:#111;color:#e9e6dd;padding:56px 0 64px}footer h2{color:#fff}fo
 <h2>Services</h2>
 <p>The pods are those that the cluster lists behind the service (EndpointSlice), with the node they run on and the storage they have.</p>
 <div class="card"><table><thead><tr><th>Service</th><th>Type</th><th>Ports</th><th class="r">Ready</th><th>Workloads</th><th>Pods behind it</th></tr></thead><tbody>
-<tr><td>cert-manager<small>cert-manager</small></td><td>ClusterIP</td><td class="v"><div>9402</div></td><td class="r v">1</td><td><a href="#w-cert-manager-deployment-cert-manager">cert-manager</a></td><td><div class="src"><a href="#w-cert-manager-deployment-cert-manager">cert-manager-ffbf48d94-gngv7</a><small><a href="#node-1">node-1</a></small></div></td></tr>
-<tr><td>cert-manager-cainjector<small>cert-manager</small></td><td>ClusterIP</td><td class="v"><div>9402</div></td><td class="r v">1</td><td><a href="#w-cert-manager-deployment-cert-manager-cainjector">cert-manager-cainjector</a></td><td><div class="src"><a href="#w-cert-manager-deployment-cert-manager-cainjector">cert-manager-cainjector-5ddf9bcd6d-5qlc5</a><small><a href="#node-1">node-1</a></small></div></td></tr>
-<tr><td>cert-manager-webhook<small>cert-manager</small></td><td>ClusterIP</td><td class="v"><div>443</div><div>9402</div></td><td class="r v">1</td><td><a href="#w-cert-manager-deployment-cert-manager-webhook">cert-manager-webhook</a></td><td><div class="src"><a href="#w-cert-manager-deployment-cert-manager-webhook">cert-manager-webhook-9d9f4557f-8pwkg</a><small><a href="#node-1">node-1</a></small></div></td></tr>
+<tr><td>cert-manager<small>cert-manager</small></td><td>ClusterIP</td><td class="v"><div>9402</div></td><td class="r v">1</td><td><a href="#w-cert-manager-deployment-cert-manager">cert-manager</a></td><td><div class="src"><a href="#w-cert-manager-deployment-cert-manager">cert-manager-ffbf48d94-vn25v</a><small><a href="#node-1">node-1</a></small></div></td></tr>
+<tr><td>cert-manager-cainjector<small>cert-manager</small></td><td>ClusterIP</td><td class="v"><div>9402</div></td><td class="r v">1</td><td><a href="#w-cert-manager-deployment-cert-manager-cainjector">cert-manager-cainjector</a></td><td><div class="src"><a href="#w-cert-manager-deployment-cert-manager-cainjector">cert-manager-cainjector-5ddf9bcd6d-p4flm</a><small><a href="#node-1">node-1</a></small></div></td></tr>
+<tr><td>cert-manager-webhook<small>cert-manager</small></td><td>ClusterIP</td><td class="v"><div>443</div><div>9402</div></td><td class="r v">1</td><td><a href="#w-cert-manager-deployment-cert-manager-webhook">cert-manager-webhook</a></td><td><div class="src"><a href="#w-cert-manager-deployment-cert-manager-webhook">cert-manager-webhook-9d9f4557f-f8m27</a><small><a href="#node-1">node-1</a></small></div></td></tr>
 <tr><td>kubernetes<small>default</small></td><td>ClusterIP</td><td class="v"><div>443</div></td><td class="r v">1</td><td><span class="unk">none</span></td><td><span class="unk">addresses that are no pods</span></td></tr>
-<tr><td>kube-dns<small>kube-system</small></td><td>ClusterIP</td><td class="v"><div>53 UDP</div><div>53</div><div>9153</div></td><td class="r v">1</td><td><a href="#w-kube-system-deployment-coredns">coredns</a></td><td><div class="src"><a href="#w-kube-system-deployment-coredns">coredns-c5fdd76cf-vpsdm</a><small><a href="#node-1">node-1</a></small></div></td></tr>
-<tr><td>traefik<small>kube-system</small></td><td>LoadBalancer</td><td class="v"><div>80, on every node 31772</div><div>443, on every node 30264</div></td><td class="r v">1</td><td><a href="#w-kube-system-deployment-traefik">traefik</a></td><td><div class="src"><a href="#w-kube-system-deployment-traefik">traefik-697644c477-nbcqz</a><small><a href="#node-1">node-1</a></small></div></td></tr>
-<tr><td>shop<small>made-up-shop</small></td><td>NodePort</td><td class="v"><div>80, on every node 30123</div></td><td class="r v">2</td><td><a href="#w-made-up-shop-deployment-shop">shop</a></td><td><div class="src"><a href="#w-made-up-shop-deployment-shop">shop-77655547bf-55m4d</a><small><a href="#node-1">node-1</a></small></div><div class="src"><a href="#w-made-up-shop-deployment-shop">shop-77655547bf-phfvd</a><small><a href="#node-1">node-1</a></small></div></td></tr>
-<tr><td>stock<small>made-up-shop</small></td><td>ClusterIP</td><td class="v"><div>80</div></td><td class="r v">1</td><td><a href="#w-made-up-shop-deployment-stock">stock</a></td><td><div class="src"><a href="#w-made-up-shop-deployment-stock">stock-68cb96f98-fq7kb</a><small><a href="#node-1">node-1</a></small></div></td></tr>
+<tr><td>kube-dns<small>kube-system</small></td><td>ClusterIP</td><td class="v"><div>53 UDP</div><div>53</div><div>9153</div></td><td class="r v">1</td><td><a href="#w-kube-system-deployment-coredns">coredns</a></td><td><div class="src"><a href="#w-kube-system-deployment-coredns">coredns-c5fdd76cf-bhgns</a><small><a href="#node-1">node-1</a></small></div></td></tr>
+<tr><td>traefik<small>kube-system</small></td><td>LoadBalancer</td><td class="v"><div>80, on every node 31553</div><div>443, on every node 31385</div></td><td class="r v">1</td><td><a href="#w-kube-system-deployment-traefik">traefik</a></td><td><div class="src"><a href="#w-kube-system-deployment-traefik">traefik-697644c477-8qpkd</a><small><a href="#node-1">node-1</a></small></div></td></tr>
+<tr><td>shop<small>made-up-shop</small></td><td>NodePort</td><td class="v"><div>80, on every node 30123</div></td><td class="r v">2</td><td><a href="#w-made-up-shop-deployment-shop">shop</a></td><td><div class="src"><a href="#w-made-up-shop-deployment-shop">shop-77655547bf-phcj6</a><small><a href="#node-1">node-1</a></small></div><div class="src"><a href="#w-made-up-shop-deployment-shop">shop-77655547bf-qpmp6</a><small><a href="#node-1">node-1</a></small></div></td></tr>
+<tr><td>stock<small>made-up-shop</small></td><td>ClusterIP</td><td class="v"><div>80</div></td><td class="r v">1</td><td><a href="#w-made-up-shop-deployment-stock">stock</a></td><td><div class="src"><a href="#w-made-up-shop-deployment-stock">stock-5dd9c669b7-w8qxk</a><small><a href="#node-1">node-1</a></small></div></td></tr>
 </tbody></table></div>
 </section>
 
@@ -1033,7 +1036,7 @@ footer{background:#111;color:#e9e6dd;padding:56px 0 64px}footer h2{color:#fff}fo
 <h2>Network policies</h2>
 <p>A cluster keeps no older rules. It counts how often they were changed.</p>
 <div class="card"><table><thead><tr><th>Policy</th><th>Direction</th><th>Last changed (UTC)</th><th class="r">Changes of the rules</th><th>Is about</th></tr></thead><tbody>
-<tr><td>shop<small>made-up-shop</small></td><td>ingress</td><td class="v nw">2027-01-01 23:28:23</td><td class="r v">0</td><td><a href="#w-made-up-shop-deployment-shop">shop</a></td></tr>
+<tr><td>shop<small>made-up-shop</small></td><td>ingress</td><td class="v nw">2027-01-02 15:23:13</td><td class="r v">0</td><td><a href="#w-made-up-shop-deployment-shop">shop</a></td></tr>
 </tbody></table></div>
 </section>
 
@@ -1049,28 +1052,28 @@ footer{background:#111;color:#e9e6dd;padding:56px 0 64px}footer h2{color:#fff}fo
 <h2>Config maps</h2>
 <p>Every change gives a new version. The number itself means nothing: it is the same or it is not. A code stands for the content: the same code in two clusters is the same content. The content is not here.</p>
 <div class="card"><table><thead><tr><th>Name</th><th>Version</th><th>Last changed (UTC)</th><th>Code, and names in it</th><th>Used by</th></tr></thead><tbody>
-<tr><td>kube-root-ca.<wbr>crt<small>cert-manager</small></td><td class="v">434</td><td class="v nw">2027-01-01 23:28:18</td><td><span class="v soft nw" title="sha256:e246fe52e41135eb1393730719517a9819ae57e33dea37a845b084f92755af0c">e246fe52e411</span><small>ca.<wbr>crt</small></td><td><span class="unk">no workload names it</span></td></tr>
-<tr><td>kube-root-ca.<wbr>crt<small>default</small></td><td class="v">326</td><td class="v nw">2027-01-01 23:28:16</td><td><span class="v soft nw" title="sha256:e246fe52e41135eb1393730719517a9819ae57e33dea37a845b084f92755af0c">e246fe52e411</span><small>ca.<wbr>crt</small></td><td><span class="unk">no workload names it</span></td></tr>
-<tr><td>kube-root-ca.<wbr>crt<small>kube-node-lease</small></td><td class="v">340</td><td class="v nw">2027-01-01 23:28:16</td><td><span class="v soft nw" title="sha256:e246fe52e41135eb1393730719517a9819ae57e33dea37a845b084f92755af0c">e246fe52e411</span><small>ca.<wbr>crt</small></td><td><span class="unk">no workload names it</span></td></tr>
-<tr><td>kube-root-ca.<wbr>crt<small>kube-public</small></td><td class="v">345</td><td class="v nw">2027-01-01 23:28:16</td><td><span class="v soft nw" title="sha256:e246fe52e41135eb1393730719517a9819ae57e33dea37a845b084f92755af0c">e246fe52e411</span><small>ca.<wbr>crt</small></td><td><span class="unk">no workload names it</span></td></tr>
-<tr><td>chart-content-traefik<small>kube-system</small></td><td class="v">396</td><td class="v nw">2027-01-01 23:28:17</td><td><span class="v soft nw" title="sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855">e3b0c44298fc</span><small></small></td><td><a href="#w-kube-system-job-helm-install-traefik">helm-install-traefik</a></td></tr>
-<tr><td>chart-content-traefik-crd<small>kube-system</small></td><td class="v">397</td><td class="v nw">2027-01-01 23:28:17</td><td><span class="v soft nw" title="sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855">e3b0c44298fc</span><small></small></td><td><a href="#w-kube-system-job-helm-install-traefik-crd">helm-install-traefik-crd</a></td></tr>
-<tr><td>cluster-dns<small>kube-system</small></td><td class="v">262</td><td class="v nw">2027-01-01 23:28:12</td><td><span class="v soft nw" title="sha256:b7f42ddaae5c0910cd480951e4a778889fcb2297ff052bbc342dca4517a25bfa">b7f42ddaae5c</span><small>clusterDNS, clusterDomain</small></td><td><span class="unk">no workload names it</span></td></tr>
-<tr><td>coredns<small>kube-system</small></td><td class="v">298</td><td class="v nw">2027-01-01 23:28:14</td><td><span class="v soft nw" title="sha256:d9ea11bd5e6a5770adff4eaa7487abfec9a0023935696fa79cc0436dc4f37f79">d9ea11bd5e6a</span><small>Corefile, NodeHosts</small></td><td><a href="#w-kube-system-deployment-coredns">coredns</a></td></tr>
+<tr><td>kube-root-ca.<wbr>crt<small>cert-manager</small></td><td class="v">436</td><td class="v nw">2027-01-02 15:23:12</td><td><span class="v soft nw" title="sha256:830cc60dc5fd35a3d1f60e4e7513acd7dc154afc636d913a96c43ed406661768">830cc60dc5fd</span><small>ca.<wbr>crt</small></td><td><span class="unk">no workload names it</span></td></tr>
+<tr><td>kube-root-ca.<wbr>crt<small>default</small></td><td class="v">322</td><td class="v nw">2027-01-02 15:23:11</td><td><span class="v soft nw" title="sha256:830cc60dc5fd35a3d1f60e4e7513acd7dc154afc636d913a96c43ed406661768">830cc60dc5fd</span><small>ca.<wbr>crt</small></td><td><span class="unk">no workload names it</span></td></tr>
+<tr><td>kube-root-ca.<wbr>crt<small>kube-node-lease</small></td><td class="v">325</td><td class="v nw">2027-01-02 15:23:11</td><td><span class="v soft nw" title="sha256:830cc60dc5fd35a3d1f60e4e7513acd7dc154afc636d913a96c43ed406661768">830cc60dc5fd</span><small>ca.<wbr>crt</small></td><td><span class="unk">no workload names it</span></td></tr>
+<tr><td>kube-root-ca.<wbr>crt<small>kube-public</small></td><td class="v">326</td><td class="v nw">2027-01-02 15:23:11</td><td><span class="v soft nw" title="sha256:830cc60dc5fd35a3d1f60e4e7513acd7dc154afc636d913a96c43ed406661768">830cc60dc5fd</span><small>ca.<wbr>crt</small></td><td><span class="unk">no workload names it</span></td></tr>
+<tr><td>chart-content-traefik<small>kube-system</small></td><td class="v">365</td><td class="v nw">2027-01-02 15:23:11</td><td><span class="v soft nw" title="sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855">e3b0c44298fc</span><small></small></td><td><a href="#w-kube-system-job-helm-install-traefik">helm-install-traefik</a></td></tr>
+<tr><td>chart-content-traefik-crd<small>kube-system</small></td><td class="v">366</td><td class="v nw">2027-01-02 15:23:11</td><td><span class="v soft nw" title="sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855">e3b0c44298fc</span><small></small></td><td><a href="#w-kube-system-job-helm-install-traefik-crd">helm-install-traefik-crd</a></td></tr>
+<tr><td>cluster-dns<small>kube-system</small></td><td class="v">264</td><td class="v nw">2027-01-02 15:23:08</td><td><span class="v soft nw" title="sha256:b7f42ddaae5c0910cd480951e4a778889fcb2297ff052bbc342dca4517a25bfa">b7f42ddaae5c</span><small>clusterDNS, clusterDomain</small></td><td><span class="unk">no workload names it</span></td></tr>
+<tr><td>coredns<small>kube-system</small></td><td class="v">298</td><td class="v nw">2027-01-02 15:23:09</td><td><span class="v soft nw" title="sha256:d9ea11bd5e6a5770adff4eaa7487abfec9a0023935696fa79cc0436dc4f37f79">d9ea11bd5e6a</span><small>Corefile, NodeHosts</small></td><td><a href="#w-kube-system-deployment-coredns">coredns</a></td></tr>
 <tr><td>coredns-custom<small>kube-system</small></td><td class="v"><span class="unk">not in the cluster</span></td><td class="v nw">unknown</td><td><span class="unk">not read</span></td><td><a href="#w-kube-system-deployment-coredns">coredns</a></td></tr>
-<tr><td>extension-apiserver-authentication<small>kube-system</small></td><td class="v">28</td><td class="v nw">2027-01-01 23:28:07</td><td><span class="v soft nw" title="sha256:a0a76da94ee61c366b471a1543adbf66f3eaa5b864afa60e0212681506bb80fc">a0a76da94ee6</span><small>client-ca-file, requestheader-allowed-names, requestheader-client-ca-file, requestheader-extra-headers-prefix, requestheader-group-headers, requestheader-username-headers</small></td><td><span class="unk">no workload names it</span></td></tr>
-<tr><td>kube-apiserver-legacy-service-account-token-tracking<small>kube-system</small></td><td class="v">16</td><td class="v nw">2027-01-01 23:28:07</td><td><span class="v soft nw" title="sha256:b4a7b4d9be36934db1f9935ce70546242821a701a08f289fadbf2cc4623691a2">b4a7b4d9be36</span><small>since</small></td><td><span class="unk">no workload names it</span></td></tr>
-<tr><td>kube-root-ca.<wbr>crt<small>kube-system</small></td><td class="v">352</td><td class="v nw">2027-01-01 23:28:16</td><td><span class="v soft nw" title="sha256:e246fe52e41135eb1393730719517a9819ae57e33dea37a845b084f92755af0c">e246fe52e411</span><small>ca.<wbr>crt</small></td><td><span class="unk">no workload names it</span></td></tr>
-<tr><td>local-path-config<small>kube-system</small></td><td class="v">307</td><td class="v nw">2027-01-01 23:28:15</td><td><span class="v soft nw" title="sha256:2f6b9585a72850f7f17e18477c29b1d75cf9a0da16fc695bd298a5b2f99ea166">2f6b9585a728</span><small>config.<wbr>json, helperPod.<wbr>yaml, setup, teardown</small></td><td><a href="#w-kube-system-deployment-local-path-provisioner">local-path-provisioner</a></td></tr>
-<tr><td>kube-root-ca.<wbr>crt<small>made-up-shop</small></td><td class="v">556</td><td class="v nw">2027-01-01 23:28:23</td><td><span class="v soft nw" title="sha256:e246fe52e41135eb1393730719517a9819ae57e33dea37a845b084f92755af0c">e246fe52e411</span><small>ca.<wbr>crt</small></td><td><span class="unk">no workload names it</span></td></tr>
-<tr><td>made-up<small>made-up-shop</small></td><td class="v">574</td><td class="v nw">2027-01-01 23:28:23</td><td><span class="v soft nw" title="sha256:a12cc65b7ae46a8b038c78a9e395f16a264515f81050b47c3e5828ee20bb3dc8">a12cc65b7ae4</span><small>setting</small></td><td><a href="#w-made-up-shop-deployment-shop">shop</a></td></tr>
+<tr><td>extension-apiserver-authentication<small>kube-system</small></td><td class="v">33</td><td class="v nw">2027-01-02 15:23:02</td><td><span class="v soft nw" title="sha256:4850ac6f0a069beeb01b9a73bc23004a195a7910b8e0f6d30f190247c1288715">4850ac6f0a06</span><small>client-ca-file, requestheader-allowed-names, requestheader-client-ca-file, requestheader-extra-headers-prefix, requestheader-group-headers, requestheader-username-headers</small></td><td><span class="unk">no workload names it</span></td></tr>
+<tr><td>kube-apiserver-legacy-service-account-token-tracking<small>kube-system</small></td><td class="v">61</td><td class="v nw">2027-01-02 15:23:02</td><td><span class="v soft nw" title="sha256:2644c7b362fefbded499770fb628f3581845b8ef6899ad331eefde8241615a56">2644c7b362fe</span><small>since</small></td><td><span class="unk">no workload names it</span></td></tr>
+<tr><td>kube-root-ca.<wbr>crt<small>kube-system</small></td><td class="v">327</td><td class="v nw">2027-01-02 15:23:11</td><td><span class="v soft nw" title="sha256:830cc60dc5fd35a3d1f60e4e7513acd7dc154afc636d913a96c43ed406661768">830cc60dc5fd</span><small>ca.<wbr>crt</small></td><td><span class="unk">no workload names it</span></td></tr>
+<tr><td>local-path-config<small>kube-system</small></td><td class="v">307</td><td class="v nw">2027-01-02 15:23:10</td><td><span class="v soft nw" title="sha256:2f6b9585a72850f7f17e18477c29b1d75cf9a0da16fc695bd298a5b2f99ea166">2f6b9585a728</span><small>config.<wbr>json, helperPod.<wbr>yaml, setup, teardown</small></td><td><a href="#w-kube-system-deployment-local-path-provisioner">local-path-provisioner</a></td></tr>
+<tr><td>kube-root-ca.<wbr>crt<small>made-up-shop</small></td><td class="v">550</td><td class="v nw">2027-01-02 15:23:13</td><td><span class="v soft nw" title="sha256:830cc60dc5fd35a3d1f60e4e7513acd7dc154afc636d913a96c43ed406661768">830cc60dc5fd</span><small>ca.<wbr>crt</small></td><td><span class="unk">no workload names it</span></td></tr>
+<tr><td>made-up<small>made-up-shop</small></td><td class="v">569</td><td class="v nw">2027-01-02 15:23:13</td><td><span class="v soft nw" title="sha256:a12cc65b7ae46a8b038c78a9e395f16a264515f81050b47c3e5828ee20bb3dc8">a12cc65b7ae4</span><small>setting</small></td><td><a href="#w-made-up-shop-deployment-shop">shop</a></td></tr>
 </tbody></table></div>
 </section>
 
 <section id="nodes">
 <h2>Nodes</h2>
 <div class="card"><table><thead><tr><th>Node</th><th>State</th><th>Kubernetes</th><th>System</th><th>Container runtime</th><th>Size</th><th class="r">Pods</th></tr></thead><tbody>
-<tr id="node-1"><td>node-1<small>control-plane</small></td><td><span class="st on">ready</span></td><td class="v">v1.35.7&#43;k3s1</td><td>K3s v1.35.7&#43;k3s1<small>kernel 7.0.0-1020-azure, amd64</small></td><td class="v">containerd 2.2.5-k3s2</td><td class="nw">7.7 GB<small>2 CPU</small></td><td class="r v">13</td></tr>
+<tr id="node-1"><td>node-1<small>control-plane</small></td><td><span class="st on">ready</span></td><td class="v">v1.35.7&#43;k3s1</td><td>K3s v1.35.7&#43;k3s1<small>kernel 7.0.0-1018-aws, amd64</small></td><td class="v">containerd 2.2.5-k3s2</td><td class="nw">7.6 GB<small>2 CPU</small></td><td class="r v">13</td></tr>
 </tbody></table></div>
 
 <details><summary>44 kinds of objects added by operators</summary><ul class="cols"><li>accesscontrolpolicies.hub.traefik.io</li><li>addons.k3s.cattle.io</li><li>aiservices.hub.traefik.io</li><li>apiauths.hub.traefik.io</li><li>apibundles.hub.traefik.io</li><li>apicatalogitems.hub.traefik.io</li><li>apiplans.hub.traefik.io</li><li>apiportalauths.hub.traefik.io</li><li>apiportals.hub.traefik.io</li><li>apiratelimits.hub.traefik.io</li><li>apis.hub.traefik.io</li><li>apiversions.hub.traefik.io</li><li>apps.catalog.cattle.io</li><li>backendtlspolicies.gateway.networking.k8s.io</li><li>certificaterequests.cert-manager.io</li><li>certificates.cert-manager.io</li><li>challenges.acme.cert-manager.io</li><li>clusterissuers.cert-manager.io</li><li>contentitems.hub.traefik.io</li><li>etcdsnapshotfiles.k3s.cattle.io</li><li>gatewayclasses.gateway.networking.k8s.io</li><li>gateways.gateway.networking.k8s.io</li><li>grpcroutes.gateway.networking.k8s.io</li><li>helmchartconfigs.helm.cattle.io</li><li>helmcharts.helm.cattle.io</li><li>httproutes.gateway.networking.k8s.io</li><li>ingressroutes.traefik.io</li><li>ingressroutetcps.traefik.io</li><li>ingressrouteudps.traefik.io</li><li>issuers.cert-manager.io</li><li>listenersets.gateway.networking.k8s.io</li><li>managedapplications.hub.traefik.io</li><li>managedsubscriptions.hub.traefik.io</li><li>middlewares.traefik.io</li><li>middlewaretcps.traefik.io</li><li>orders.acme.cert-manager.io</li><li>referencegrants.gateway.networking.k8s.io</li><li>serverstransports.traefik.io</li><li>serverstransporttcps.traefik.io</li><li>tlsoptions.traefik.io</li><li>tlsroutes.gateway.networking.k8s.io</li><li>tlsstores.traefik.io</li><li>traefikservices.traefik.io</li><li>uplinks.hub.traefik.io</li></ul></details>
@@ -1081,7 +1084,7 @@ footer{background:#111;color:#e9e6dd;padding:56px 0 64px}footer h2{color:#fff}fo
 <p>Content is the start of the digest: the same digest is the same image, whatever its tag says. “Declared only” means that a workload names the image, but none of its pods had it.</p>
 <div class="card"><table><thead><tr><th>Image</th><th>Tag</th><th>Content</th><th>State</th><th>Inside</th><th>Used by</th></tr></thead><tbody>
 <tr id="i-e2ef16906cca"><td>docker.<wbr>io/<wbr>rancher/<wbr>klipper-helm<small>built from commit 09c52422fd0654369e3c24a2a971289d1bffd5cd</small></td><td class="v">v0.13.3-build20260727</td><td><span class="v soft nw" title="sha256:5425a2b4613d2458dbdff99218e8d487ebb59c20e7a941f061c0777070f0aac1">5425a2b4613d</span></td><td class="nw">ran before</td><td>132 packages<small>Alpine Linux v3.24</small></td><td><a href="#w-kube-system-job-helm-install-traefik">helm-install-traefik</a>, <a href="#w-kube-system-job-helm-install-traefik-crd">helm-install-traefik-crd</a></td></tr>
-<tr id="i-23c0441058bc"><td>docker.<wbr>io/<wbr>rancher/<wbr>klipper-lb</td><td class="v">v0.4.17</td><td><span class="v soft nw" title="sha256:910944bb0bd94f060a82a56ca1ea1c577d3e49b3473a093a47a985f32e92d94a">910944bb0bd9</span></td><td class="nw">running<small>2 containers</small></td><td>22 packages<small>Alpine Linux v3.23</small></td><td><a href="#w-kube-system-daemonset-svclb-traefik-10325896">svclb-traefik-10325896</a></td></tr>
+<tr id="i-23c0441058bc"><td>docker.<wbr>io/<wbr>rancher/<wbr>klipper-lb</td><td class="v">v0.4.17</td><td><span class="v soft nw" title="sha256:910944bb0bd94f060a82a56ca1ea1c577d3e49b3473a093a47a985f32e92d94a">910944bb0bd9</span></td><td class="nw">running<small>2 containers</small></td><td>22 packages<small>Alpine Linux v3.23</small></td><td><a href="#w-kube-system-daemonset-svclb-traefik-12b7e890">svclb-traefik-12b7e890</a></td></tr>
 <tr id="i-c8144af34cda"><td>docker.<wbr>io/<wbr>rancher/<wbr>local-path-provisioner</td><td class="v">v0.0.36</td><td><span class="v soft nw" title="sha256:1eba82e9c386038b4af6d69cca7519fac738c28c42735ed48ce70c882ad0d80f">1eba82e9c386</span></td><td class="nw">running<small>1 container</small></td><td>84 packages<small>Alpine Linux v3.23</small><small class="unk">2 files could not be read</small></td><td><a href="#w-kube-system-deployment-local-path-provisioner">local-path-provisioner</a></td></tr>
 <tr id="i-141230aac32b"><td>docker.<wbr>io/<wbr>rancher/<wbr>mirrored-coredns-coredns</td><td class="v">1.14.6</td><td><span class="v soft nw" title="sha256:900f9c109f7a33545d3c811516e8376df9019147b750f5ce3e254468769176ea">900f9c109f7a</span></td><td class="nw">running<small>1 container</small></td><td>192 packages<small>Distroless</small></td><td><a href="#w-kube-system-deployment-coredns">coredns</a></td></tr>
 <tr id="i-283601a84c22"><td>docker.<wbr>io/<wbr>rancher/<wbr>mirrored-library-traefik</td><td class="v">3.7.8</td><td><span class="v soft nw" title="sha256:4299bbed850421258fc5448c2e0e6ad350981d4d335a68de11b92448aedbefe5">4299bbed8504</span></td><td class="nw">running<small>1 container</small></td><td>372 packages<small>Alpine Linux v3.24</small></td><td><a href="#w-kube-system-deployment-traefik">traefik</a></td></tr>
@@ -1682,7 +1685,7 @@ footer{background:#111;color:#e9e6dd;padding:56px 0 64px}footer h2{color:#fff}fo
 <h2>Certificate of the API server</h2>
 <p>It came when the tool read the cluster at the address in the access file.</p>
 <div class="card"><table><thead><tr><th>Valid until</th><th>Issuer</th><th>Key and signature</th><th>May be used for</th><th>Names in it</th><th>Agreed on</th></tr></thead><tbody>
-<tr><td class="nw"><span class="v">2028-01-01</span><small>since 2027-01-01</small></td><td><span class="soft">not a public one this tool knows</span></td><td><span class="v">ECDSA P-256</span><small>ECDSA-SHA256</small></td><td class="nw"><div>Server authentication: yes</div><div>Client authentication: no</div></td><td>10</td><td>TLS 1.3, TLS_AES_128_GCM_SHA256, key exchange X25519MLKEM768 (post-quantum)<small>accepts TLS 1.3, TLS 1.2; no old cipher suite; post-quantum key exchange accepted, not required</small></td></tr>
+<tr><td class="nw"><span class="v">2028-01-02</span><small>since 2027-01-02</small></td><td><span class="soft">not a public one this tool knows</span></td><td><span class="v">ECDSA P-256</span><small>ECDSA-SHA256</small></td><td class="nw"><div>Server authentication: yes</div><div>Client authentication: no</div></td><td>10</td><td>TLS 1.3, TLS_AES_128_GCM_SHA256, key exchange X25519MLKEM768 (post-quantum)<small>accepts TLS 1.3, TLS 1.2; no old cipher suite; post-quantum key exchange accepted, not required</small></td></tr>
 </tbody></table></div>
 <p>The other certificates of Kubernetes itself, and those that programs in the pods use, are on the nodes. A cluster does not tell them to an access file. To see them, run <span class="v">sudo darkhunt-inspect -out &lt;folder&gt;</span> on a node.</p>
 </section>
@@ -1691,9 +1694,9 @@ footer{background:#111;color:#e9e6dd;padding:56px 0 64px}footer h2{color:#fff}fo
 <h2>Certificates that visitors of the routes get</h2>
 <p>The tool started TLS with each host name, and with each load balancer on port 443, and noted what came back. Names in a certificate are not here, because with them anybody can look up the web address.</p>
 <div class="card"><table><thead><tr><th>Valid until</th><th>Sent by</th><th>Issuer</th><th>Key and signature</th><th>May be used for</th><th>Names in it</th></tr></thead><tbody>
-<tr><td class="nw"><span class="v">2027-02-03</span><small>since 2027-01-01</small></td><td><div>shop-tls<small>Ingress, made-up-shop</small></div></td><td>self-signed</td><td><span class="v">RSA 2048</span><small>SHA256-RSA</small></td><td class="nw"><div>Server authentication: yes</div><div>Client authentication: yes</div><small>it sets no limit</small></td><td>1</td></tr>
-<tr><td class="nw"><span class="v">2027-03-02</span><small>since 2027-01-01</small></td><td><div>shop-tls<small>Ingress, made-up-shop</small></div></td><td><span class="soft">not a public one this tool knows</span></td><td><span class="v">RSA 3072</span><small>ECDSA-SHA384</small></td><td class="nw"><div>Server authentication: yes</div><div>Client authentication: yes</div><small>it sets no limit</small></td><td>1</td></tr>
-<tr><td class="nw"><span class="v">2028-01-01</span><small>since 2027-01-01</small></td><td><div>traefik<small>Load balancer, kube-system</small></div><div>shop<small>Ingress, made-up-shop</small></div></td><td>self-signed</td><td><span class="v">RSA 2048</span><small>SHA256-RSA</small></td><td class="nw"><div>Server authentication: yes</div><div>Client authentication: no</div></td><td>1</td></tr>
+<tr><td class="nw"><span class="v">2027-02-04</span><small>since 2027-01-02</small></td><td><div>shop-tls<small>Ingress, made-up-shop</small></div></td><td>self-signed</td><td><span class="v">RSA 2048</span><small>SHA256-RSA</small></td><td class="nw"><div>Server authentication: yes</div><div>Client authentication: yes</div><small>it sets no limit</small></td><td>1</td></tr>
+<tr><td class="nw"><span class="v">2027-03-03</span><small>since 2027-01-02</small></td><td><div>shop-tls<small>Ingress, made-up-shop</small></div></td><td><span class="soft">not a public one this tool knows</span></td><td><span class="v">RSA 3072</span><small>ECDSA-SHA384</small></td><td class="nw"><div>Server authentication: yes</div><div>Client authentication: yes</div><small>it sets no limit</small></td><td>1</td></tr>
+<tr><td class="nw"><span class="v">2028-01-02</span><small>since 2027-01-02</small></td><td><div>traefik<small>Load balancer, kube-system</small></div><div>shop<small>Ingress, made-up-shop</small></div></td><td>self-signed</td><td><span class="v">RSA 2048</span><small>SHA256-RSA</small></td><td class="nw"><div>Server authentication: yes</div><div>Client authentication: no</div></td><td>1</td></tr>
 </tbody></table></div>
 </section>
 
@@ -1701,10 +1704,10 @@ footer{background:#111;color:#e9e6dd;padding:56px 0 64px}footer h2{color:#fff}fo
 <h2>Certificates that cert-manager manages</h2>
 <p>As cert-manager lists them. The certificates themselves are in secrets, which this tool never reads. Certificates that somebody put into the cluster by hand are not in this list. What visitors of a route get is in the list above.</p>
 <div class="card"><table><thead><tr><th>Valid until</th><th>Certificate</th><th>Used by</th><th>Issuer</th><th>Key asked for</th><th>Names in it</th></tr></thead><tbody>
-<tr><td class="nw"><span class="v">2027-01-21</span><small>renewal planned 2027-01-15</small></td><td>stock<small>made-up-shop</small></td><td><div>stock-route<small>IngressRoute</small></div></td><td>own-signature<small>ClusterIssuer</small></td><td class="v">ECDSA 256</td><td>2<small>with a wildcard</small></td></tr>
-<tr><td class="nw"><span class="v">2027-02-10</span><small>renewal planned 2027-01-28</small></td><td>queue<small>made-up-shop</small></td><td><span class="soft">no route</span></td><td>company<small>Issuer</small></td><td class="v">Ed25519</td><td>1</td></tr>
-<tr><td class="nw"><span class="v">2027-03-02</span><small>renewal planned 2027-02-10</small></td><td>shop<small>made-up-shop</small></td><td><div>shop-tls<small>Ingress</small></div></td><td>company<small>Issuer</small></td><td class="v">RSA 3072</td><td>1</td></tr>
-<tr><td class="nw"><span class="v">2028-01-01</span><small>renewal planned 2027-09-02</small></td><td>company-ca<small>made-up-shop</small></td><td><span class="soft">no route</span></td><td>own-signature<small>ClusterIssuer</small></td><td class="v">ECDSA 384</td><td>1</td></tr>
+<tr><td class="nw"><span class="v">2027-01-22</span><small>renewal planned 2027-01-15</small></td><td>stock<small>made-up-shop</small></td><td><div>stock-route<small>IngressRoute</small></div></td><td>own-signature<small>ClusterIssuer</small></td><td class="v">ECDSA 256</td><td>2<small>with a wildcard</small></td></tr>
+<tr><td class="nw"><span class="v">2027-02-11</span><small>renewal planned 2027-01-29</small></td><td>queue<small>made-up-shop</small></td><td><span class="soft">no route</span></td><td>company<small>Issuer</small></td><td class="v">Ed25519</td><td>1</td></tr>
+<tr><td class="nw"><span class="v">2027-03-03</span><small>renewal planned 2027-02-11</small></td><td>shop<small>made-up-shop</small></td><td><div>shop-tls<small>Ingress</small></div></td><td>company<small>Issuer</small></td><td class="v">RSA 3072</td><td>1</td></tr>
+<tr><td class="nw"><span class="v">2028-01-02</span><small>renewal planned 2027-09-02</small></td><td>company-ca<small>made-up-shop</small></td><td><span class="soft">no route</span></td><td>own-signature<small>ClusterIssuer</small></td><td class="v">ECDSA 384</td><td>1</td></tr>
 <tr><td class="nw"><span class="unk">not issued</span><small>not ready</small></td><td>impossible<small>made-up-shop</small></td><td><span class="soft">no route</span></td><td>no-such-issuer<small>Issuer</small></td><td class="v">RSA 2048</td><td>1</td></tr>
 </tbody></table></div>
 </section>
@@ -1759,19 +1762,19 @@ footer{background:#111;color:#e9e6dd;padding:56px 0 64px}footer h2{color:#fff}fo
 <li>Which source code an image was built from, unless its maker wrote it into the image.</li></ul>
 <h3 class="part-head">Status of each source</h3>
 <div class="card"><table><thead><tr><th>Part</th><th>Status</th><th>At (UTC)</th></tr></thead><tbody>
-<tr><td>pods</td><td>complete</td><td class="v">2027-01-01 23:29:18</td></tr>
-<tr><td>nodes</td><td>complete</td><td class="v">2027-01-01 23:29:18</td></tr>
-<tr><td>namespaces</td><td>complete</td><td class="v">2027-01-01 23:29:18</td></tr>
-<tr><td>workloads</td><td>complete</td><td class="v">2027-01-01 23:29:18</td></tr>
-<tr><td>network</td><td>complete</td><td class="v">2027-01-01 23:29:18</td></tr>
-<tr><td>certificates and tls</td><td>complete</td><td class="v">2027-01-01 23:29:18</td></tr>
-<tr><td>storage</td><td>complete</td><td class="v">2027-01-01 23:29:18</td></tr>
-<tr><td>rules</td><td>complete</td><td class="v">2027-01-01 23:29:18</td></tr>
-<tr><td>events</td><td>complete</td><td class="v">2027-01-01 23:29:18</td></tr>
-<tr><td>config maps</td><td>complete</td><td class="v">2027-01-01 23:29:18</td></tr>
-<tr><td>certificates of routes</td><td><b>partial</b><small>see the list above</small></td><td class="v">2027-01-01 23:29:19</td></tr>
-<tr><td>images</td><td><b>partial</b><small>see the list above</small></td><td class="v">2027-01-01 23:29:19</td></tr>
-<tr><td>packages in images</td><td><b>partial</b><small>see the list above</small></td><td class="v">2027-01-01 23:29:43</td></tr>
+<tr><td>pods</td><td>complete</td><td class="v">2027-01-02 15:24:09</td></tr>
+<tr><td>nodes</td><td>complete</td><td class="v">2027-01-02 15:24:09</td></tr>
+<tr><td>namespaces</td><td>complete</td><td class="v">2027-01-02 15:24:09</td></tr>
+<tr><td>workloads</td><td>complete</td><td class="v">2027-01-02 15:24:09</td></tr>
+<tr><td>network</td><td>complete</td><td class="v">2027-01-02 15:24:09</td></tr>
+<tr><td>certificates and tls</td><td>complete</td><td class="v">2027-01-02 15:24:09</td></tr>
+<tr><td>storage</td><td>complete</td><td class="v">2027-01-02 15:24:09</td></tr>
+<tr><td>rules</td><td>complete</td><td class="v">2027-01-02 15:24:09</td></tr>
+<tr><td>events</td><td>complete</td><td class="v">2027-01-02 15:24:09</td></tr>
+<tr><td>config maps</td><td>complete</td><td class="v">2027-01-02 15:24:09</td></tr>
+<tr><td>certificates of routes</td><td><b>partial</b><small>see the list above</small></td><td class="v">2027-01-02 15:24:09</td></tr>
+<tr><td>images</td><td><b>partial</b><small>see the list above</small></td><td class="v">2027-01-02 15:24:09</td></tr>
+<tr><td>packages in images</td><td><b>partial</b><small>see the list above</small></td><td class="v">2027-01-02 15:24:26</td></tr>
 </tbody></table></div>
 </section>
 </main>
@@ -1779,9 +1782,9 @@ footer{background:#111;color:#e9e6dd;padding:56px 0 64px}footer h2{color:#fff}fo
 <footer id="about"><div class="wide">
 <h2>About this report</h2>
 <dl class="kv">
-<dt>Report ID</dt><dd><code>urn:uuid:742751cc-dbc8-8fc2-8181-f95be5e75afa</code></dd>
-<dt>Cluster code</dt><dd><code>d361ce2206349bbc133380618e2f8d74</code></dd>
-<dt>Tool version</dt><dd>0.3.0-ci.146 <span class="soft">(commit c9e3b4e)</span></dd>
+<dt>Report ID</dt><dd><code>urn:uuid:6c50c544-e09b-8d40-b669-c149b3c80c85</code></dd>
+<dt>Cluster code</dt><dd><code>d03122de0ff84ce4479ad95103755c84</code></dd>
+<dt>Tool version</dt><dd>0.3.0-ci.148 <span class="soft">(commit 3053c4a)</span></dd>
 <dt>Left out</dt><dd>names and contents of secrets, contents of config maps, values of variables, commands and arguments of containers, logs, messages of warnings, names and addresses of nodes, addresses of pods, host names, the address of the cluster</dd>
 </dl>
 </div></footer>
@@ -1912,6 +1915,7 @@ footer{background:#111;color:#e9e6dd;padding:56px 0 64px}footer h2{color:#fff}fo
 })();
 </script>
 </body></html>
+
 
 
 
