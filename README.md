@@ -31,11 +31,11 @@ looks at the server itself and writes down what is there:
 **A Windows server**. The first line of a report says how much could be read. Some files are closed even
 to an administrator, and the report names every gap.
 
-![Report of a Windows Server 2025: how much could be read, version, memory and disks, a menu, and DLLs found in more than one version](docs/report.png)
+![Report of a Windows Server 2025: how much could be read, version, memory and disks, a menu, the observed conditions with two expired certificates, and DLLs found in more than one version](docs/report.png)
 
 **A Linux server**
 
-![Report of an Ubuntu 24.04 server: version, memory and disk, two running programs with replaced files, a menu, and the shop application, where lodash 4.17.20 is installed and its package list asks for 4.17.21](docs/report-linux.png)
+![Report of an Ubuntu 24.04 server: version, memory and disk, two running programs with replaced files, a menu, the observed conditions, and the shop application, where lodash 4.17.20 is installed and its package list asks for 4.17.21](docs/report-linux.png)
 
 ## What it answers
 
